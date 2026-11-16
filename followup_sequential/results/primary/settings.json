@@ -1,0 +1,434 @@
+[
+  {
+    "kind": "primary",
+    "n": 1500,
+    "frac": 0.15,
+    "native": true,
+    "conf": "uniform",
+    "winner": 1,
+    "sid": 0
+  },
+  {
+    "kind": "primary",
+    "n": 1500,
+    "frac": 0.15,
+    "native": true,
+    "conf": "uniform",
+    "winner": 3,
+    "sid": 1
+  },
+  {
+    "kind": "primary",
+    "n": 1500,
+    "frac": 0.15,
+    "native": true,
+    "conf": "boundary",
+    "winner": 1,
+    "sid": 2
+  },
+  {
+    "kind": "primary",
+    "n": 1500,
+    "frac": 0.15,
+    "native": true,
+    "conf": "boundary",
+    "winner": 3,
+    "sid": 3
+  },
+  {
+    "kind": "primary",
+    "n": 1500,
+    "frac": 0.15,
+    "native": false,
+    "conf": "uniform",
+    "winner": 1,
+    "sid": 4
+  },
+  {
+    "kind": "primary",
+    "n": 1500,
+    "frac": 0.15,
+    "native": false,
+    "conf": "uniform",
+    "winner": 3,
+    "sid": 5
+  },
+  {
+    "kind": "primary",
+    "n": 1500,
+    "frac": 0.15,
+    "native": false,
+    "conf": "boundary",
+    "winner": 1,
+    "sid": 6
+  },
+  {
+    "kind": "primary",
+    "n": 1500,
+    "frac": 0.15,
+    "native": false,
+    "conf": "boundary",
+    "winner": 3,
+    "sid": 7
+  },
+  {
+    "kind": "primary",
+    "n": 1500,
+    "frac": 0.6,
+    "native": true,
+    "conf": "uniform",
+    "winner": 1,
+    "sid": 8
+  },
+  {
+    "kind": "primary",
+    "n": 1500,
+    "frac": 0.6,
+    "native": true,
+    "conf": "uniform",
+    "winner": 3,
+    "sid": 9
+  },
+  {
+    "kind": "primary",
+    "n": 1500,
+    "frac": 0.6,
+    "native": true,
+    "conf": "boundary",
+    "winner": 1,
+    "sid": 10
+  },
+  {
+    "kind": "primary",
+    "n": 1500,
+    "frac": 0.6,
+    "native": true,
+    "conf": "boundary",
+    "winner": 3,
+    "sid": 11
+  },
+  {
+    "kind": "primary",
+    "n": 1500,
+    "frac": 0.6,
+    "native": false,
+    "conf": "uniform",
+    "winner": 1,
+    "sid": 12
+  },
+  {
+    "kind": "primary",
+    "n": 1500,
+    "frac": 0.6,
+    "native": false,
+    "conf": "uniform",
+    "winner": 3,
+    "sid": 13
+  },
+  {
+    "kind": "primary",
+    "n": 1500,
+    "frac": 0.6,
+    "native": false,
+    "conf": "boundary",
+    "winner": 1,
+    "sid": 14
+  },
+  {
+    "kind": "primary",
+    "n": 1500,
+    "frac": 0.6,
+    "native": false,
+    "conf": "boundary",
+    "winner": 3,
+    "sid": 15
+  },
+  {
+    "kind": "primary",
+    "n": 6000,
+    "frac": 0.15,
+    "native": true,
+    "conf": "uniform",
+    "winner": 1,
+    "sid": 16
+  },
+  {
+    "kind": "primary",
+    "n": 6000,
+    "frac": 0.15,
+    "native": true,
+    "conf": "uniform",
+    "winner": 3,
+    "sid": 17
+  },
+  {
+    "kind": "primary",
+    "n": 6000,
+    "frac": 0.15,
+    "native": true,
+    "conf": "boundary",
+    "winner": 1,
+    "sid": 18
+  },
+  {
+    "kind": "primary",
+    "n": 6000,
+    "frac": 0.15,
+    "native": true,
+    "conf": "boundary",
+    "winner": 3,
+    "sid": 19
+  },
+  {
+    "kind": "primary",
+    "n": 6000,
+    "frac": 0.15,
+    "native": false,
+    "conf": "uniform",
+    "winner": 1,
+    "sid": 20
+  },
+  {
+    "kind": "primary",
+    "n": 6000,
+    "frac": 0.15,
+    "native": false,
+    "conf": "uniform",
+    "winner": 3,
+    "sid": 21
+  },
+  {
+    "kind": "primary",
+    "n": 6000,
+    "frac": 0.15,
+    "native": false,
+    "conf": "boundary",
+    "winner": 1,
+    "sid": 22
+  },
+  {
+    "kind": "primary",
+    "n": 6000,
+    "frac": 0.15,
+    "native": false,
+    "conf": "boundary",
+    "winner": 3,
+    "sid": 23
+  },
+  {
+    "kind": "primary",
+    "n": 6000,
+    "frac": 0.6,
+    "native": true,
+    "conf": "uniform",
+    "winner": 1,
+    "sid": 24
+  },
+  {
+    "kind": "primary",
+    "n": 6000,
+    "frac": 0.6,
+    "native": true,
+    "conf": "uniform",
+    "winner": 3,
+    "sid": 25
+  },
+  {
+    "kind": "primary",
+    "n": 6000,
+    "frac": 0.6,
+    "native": true,
+    "conf": "boundary",
+    "winner": 1,
+    "sid": 26
+  },
+  {
+    "kind": "primary",
+    "n": 6000,
+    "frac": 0.6,
+    "native": true,
+    "conf": "boundary",
+    "winner": 3,
+    "sid": 27
+  },
+  {
+    "kind": "primary",
+    "n": 6000,
+    "frac": 0.6,
+    "native": false,
+    "conf": "uniform",
+    "winner": 1,
+    "sid": 28
+  },
+  {
+    "kind": "primary",
+    "n": 6000,
+    "frac": 0.6,
+    "native": false,
+    "conf": "uniform",
+    "winner": 3,
+    "sid": 29
+  },
+  {
+    "kind": "primary",
+    "n": 6000,
+    "frac": 0.6,
+    "native": false,
+    "conf": "boundary",
+    "winner": 1,
+    "sid": 30
+  },
+  {
+    "kind": "primary",
+    "n": 6000,
+    "frac": 0.6,
+    "native": false,
+    "conf": "boundary",
+    "winner": 3,
+    "sid": 31
+  },
+  {
+    "kind": "primary",
+    "n": 24000,
+    "frac": 0.15,
+    "native": true,
+    "conf": "uniform",
+    "winner": 1,
+    "sid": 32
+  },
+  {
+    "kind": "primary",
+    "n": 24000,
+    "frac": 0.15,
+    "native": true,
+    "conf": "uniform",
+    "winner": 3,
+    "sid": 33
+  },
+  {
+    "kind": "primary",
+    "n": 24000,
+    "frac": 0.15,
+    "native": true,
+    "conf": "boundary",
+    "winner": 1,
+    "sid": 34
+  },
+  {
+    "kind": "primary",
+    "n": 24000,
+    "frac": 0.15,
+    "native": true,
+    "conf": "boundary",
+    "winner": 3,
+    "sid": 35
+  },
+  {
+    "kind": "primary",
+    "n": 24000,
+    "frac": 0.15,
+    "native": false,
+    "conf": "uniform",
+    "winner": 1,
+    "sid": 36
+  },
+  {
+    "kind": "primary",
+    "n": 24000,
+    "frac": 0.15,
+    "native": false,
+    "conf": "uniform",
+    "winner": 3,
+    "sid": 37
+  },
+  {
+    "kind": "primary",
+    "n": 24000,
+    "frac": 0.15,
+    "native": false,
+    "conf": "boundary",
+    "winner": 1,
+    "sid": 38
+  },
+  {
+    "kind": "primary",
+    "n": 24000,
+    "frac": 0.15,
+    "native": false,
+    "conf": "boundary",
+    "winner": 3,
+    "sid": 39
+  },
+  {
+    "kind": "primary",
+    "n": 24000,
+    "frac": 0.6,
+    "native": true,
+    "conf": "uniform",
+    "winner": 1,
+    "sid": 40
+  },
+  {
+    "kind": "primary",
+    "n": 24000,
+    "frac": 0.6,
+    "native": true,
+    "conf": "uniform",
+    "winner": 3,
+    "sid": 41
+  },
+  {
+    "kind": "primary",
+    "n": 24000,
+    "frac": 0.6,
+    "native": true,
+    "conf": "boundary",
+    "winner": 1,
+    "sid": 42
+  },
+  {
+    "kind": "primary",
+    "n": 24000,
+    "frac": 0.6,
+    "native": true,
+    "conf": "boundary",
+    "winner": 3,
+    "sid": 43
+  },
+  {
+    "kind": "primary",
+    "n": 24000,
+    "frac": 0.6,
+    "native": false,
+    "conf": "uniform",
+    "winner": 1,
+    "sid": 44
+  },
+  {
+    "kind": "primary",
+    "n": 24000,
+    "frac": 0.6,
+    "native": false,
+    "conf": "uniform",
+    "winner": 3,
+    "sid": 45
+  },
+  {
+    "kind": "primary",
+    "n": 24000,
+    "frac": 0.6,
+    "native": false,
+    "conf": "boundary",
+    "winner": 1,
+    "sid": 46
+  },
+  {
+    "kind": "primary",
+    "n": 24000,
+    "frac": 0.6,
+    "native": false,
+    "conf": "boundary",
+    "winner": 3,
+    "sid": 47
+  }
+]

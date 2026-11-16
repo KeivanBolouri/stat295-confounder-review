@@ -1,0 +1,172 @@
+\newpage
+\section{Sequential follow-up: full comparisons and algorithm}
+\label{app:followup}
+
+This appendix documents the separate study in \cref{sec:followup}. Multiwave allocation and sequential experimental design are established approaches \citep{chen2020multiwave,fiez2019transductive}; no priority claim or transfer of their guarantees is made for this implementation. The follow-up source and protocol were locally frozen before validation seed 2026111507 was used. Technical runs used seed 2026111506 and are excluded.
+
+\subsection{Complete method set and scope}
+\label{app:fu_methods}
+
+\Cref{tab:fu_definitions} lists twelve evaluated rows: the Sequential contrast candidate, ten practical comparators and one oracle-gap diagnostic. The ten practical comparators form the follow-up primary comparison family. This family is separate from the three original-study contrasts in \cref{sec:experiments}. All methods use the same cohort, initial recording mask, paid pilot, total cost and final reviewed-record count within a paired replicate. All retain design-pilot records and use the same final reconstruction at $\lambda=2$. Secondary final-estimator smoothing strengths $\lambda=0.5$ and $8$ reuse those review selections; planning always uses $\lambda=2$.
+
+\begin{table}[h!]
+\centering
+\caption{All twelve follow-up methods and their planning definitions. The first ten rows are the practical comparator family; the last two rows are excluded from that family. The oracle diagnostic is never available to the practical algorithms.}
+\label{tab:fu_definitions}
+\small
+\begin{tabular}{@{}p{5.1cm}p{11.3cm}@{}}
+\toprule
+Method & Definition and role \\
+\midrule
+Uniform & Uniform review within the fixed recording-pattern quotas. \\
+IF--Neyman & One-batch, design-pilot-only planner with the marginal-effect score in \cref{eq:if}. \\
+Balanced ODS & One-batch balanced case/control review. \\
+Wang OE & One-batch adaptation of the published outcome-error score. \\
+Wang CB & One-batch adaptation of the published RBF-MMD score. \\
+Gap--Neyman & One-batch, design-pilot-only gap-weighted planner with gap floor 0.005. \\
+IF--Neyman (all records) & One-batch IF--Neyman using all currently observed records for planning, with the original marginal-effect score. \\
+Sequential IF & Batched updating with the full conditional-effect score, cumulative allocation counts and the shared exploration component. \\
+Sequential IF (original score) & The same sequential schedule with the original marginal-effect score; an additional control for score choice. \\
+Sequential gap & Batched gap targeting with the full conditional-effect score and the shared planning information and exploration. \\
+\midrule
+Sequential contrast & The prespecified ensemble-based candidate described below. \\
+Oracle-gap diagnostic & Gives Gap--Neyman true rule gaps only; nuisance estimates and the final estimator remain fitted. It is not a globally optimal oracle. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The original score uses the marginal regression term $\widehat\tau_H$. The full-score sequential controls instead use
+\begin{equation}
+G_{\mathrm{full}}
+=\widehat\mu_1(H,L)-\widehat\mu_0(H,L)
++\left\{\frac{A}{\widehat e(H,L)}-\frac{1-A}{1-\widehat e(H,L)}\right\}
+\{Y-\widehat\mu_A(H,L)\}.
+\label{eq:full_if_followup}
+\end{equation}
+Propensity clipping remains $[.05,.95]$ for planning only. All sequential methods use the same maximum batch size, available planning records, exploration fraction, review quotas and final estimator. Sequential IF carries cumulative review counts forward rather than restarting a one-review-per-cell allocation every batch. These are disclosed controls and adaptations, not complete reproductions of the original published pipelines.
+
+\newpage
+\subsection{Complete numerical results}
+\label{app:fu_results}
+
+\Cref{tab:fu_all,tab:fu_contrasts} give all follow-up means and primary contrasts.
+
+\begin{table}[h!]
+\centering
+\caption{All follow-up methods at final smoothing strength $\lambda=2$. Values are mean regret or reference loss in percentage points. Synthetic: 48 cells $\times$ 200 replicates; stress: 20 cells $\times$ 100; calibrated plasmode: 6 cells $\times$ 100; observed-reference experiment: 2 cells $\times$ 100. The observed column is agreement with one fitted reference, not known causal regret.}
+\label{tab:fu_all}
+\PrepareMethodRows{Uniform & 0.26515 & 0.25500 & 0.07712 & 0.03345 \\
+Original IF--Neyman & 0.25969 & 0.25520 & 0.07371 & 0.02470 \\
+Balanced ODS & 0.26304 & 0.25000 & 0.07399 & 0.03058 \\
+Wang OE & 0.29047 & 0.25585 & 0.07866 & 0.01219 \\
+Wang CB & 0.27955 & 0.24080 & 0.08418 & 0.02355 \\
+Original gap--Neyman & 0.24973 & 0.24790 & 0.07837 & 0.02240 \\
+IF, all available information & 0.24855 & 0.24950 & 0.07604 & 0.02929 \\
+Sequential IF, full score & 0.24643 & 0.23685 & 0.07168 & 0.02642 \\
+Sequential IF, original score & 0.24560 & 0.25070 & 0.08077 & 0.02929 \\
+Sequential gap, full score & 0.23021 & 0.23440 & 0.08354 & 0.02068 \\
+Sequential contrast & 0.23067 & 0.23695 & 0.07641 & 0.02655 \\
+Oracle-gap diagnostic & 0.24851 & 0.24615 & 0.08287 & 0.02770 \\}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Method & Synthetic & Stress & Plasmode & Reference loss \\
+\midrule
+\MethodRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+For each practical comparator $m$, define the paired gain
+\[
+D_{r,m}=\frac{1}{48}\sum_{s=1}^{48}
+\{\operatorname{Regret}_{s,r,m}-\operatorname{Regret}_{s,r,\mathrm{contrast}}\}.
+\]
+Positive gains favor the candidate. Average the 200 replicate-level gains, with MCSE equal to their sample SD divided by $\sqrt{200}$. The ordinary 95\% MC interval is mean $\pm1.96\,\mathrm{MCSE}$. The ten two-sided normal Monte Carlo tests are adjusted together by Holm's procedure. The oracle-gap diagnostic is excluded.
+
+\begin{table}[h!]
+\centering
+\caption{All ten primary follow-up contrasts. Gain is comparator-minus-candidate regret in percentage points. Ordinary 95\% MC intervals are reported alongside Holm-adjusted $p$-values. The last column gives simultaneous 95\% Bonferroni MC intervals for the ten contrasts.}
+\label{tab:fu_contrasts}
+\PrepareMethodRows{Uniform & $+0.03448$ & $[+0.02614, +0.04282]$ & $4.16\times10^{-15}$ & $[+0.02254, +0.04642]$ \\
+Original IF--Neyman & $+0.02902$ & $[+0.02142, +0.03662]$ & $4.44\times10^{-13}$ & $[+0.01813, +0.03991]$ \\
+Balanced ODS & $+0.03238$ & $[+0.02406, +0.04069]$ & $1.68\times10^{-13}$ & $[+0.02046, +0.04429]$ \\
+Wang OE & $+0.05980$ & $[+0.05132, +0.06829]$ & $2.02\times10^{-42}$ & $[+0.04765, +0.07195]$ \\
+Wang CB & $+0.04889$ & $[+0.04106, +0.05671]$ & $1.56\times10^{-33}$ & $[+0.03768, +0.06009]$ \\
+Original gap--Neyman & $+0.01906$ & $[+0.01170, +0.02642]$ & $1.92\times10^{-6}$ & $[+0.00852, +0.02960]$ \\
+IF, all available information & $+0.01789$ & $[+0.01079, +0.02498]$ & $3.07\times10^{-6}$ & $[+0.00773, +0.02804]$ \\
+Sequential IF, full score & $+0.01576$ & $[+0.00869, +0.02283]$ & $3.71\times10^{-5}$ & $[+0.00564, +0.02588]$ \\
+Sequential IF, original score & $+0.01494$ & $[+0.00691, +0.02297]$ & $5.32\times10^{-4}$ & $[+0.00344, +0.02644]$ \\
+Sequential gap, full score & $-0.00046$ & $[-0.00722, +0.00630]$ & $0.894$ & $[-0.01014, +0.00923]$ \\}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Comparator & Gain (pp) & Ordinary 95\% MC interval & Holm $p$ & Simultaneous 95\% MC interval \\
+\midrule
+\MethodRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+Nine comparisons favored Sequential contrast. For Sequential gap, the MC interval includes zero, so no additional benefit was established for Sequential contrast. The oracle-gap row changes only initial gap information. Interpretation limits are in \cref{sec:limitations}.
+
+\newpage
+\subsection{Planning ensemble and review criterion}
+\label{app:fu_algorithm}
+
+These equations define the score used in \cref{alg:fu}.
+
+Use the currently visible counts for $L_1\mid H,A,Y$ and $L_2\mid H,A,Y,L_1$. If a conditional Bernoulli cell has success count $s$, observation count $n$ and fitted pooled prior $\bar p$, draw
+\[
+\theta\sim\operatorname{Beta}\{s+2\bar p,\ n-s+2(1-\bar p)\}.
+\]
+The pooled priors are those of the common reconstruction in \cref{eq:conditionals}. An ensemble consists of 128 parameter draws for these conditional probabilities. Each draw defines the joint law, standardized effects and all six rule values $W_\theta(d)$ using the supplied target masses $p_h$. The currently observed cheap $(H,A,Y)$ law is held fixed during planning. The ensemble uses a data-dependent prior and omits some sampling uncertainty. Its interpretation is discussed in \cref{sec:limitations}.
+
+For a feasible review type $a$ and possible revealed outcome $z$, let $L_z(\theta)$ be its likelihood. A full-record review uses $P_\theta(L_1,L_2\mid H,A,Y)$; a review with $L_1$ already known uses only $P_\theta(L_2\mid H,A,Y,L_1)$. The known first field is not counted twice. For rule-value difference $D_{jk}=W_\theta(d_j)-W_\theta(d_k)$, define
+\begin{equation}
+R_{jk}(a)=
+\sum_{z:\,\mathbb E L_z>0}
+\frac{\operatorname{Cov}(D_{jk},L_z)^2}{\mathbb E L_z}
+=\operatorname{Var}(D_{jk})-
+\sum_z P(z)\operatorname{Var}(D_{jk}\mid z).
+\label{eq:fu_information}
+\end{equation}
+Expectations and variances are over the finite empirical ensemble. The equality follows from Bayes reweighting and the law of total variance. The identity establishes nonnegativity within that empirical model, up to numerical tolerance. It does not prove a reduction in estimator variance or regret.
+
+Let $m_{jk}$ and $s_{jk}$ be the ensemble mean and SD of $D_{jk}$, and let $p_j$ be the fraction of draws in which rule $j$ has the largest value. Define
+\begin{equation}
+\widetilde w_{jk}=(p_j+p_k)\frac{\varphi(m_{jk}/s_{jk})}{2s_{jk}},
+\qquad
+w_{jk}=\frac{\widetilde w_{jk}}{\sum_{u<v}\widetilde w_{uv}},
+\qquad
+S(a)=\sum_{j<k}w_{jk}R_{jk}(a).
+\label{eq:fu_priority}
+\end{equation}
+Here $\varphi$ is the standard normal density; zero-SD pairs receive zero weight. The density factor is motivated by the derivative, with respect to variance, of Gaussian two-option opportunity loss. The multi-rule weighting is a surrogate, not an exact terminal-regret objective. Rule-value covariance enters through differences computed from the same joint value draws. No rule is permanently eliminated.
+
+\begin{algorithm}[h!]
+\caption{Sequential contrast review under fixed review quotas}
+\label{alg:fu}
+\begin{algorithmic}[1]
+\STATE Receive visible cheap fields, recording indicators, candidate rules and target masses.
+\STATE Conduct the shared paid pilot of uniform reviews using one-third of the review budget.
+\STATE Fix the remaining review quotas within each initial recording pattern.
+\WHILE{a review quota remains}
+\STATE Fit the reconstruction using all currently observed cheap, partial and fully observed records.
+\STATE Form the 128-draw ensemble; compute the pairwise priorities in \cref{eq:fu_priority}.
+\STATE Set a batch of at most 64 record reviews, distributed over remaining pattern quotas.
+\STATE Sample at least $\lceil0.10\times\text{pattern batch size}\rceil$ uniformly within each eligible pattern.
+\STATE Fill the rest by descending $S(a)/c_a$, with random selection within observable review types.
+\STATE If priorities are numerically zero or invalid, use Sequential IF.
+\STATE Pay for and reveal the selected fields; update counts and remaining quotas.
+\ENDWHILE
+\STATE Select the final rule with the common $\lambda=2$ plug-in estimator.
+\end{algorithmic}
+\end{algorithm}
+
+Review priorities are frozen within each batch and refitted after actual reveals. A full-record review costs 3 when neither confounder is known; reviewing missing $L_2$ costs 2 when $L_1$ is known. Fixed pattern quotas ensure equal costs and reviewed-record counts across methods; they do not optimize the cross-pattern budget split. First-only reviews are outside the tested action set. The uniform component provides exploration, not a guarantee of superiority. Final-estimator smoothing strengths $\lambda=0.5$ and $8$ are secondary sensitivities on the same reviews; planning always uses $\lambda=2$.
+
+\subsection{Reproduction and limits}
+
+The submitted \path{followup_sequential/} directory contains \path{README.md}, \path{METHOD.md}, \path{protocol.md}, the numerical \path{code/}, \path{tests/}, \path{data/}, all \path{results/} and the frozen-source and verification records under \path{provenance/}. Run its commands from that directory. The archived 18 follow-up checks comprise ten inherited comparator checks and eight additional algorithm checks; they are not 18 wholly new independent checks. The original study has ten checks.
+
+The original and follow-up experiments have separate validation seeds, replicate files and testing families. They must not be merged as though they were paired draws. The limitations of the empirical prior, batching, fixed quotas and finite ensemble are summarized in \cref{sec:limitations}.

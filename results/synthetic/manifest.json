@@ -1,0 +1,10 @@
+{
+  "kind": "synthetic",
+  "reps": 400,
+  "settings": 48,
+  "rows": 691200,
+  "runtime_seconds": 131.38229870796204,
+  "technical": false,
+  "seed": 20261114,
+  "code_sha256": "9e209bbd1faecdd212d08a78b541816201d41cd069507e6440fcce1db1905369"
+}

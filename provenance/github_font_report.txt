@@ -1,0 +1,25 @@
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+THPKVT+NimbusRomNo9L-Medi            Type 1            Custom           yes yes yes     39  0
+QAAAAE+NimbusRomNo9L-Regu            Type 1            Custom           yes yes yes     40  0
+LPCPTW+NimbusRomNo9L-ReguItal        Type 1            Custom           yes yes yes     43  0
+ILPIBX+CMMI10                        Type 1            Builtin          yes yes yes     81  0
+PXVGIG+CMR7                          Type 1            Builtin          yes yes yes     82  0
+TDKAUN+CMR10                         Type 1            Builtin          yes yes yes     84  0
+ZPLXMH+CMEX10                        Type 1            Builtin          yes yes yes     85  0
+LOMVEI+CMMI7                         Type 1            Builtin          yes yes yes     86  0
+BEFJNN+CMSY10                        Type 1            Builtin          yes yes yes     87  0
+UCGEZW+MSBM10                        Type 1            Builtin          yes yes yes     88  0
+GKHTVD+CMMI9                         Type 1            Builtin          yes yes yes    113  0
+FBVOCL+CMR9                          Type 1            Builtin          yes yes yes    114  0
+PXBGHL+CMSY7                         Type 1            Builtin          yes yes yes    117  0
+BMQQDV+DejaVuSans                    CID TrueType      Identity-H       yes yes yes    132  0
+BMQQDV+DejaVuSans                    CID TrueType      Identity-H       yes yes yes    171  0
+BMQQDV+DejaVuSans                    CID TrueType      Identity-H       yes yes yes    196  0
+BMQQDV+DejaVuSans                    CID TrueType      Identity-H       yes yes yes    206  0
+FJRFFR+NimbusMonL-Regu               Type 1            Custom           yes yes yes    252  0
+FOPJIV+CMSY9                         Type 1            Builtin          yes yes yes    307  0
+HBIEHQ+CMSY6                         Type 1            Builtin          yes yes yes    309  0
+MQTNQY+CMR6                          Type 1            Builtin          yes yes yes    310  0
+CCLFKW+MSBM7                         Type 1            Builtin          yes yes yes    321  0
+CDNKSX+CMMI5                         Type 1            Builtin          yes yes yes    322  0

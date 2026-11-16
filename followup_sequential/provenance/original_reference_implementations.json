@@ -1,0 +1,15 @@
+{
+  "accessed": "2026-11-14",
+  "wang": {
+    "paper": "https://proceedings.mlr.press/v136/wang20a.html",
+    "code": "https://github.com/MLforHealth/confounder-acquisition/blob/main/code/simulate_al_ihdp.py",
+    "blob_sha": "041e0a92027bcd6f107f859ca5b0db9a60ebb68f",
+    "note": "Inspected mmd_rbf and compute_final_loss. Independent score implementation with formula tests; author code not vendored."
+  },
+  "chen_lumley": {
+    "code": "https://github.com/T0ngChen/multiwave/blob/master/sim.r",
+    "blob_sha": "d1382151a2e6b3e322baf7d57e6e2f8d59e142e4",
+    "doi": "10.1002/sim.8760",
+    "implemented": "integer Neyman principle only; no Bayesian/raking full-pipeline claim"
+  }
+}

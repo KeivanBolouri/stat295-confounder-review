@@ -1,0 +1,20 @@
+[
+  {
+    "kind": "primary",
+    "n": 1500,
+    "frac": 0.15,
+    "native": true,
+    "conf": "uniform",
+    "winner": 1,
+    "sid": 0
+  },
+  {
+    "kind": "primary",
+    "n": 24000,
+    "frac": 0.6,
+    "native": false,
+    "conf": "boundary",
+    "winner": 3,
+    "sid": 47
+  }
+]

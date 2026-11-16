@@ -1,0 +1,41 @@
+{
+  "revised_utc": "2026-11-15T15:55:22.835951+00:00",
+  "purpose": "Address three final-project submission issues: code, contribution scope, NHANES interpretation",
+  "input_report_library_file_id": "libfile_ebe4368c0808819195925972732ab44d",
+  "input_report_zip_library_file_id": "libfile_fc363674ba348191a97cd8af8e6dd8fc",
+  "numerical_source_archive_library_file_id": "libfile_9ccac6dcea688191b45e73ff1b3e5ad2",
+  "frozen_numerical_sources_unchanged": true,
+  "all_original_replicate_files_unchanged": true,
+  "regenerated_summary_exactly_matches_archived_summary": true,
+  "full_validation_simulations_rerun": false,
+  "computational_tests_passed": 10,
+  "numeric_verification_file": "provenance/submission_numeric_verification.json",
+  "code_and_notebook_syntax_checks": true,
+  "official_style_files_unchanged": {
+    "icml2026.sty": true,
+    "icml2026.bst": true
+  },
+  "pdf": {
+    "pages": 9,
+    "main_text_last_page": 7,
+    "reference_pages": [
+      7,
+      8
+    ],
+    "appendix_pages": [
+      9
+    ],
+    "all_pages_visually_reviewed": true,
+    "all_fonts_embedded": true,
+    "overfull_text": false,
+    "undefined_references": false,
+    "sha256": "efe976d3a0b00fe69a67f2346d3adf358fbdbe95e26d7b8e57b41fd02fc1126e"
+  },
+  "result_sha256": {
+    "results/synthetic/replicates.csv.gz": "0ac30a0116822df573f693e1765c562f24cc848623e57c25d5d7daf2d1cea1e6",
+    "results/plasmode/replicates.csv.gz": "2fcc12ef34a245d598ddc8d45534bc49baa0a8e87b6577212187f7965ec1f33b",
+    "results/observed/replicates.csv.gz": "3d6bca695c66278b94d865e5b6260b63c13d2b6d7554f4ee0531ca7e250c0110",
+    "results/legacy_stability/replicates.csv.gz": "85dae2780dbe0115324267cb341be841f670d1e844e2455d243fc4472c8c9ab4"
+  },
+  "notes": "Prose transcription corrections documented in SUBMISSION_NOTES.md; no scientific result was tuned or replaced."
+}

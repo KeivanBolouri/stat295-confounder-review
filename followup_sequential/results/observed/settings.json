@@ -1,0 +1,20 @@
+[
+  {
+    "kind": "observed",
+    "n": 12281,
+    "budget": 1500,
+    "native": false,
+    "conf": "observed",
+    "winner": -1,
+    "sid": 3000
+  },
+  {
+    "kind": "observed",
+    "n": 12281,
+    "budget": 4500,
+    "native": false,
+    "conf": "observed",
+    "winner": -1,
+    "sid": 3001
+  }
+]

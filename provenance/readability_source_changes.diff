@@ -1,0 +1,795 @@
+--- previous/report/manuscript.tex.in
++++ revised/report/manuscript.tex.in
+@@ -3,10 +3,12 @@
+ \documentclass{article}
+ 
+ \usepackage[T1]{fontenc}
++\usepackage[english]{babel}
+ \usepackage{microtype}
+ \usepackage{graphicx}
+ \usepackage{booktabs}
+ \usepackage{array}
++\usepackage{placeins}
+ \usepackage{hyperref}
+ \usepackage{xurl}
+ 
+@@ -32,13 +34,29 @@
+ \newcommand{\expit}{\operatorname{expit}}
+ \newcommand{\SDhat}{\widehat{\mathrm{SD}}}
+ 
+-\icmltitlerunning{Confounder Acquisition for Treatment-Rule Selection}
++\icmltitlerunning{Confounder Review for Treatment-Rule Selection}
++
++% Only presentation labels are normalized; generated numerical fields are unchanged.
++\ExplSyntaxOn
++\tl_new:N \g_statrows_tl
++\NewDocumentCommand{\PrepareMethodRows}{m}{
++  \tl_gset:Nn \g_statrows_tl {#1}
++  \tl_greplace_all:Nnn \g_statrows_tl {Original~IF--Neyman}{IF--Neyman}
++  \tl_greplace_all:Nnn \g_statrows_tl {Original~gap--Neyman}{Gap--Neyman}
++  \tl_greplace_all:Nnn \g_statrows_tl {IF,~all~available~information}{IF--Neyman~(all~records)}
++  \tl_greplace_all:Nnn \g_statrows_tl {Sequential~IF,~full~score}{Sequential~IF}
++  \tl_greplace_all:Nnn \g_statrows_tl {Sequential~IF,~original~score}{Sequential~IF~(original~score)}
++  \tl_greplace_all:Nnn \g_statrows_tl {Sequential~gap,~full~score}{Sequential~gap}
++}
++\NewExpandableDocumentCommand{\MethodRows}{}{\tl_use:N \g_statrows_tl}
++\ExplSyntaxOff
+ 
+ \begin{document}
++\typeout{STAT295 English hyphenation: language=\the\language; left=\the\lefthyphenmin; right=\the\righthyphenmin}
+ 
+ \twocolumn[
+-  \icmltitle{Confounder Acquisition for Treatment-Rule Selection:\\
+-    Published Scores, Sample Use, and an NHANES Illustration}
++  \icmltitle{Confounder Review for Treatment-Rule Selection:\\
++    Batch Comparisons and a Sequential Follow-up}
+ 
+   \begin{icmlauthorlist}
+     \icmlauthor{Keivan Bolouri}{uci}
+@@ -47,47 +65,53 @@
+   \icmlaffiliation{uci}{Department of Statistics, University of California, Irvine, CA, USA}
+   \icmlcorrespondingauthor{Keivan Bolouri}{kbolouri@uci.edu}
+ 
+-  \icmlkeywords{two-phase sampling, confounder acquisition, treatment rules, pilot reuse, Monte Carlo study, NHANES}
++  \icmlkeywords{two-phase sampling, confounder review, treatment rules, design-pilot reuse, Monte Carlo study, NHANES}
+ 
+   \vskip 0.3in
+ ]
+ 
+ \printAffiliationsAndNotice{}
+ \hypersetup{
+-  pdftitle={Confounder Acquisition for Treatment-Rule Selection: Published Scores, Sample Use, and an NHANES Illustration},
++  pdftitle={Confounder Review for Treatment-Rule Selection: Batch Comparisons and a Sequential Follow-up},
+   pdfauthor={Keivan Bolouri},
+   pdfsubject={STAT 295 final project report; methodological comparison; unsubmitted course draft}
+ }
+ 
+ \begin{abstract}
+-Recovering missing confounders consumes resources, and acquisition strategies developed for average-effect estimation need not be best for selecting a treatment rule. We compared uniform sampling, IF--Neyman allocation, balanced outcome-dependent sampling, Wang's outcome-error (OE) and covariate-balance (CB) scores, and an exploratory gap-based allocation, all analyzed with a common sequential joint-reconstruction estimator that keeps binary-outcome estimates within probability bounds. Across 48 synthetic settings with 400 replicates each, IF--Neyman reduced mean regret from @@UNIFORM_PP@@ to @@IF_PP@@ percentage points (reduction @@IF_GAIN_PP@@; 95\% Monte Carlo interval @@IF_CI_TEXT@@), while OE and CB increased pooled regret. The gap rule had no established advantage over IF--Neyman. In a controlled continuous-outcome audit, capping weights helped at $N=1{,}500$ without reversing uniform's advantage, and targeting had a small advantage at $N=6{,}000$. In the NHANES-calibrated simulation, IF--Neyman's small gain depended on smoothing. Agreement with the unstable observed-data reference did not establish causal policy improvement. A separate exploratory follow-up observed about @@FU_SEQ_GAP_REL_ABSTRACT@@\% lower mean synthetic regret for sequential gap allocation than for one-batch gap allocation, with mixed NHANES results; the configurations differed in more than update frequency. The contribution is comparative evidence about sample use, stabilization and acquisition objectives within the studied settings; clinical policy validity and a superior new algorithm remain unestablished.
++Which records should be reviewed when missing confounders are costly to obtain? This report asks whether targeted review improves the choice of a treatment rule compared with uniform review. We compare six review strategies under matched budgets and a common estimator, using simulations, a calibrated plasmode and an observed-reference experiment based on NHANES. In the primary simulations, IF--Neyman reduced mean regret by about 5\% relative to uniform review. Reusing design-pilot records had a larger effect than changing the review strategy. In a separate exploratory follow-up, Sequential contrast reduced mean regret by about 8\% relative to one-batch Gap--Neyman, but no additional benefit was established over Sequential gap. The NHANES-based experiments did not show a consistent advantage. The practical lesson is to evaluate the review strategy together with how design-pilot records are used, and to distinguish improvements in simulated rule selection from agreement with an observational reference.
+ \end{abstract}
+ 
+ \section{Background}
+ \label{sec:background}
+ 
+-Acquiring additional covariate values can improve a treatment decision, but the benefit depends on which records are recovered and how the completed information is analyzed. Our question is empirical: when does targeted recovery improve selection among a small set of treatment rules at a fixed recovery cost? The study follows an explicit aims, data-generating mechanisms, estimands, methods and performance-measures framework \citep{morris2019simulation}. It evaluates acquisition strategies; it is not an application of reinforcement learning to a longitudinal intervention.
++Reviewing a record to obtain missing confounders can improve a treatment decision, but review has a cost. In clinical work, this can mean chart review for a patient. We ask which records to review when the goal is to choose among treatment rules at a fixed budget. The study follows an explicit aims, data-generating mechanisms, estimands, methods and performance-measures framework \citep{morris2019simulation}. It compares review strategies rather than longitudinal reinforcement-learning interventions.
+ 
+ \paragraph{Scope and contribution.}
+-This is a methodological comparison under matched acquisition costs and a common analysis. We evaluate whether strategies developed for effect estimation also help rule selection, and how pilot reuse, cohort size and estimator stabilization change that comparison. The one-batch gap allocation is exploratory; the sequential follow-up has a separately defined comparison. No optimality theorem is asserted.
++This is a methodological comparison under matched review costs and a common analysis. The primary comparison asks whether strategies developed for effect estimation also help rule selection. It also examines design-pilot reuse, cohort size and estimator stabilization. A separate exploratory follow-up compares sequential review strategies.
+ 
+ \paragraph{Why causal inference and machine learning are needed.}
+-Choosing whom to treat is a causal question. The value of a rule depends on the outcomes patients would have under treatment and under no treatment, and only one of these is ever observed for each person. In observational data, treated and untreated patients also differ in their confounders, so a direct comparison of outcomes mixes the treatment effect with who chose treatment. Identification therefore rests on consistency, exchangeability given the confounders, and positivity \citep{imbens2015causal}. Because the goal is a decision rather than an average effect, we judge methods by policy regret, the value lost by the selected rule relative to the best rule, as in offline policy learning \citep{zhao2012owl,tsiatis2019dtr,athey2021policy,ge2026review}. Machine learning is needed in two places. The nuisance functions (propensity, outcome regression, and the conditional law of the missing confounders) must be estimated from data, and the acquisition rules are themselves learned scores that decide which records to complete \citep{wang2020confounding}. Influence functions, the basis of doubly robust estimation \citep{robins1994missing,kennedy2023dr}, supply one such score.
++Choosing a treatment rule is a causal question. Its value depends on outcomes under treatment and no treatment, although each record contains only one observed outcome. Treatment and confounders are associated in observational data, so an unadjusted outcome comparison can mix treatment effects with confounding. Identification requires consistency, exchangeability given the confounders, and positivity \citep{imbens2015causal}. We assess regret: the rule value lost by choosing an estimated rule instead of the best rule. This is the decision objective studied in offline rule learning \citep{zhao2012owl,tsiatis2019dtr,athey2021policy,ge2026review}. Machine learning estimates the propensity, outcome means and missing-confounder distributions. It also supplies learned scores for choosing records to review \citep{wang2020confounding}. Influence functions provide one such score \citep{robins1994missing,kennedy2023dr}.
+ 
+ \paragraph{Challenges.}
+-Three features make the problem hard. First, the confounders are missing for most records and completing a record has a cost, so the analysis must handle a two-phase design in which recovery can depend on the observed outcome \citep{neyman1934representative,robins1994missing,chen2020multiwave}. Second, a design that is efficient for an average effect need not be efficient for choosing a rule: rule choice depends on effects near the age thresholds where candidate rules disagree. Third, the selected rule is a discrete output, so small errors in estimated value can change it, and differences between designs are small enough that Monte Carlo error must be controlled explicitly.
++Three features make the problem hard. First, review can depend on the observed outcome, so the analysis must account for a two-phase design \citep{neyman1934representative,robins1994missing,chen2020multiwave}. Second, efficient estimation of an average effect need not give efficient rule selection: competing rules differ only in some age groups. Third, rule selection is discrete. Small estimation errors can change the selected rule, so small differences between strategies require precise Monte Carlo comparisons.
+ 
+ \paragraph{Relation to published work.}
+-\citet{wang2020confounding} proposed outcome-error and covariate-balance scores for acquiring missing confounders to estimate an average treatment effect, and \citet{chen2020multiwave} used influence functions with Neyman allocation for efficient regression estimation in multiwave two-phase designs. Neither targets the choice among treatment rules. This report compares these acquisition principles, a balanced outcome-dependent baseline \citep{zhou2011ods} and an exploratory gap-based extension when the downstream goal is rule selection measured by regret.
++\citet{wang2020confounding} proposed outcome-error (OE) and covariate-balance (CB) scores for reviewing missing confounders to estimate an average treatment effect (ATE). \citet{chen2020multiwave} used influence functions with Neyman allocation for multiwave two-phase estimation. We compare these principles, a balanced outcome-dependent strategy \citep{zhou2011ods}, and Gap--Neyman for rule selection. The ordered two-confounder setting also relates to the author's earlier preprint on monotone sequential missing at random (MAR) \citep{bolouri2026coarsening}. This report asks which records to review and uses a simpler finite-cell plug-in analysis for its primary comparison, rather than the preprint's estimator.
+ 
+ \paragraph{Data.}
+-We use a synthetic grid with known truth (\cref{sec:experiments}), a retained continuous-outcome generator from earlier project work (\cref{sec:bridge}), and an NHANES 1999--2008 cohort linked to 2019 mortality files, used both as an observed-data reference and to calibrate a known-truth plasmode (\cref{sec:nhanes}). Section~\ref{sec:followup} reports a separately frozen follow-up using fresh simulation draws.
++We use a synthetic grid with known truth (\cref{sec:experiments}), a continuous-outcome simulation from an earlier version of this project (called V3 below; \cref{sec:bridge}), and NHANES 1999--2008 linked to 2019 mortality files (\cref{sec:nhanes}). NHANES supplies the covariates for a calibrated plasmode and the data for an observed-reference experiment. \Cref{sec:followup} reports a separately frozen follow-up using fresh simulation draws.
++
++\paragraph{Roadmap.}
++\Cref{sec:methods} defines the review strategies and common estimator. \Cref{sec:results} presents the primary comparison and the V3 stability analysis. \Cref{sec:nhanes} gives the NHANES-based experiments, and \cref{sec:followup} presents the exploratory sequential follow-up. \Cref{sec:discussion} discusses the findings and limitations. The appendices give simulation details and the complete sequential algorithm and comparisons.
+ 
+ \section{Methods}
++\label{sec:methods}
++
++We compare review strategies at the same cost using a common analysis.
+ 
+ \subsection{Target and review design}
+ 
+-Let $H$ denote cheap covariates, $A$ binary treatment, $Y$ a favorable binary outcome, and $L_1, L_2$ binary expensive covariates. Six prespecified rules treat nobody, ages 65+, 60+, 55+, 50+, or everybody. The target is policy improvement relative to no treatment,
++Let $H$ denote cheap covariates, $A$ binary treatment, $Y$ a favorable binary outcome, and $L_1,L_2$ binary expensive confounders. Six prespecified treatment rules assign treatment to no records, ages 65+, 60+, 55+, 50+, or all records. Rule value is improvement relative to no treatment,
+ \begin{equation}
+ \begin{aligned}
+ W(d) &= \sum_h p_h\, d(h)\,\tau_h,\\
+@@ -97,11 +121,13 @@
+ \end{equation}
+ In simulations $\mu_a$ and $p_h$ are known. Regret is $\max_d W(d) - W(\widehat{d})$. A causal interpretation requires consistency, exchangeability given $(H,L)$ and treatment positivity. These are simulation properties, not verified facts for the observed NHANES cohort.
+ 
+-We randomly assign one quarter of the cohort to a design pilot. Initial recording is nested: $\mathbb{P}(R_1=1)=.35$, $\mathbb{P}(R_2=1)=.10$, independent of values. In the native single-missing-confounder panel, $L_1$ is fully observed. One third of the paid budget buys uniformly selected pilot recoveries. The rest buys a single main batch among nonpilot records. Recovering $L_1$ costs 1 unit and $L_2$ costs 2; a person with neither observed costs 3 to complete. All methods receive identical quotas within each recording pattern, so they complete exactly the same number of charts at the same cost. These are stylized acquisition units, not measured clinical chart-review prices.
+-
+-The paired reuse analysis retains pilot records in the final estimator; the exclusion analysis removes them. Allocations and generated data are identical between these analyses. This isolates use of the pilot records, not every consequence of adaptive estimation.
++We randomly assign one quarter of the cohort to the \emph{design pilot}, the records reserved for initial planning. Initial recording is nested: $\mathbb{P}(R_1=1)=.35$ and $\mathbb{P}(R_2=1)=.10$, independently of values. In the single-missing-confounder panel, $L_1$ is fully observed. The \emph{paid pilot} consists of uniform reviews within the design pilot and uses one third of the review budget. The remaining budget pays for one main batch outside the design pilot. Reviewing missing $L_1$ costs 1 unit and missing $L_2$ costs 2 units; obtaining both costs 3. All strategies have the same recording-pattern quotas, reviewed-record counts and total cost. These costs are stylized review units.
++
++The paired reuse analysis retains all design-pilot records in the final estimator; the exclusion analysis removes them. Review selections and generated data are identical between these analyses. This comparison isolates design-pilot reuse within the tested analysis.
+ 
+ \subsection{Published comparators and explicit adaptations}
++
++\Cref{tab:methods} defines the original review strategies and their implementation boundaries.
+ 
+ \begin{table}[t]
+ \caption{Comparison set and reproduction boundary.}
+@@ -113,11 +139,11 @@
+ \toprule
+ Method & Implemented rule and boundary of reproduction \\
+ \midrule
+-Uniform & Simple random sampling inside each recording pattern. \\
+-IF--Neyman & Conditional SD of an estimated ATE influence function; integer Neyman allocation over phase-one cells. This instantiates the influence-function/Neyman principle used in multiwave designs \citep{chen2020multiwave}; it does not reproduce Chen--Lumley's Bayesian pilot or final raking estimator. \\
+-Balanced ODS & Equal case/control phase-two quotas, subject to availability; a classical outcome-dependent baseline. The continuous-outcome empirical-likelihood method of \citet{zhou2011ods} is not implemented. \\
+-Wang OE / CB & Published outcome-error and expected post-addition RBF-MMD-squared scores \citep{wang2020confounding}. Native score ranking with random ties; a common smoothed categorical learner replaces the paper's learners. One main batch is used. \\
+-Gap--Neyman & Our exploratory extension: IF priority multiplied by rule disagreement divided by the estimated rule-value gap, with floor 0.005. No novelty or optimality theorem is asserted. \\
++Uniform & Uniform review: random selection within each recording pattern. \\
++IF--Neyman & Conditional standard deviation (SD) of an estimated ATE influence function, with integer Neyman allocation over phase-one cells \citep{chen2020multiwave}. The Bayesian design pilot and final raking estimator are not reproduced. \\
++Balanced ODS & Equal case/control review quotas, subject to availability \citep{zhou2011ods}. The continuous-outcome empirical-likelihood analysis is not reproduced. \\
++Wang OE / Wang CB & Published outcome-error and expected post-addition RBF-MMD-squared scores \citep{wang2020confounding}. One-batch ranking uses random ties and a common categorical learner. \\
++Gap--Neyman & Exploratory IF priority multiplied by rule disagreement and divided by the estimated rule-value gap, with floor 0.005. \\
+ \bottomrule
+ \end{tabular}
+ \end{small}
+@@ -125,16 +151,16 @@
+ \vskip -0.1in
+ \end{table}
+ 
+-The native OE/CB panel has one missing binary confounder, fully observed $(H, L_1)$ and a constant acquisition cost. The ordered panel integrates over four latent states when both covariates are missing, or two states when $L_1$ is known. Those ordered recoveries and the shared cost-pattern quotas are declared extensions. No method is labeled an exact reproduction of an entire published experimental pipeline.
++The native Wang OE/Wang CB panel has one missing binary confounder, fully observed $(H,L_1)$ and constant review cost. The ordered panel sums over four latent states when both confounders are missing, or two when $L_1$ is known. Ordered review and shared recording-pattern quotas are extensions.
+ 
+ \subsection{Bounded common analysis}
+ 
+-Acquisition can depend on the observed outcome. We therefore estimate
++Review can depend on the observed outcome. We therefore estimate
+ \begin{equation}
+ \widehat{p}_1(l_1 \mid h,a,y), \qquad \widehat{p}_2(l_2 \mid h,a,y,l_1)
+ \label{eq:conditionals}
+ \end{equation}
+-using records in which the required expensive value is recorded. For each binary conditional probability, we add a fixed pseudo-count strength $\lambda$ times a pooled conditional prior. Pooling for $L_1$ is over $h$ within $(a,y)$, and for $L_2$ within $(a,y,l_1)$; the pooled prior itself has Jeffreys half-count smoothing. The primary strength is $\lambda=2$, with .5 and 8 prespecified sensitivity analyses.
++using records in which the required expensive value is observed. The \emph{smoothing strength} $\lambda$ controls a fixed pseudo-count contribution from a pooled conditional prior. Pooling for $L_1$ is over $h$ within $(a,y)$, and for $L_2$ within $(a,y,l_1)$. The pooled prior uses Jeffreys half-counts. The primary analysis uses $\lambda=2$; $\lambda=0.5$ and $8$ are prespecified sensitivities.
+ 
+ We reconstruct the joint mass
+ \begin{multline}
+@@ -142,37 +168,37 @@
+ = \widehat{p}(h,a,y)\,\widehat{p}_1(l_1 \mid h,a,y)\,\widehat{p}_2(l_2 \mid h,a,y,l_1)
+ \label{eq:joint}
+ \end{multline}
+-and obtain the conditional outcome means and confounder distributions by summation and normalization. Every estimated outcome mean is in $[0,1]$ and each conditional contrast is in $[-1,1]$. Empty treatment/covariate cells default to outcome mean 0.5. No estimated inverse inclusion weights are used. This is a transparent finite-cell plug-in estimator, not an efficient or exactly unbiased estimator. Pseudo-count bias, sparse support and dependence from an adaptive design remain relevant.
+-
+-Sequential recording MAR conditions on $(H,A,Y)$ for the first covariate and additionally on known $L_1$ for the second. Together with support and increasing cell counts, this motivates the conditional reconstruction. Baseline random recording provides positive observation probabilities, even when a later batch uses deterministic ranking. We do not analyze top-$k$ selection as if it were positive-probability random sampling.
+-
+-For acquisition only, the IF priority uses
++and obtain conditional outcome means and confounder distributions by summation and normalization. Estimated outcome means lie in $[0,1]$ and conditional contrasts in $[-1,1]$. Empty treatment/covariate cells receive outcome mean 0.5. The primary analysis is a finite-cell plug-in estimator and uses no estimated inverse inclusion weights.
++
++Sequential recording MAR conditions on $(H,A,Y)$ for $L_1$ and additionally on observed $L_1$ for $L_2$. This motivates the conditional reconstruction when support and cell counts are adequate. Baseline random recording gives positive observation probabilities, even if later review ranks records deterministically. We do not treat deterministic top-$k$ review as positive-probability random sampling.
++
++For review only, the IF--Neyman priority uses
+ \begin{multline}
+ G = \widehat{\tau}_H + \left\{\frac{A}{\widehat{e}(H,L)} - \frac{1-A}{1-\widehat{e}(H,L)}\right\} \\
+ \times \{Y - \widehat{\mu}_A(H,L)\},
+ \label{eq:if}
+ \end{multline}
+-and the conditional SD over the missing covariates given the phase-one record. Estimated propensity is clipped to $[.05,.95]$ only for this acquisition calculation. Integer allocation uses decreasing marginal priorities $N_s \SDhat_s/\sqrt{n_s(n_s+1)}$.
+-
+-OE ranks absolute factual prediction error, integrating missing covariates under a model that excludes $Y$. CB minimizes expected post-addition biased RBF-MMD-squared with bandwidth 1. We checked OE against a hand calculation and CB against an explicit pairwise-kernel computation. Missing truth is unavailable to all acquisition rules and final estimators.
++and the conditional SD over the missing covariates given the phase-one record. Estimated propensity is clipped to $[.05,.95]$ only for this review calculation. Integer allocation uses decreasing marginal priorities $N_s \SDhat_s/\sqrt{n_s(n_s+1)}$.
++
++OE ranks absolute factual prediction error, integrating missing covariates under a model that excludes $Y$. CB minimizes expected post-addition biased RBF-MMD-squared with bandwidth 1. We checked OE against a hand calculation and CB against an explicit pairwise-kernel computation. Missing truth is unavailable to all review rules and final estimators.
+ 
+ \subsection{Experiments and Monte Carlo analysis}
+ \label{sec:experiments}
+ 
+ \begin{table}[t]
+-\caption{Validation experiments; technical smoke runs used a separate seed. Reps.: replicates per cell.}
++\caption{Original experiments and replication counts. Technical runs used a separate seed. Reps.: replicates per cell.}
+ \label{tab:experiments}
+ \vskip 0.1in
+ \begin{center}
+ \begin{small}
+-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.45cm}>{\raggedright\arraybackslash}p{5.2cm}r@{}}
++\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.95cm}>{\raggedright\arraybackslash}p{4.7cm}r@{}}
+ \toprule
+ Experiment & Factors & Reps. \\
+ \midrule
+ Synthetic & $N=1500, 6000, 24000$; budget$/N=.15, .60$; two recording panels; two confounding patterns; best rule 65+ or 55+ (48 cells) & 400 \\
+-V3 stability & Eight retained continuous-outcome scenarios; $N=1500, 6000$; two proportional budgets; original/capped/regression-only analysis & 200 \\
++Earlier-version stability (V3) & Eight retained continuous-outcome scenarios; $N=1500, 6000$; two proportional budgets; original/capped/regression-only analysis & 200 \\
+ Calibrated plasmode & NHANES joint covariates; simulated $A, Y$; three sizes, two budgets (6 cells) & 300 \\
+-Observed reference & Fixed real $A, Y$; artificial masks; budgets 1500/4500 (2 cells) & 250 \\
++Observed-reference experiment & Fixed real $A, Y$; artificial masks; budgets 1500/4500 (2 cells) & 250 \\
+ \bottomrule
+ \end{tabular}
+ \end{small}
+@@ -180,9 +206,12 @@
+ \vskip -0.1in
+ \end{table}
+ 
+-The primary pool weights the 48 synthetic cells equally, reuses the pilot and fixes $\lambda=2$. Paired regret contrasts against uniform for OE, CB and IF--Neyman form a three-test Holm family. Intervals describe Monte Carlo uncertainty, not clinical sampling uncertainty or estimator coverage. Other comparisons are exploratory. The local protocol and numerical code were hashed before validation; this was not external preregistration.
++\Cref{tab:experiments} summarizes the experiments. The primary pool gives equal weight to 48 synthetic cells, retains the design pilot and uses $\lambda=2$. Paired regret contrasts against uniform review for Wang OE, Wang CB and IF--Neyman form a three-test Holm family. We report Monte Carlo (MC) intervals and MC standard errors (MCSE) for simulation error. Other comparisons are exploratory. The local protocol and numerical code were hashed before validation; this was not external preregistration.
+ 
+ \section{Results}
++\label{sec:results}
++
++We first assess the original strategies on the synthetic grid, then examine the earlier continuous-outcome comparison.
+ 
+ \subsection{Synthetic comparison}
+ 
+@@ -205,28 +234,36 @@
+ \vskip -0.1in
+ \end{table}
+ 
+-IF--Neyman reduced pooled regret by @@IF_GAIN_PP@@pp (95\% MC interval @@IF_CI_TEXT@@), a @@IF_REL@@\% relative reduction. The Holm-adjusted Monte Carlo $p$-value was @@IF_P@@. The absolute gain was small. OE and CB had higher pooled regret than uniform, with reductions $@@OE_GAIN_PP@@$pp and $@@CB_GAIN_PP@@$pp respectively; both intervals excluded zero in the unfavorable direction. These results concern the specified scores, learner and rule-selection target; they do not refute published ATE results in other settings.
+-
+-The exploratory gap rule had the lowest pooled mean regret. Its gain over IF--Neyman was only @@GAP_IF_PP@@pp (95\% MC interval @@GAP_IF_CI@@); this does not establish an improvement over the established allocation principle. IF--Neyman had a lower paired mean regret in 33/48 cells, and gap--Neyman in 37/48. These counts are descriptive, without cellwise multiplicity claims.
++Does targeted review reduce regret relative to uniform review? IF--Neyman reduced pooled regret by @@IF_GAIN_PP@@~pp (95\% MC interval @@IF_CI_TEXT@@), a @@IF_REL@@\% relative reduction (\cref{tab:synthetic}). The Holm-adjusted MC $p$-value was @@IF_P@@. This is a small absolute gain. Wang OE and Wang CB increased regret by 0.02332~pp and 0.00983~pp, respectively; both intervals excluded zero. These comparisons concern the specified scores, learner and rule-selection target.
++
++Gap--Neyman had the lowest pooled mean regret. Its gain over IF--Neyman was @@GAP_IF_PP@@~pp (95\% MC interval @@GAP_IF_CI@@), so no additional benefit was established. IF--Neyman had lower paired mean regret than uniform review in 33/48 cells, and Gap--Neyman in 37/48 cells. These counts are descriptive, without cellwise multiplicity claims.
+ 
+ \begin{figure*}[t]
+ \begin{center}
+-\centerline{\includegraphics[width=0.92\textwidth]{fig1.pdf}}
+-\caption{Increasing cohort size reduces regret for every method. Points average the two budgets, confounding patterns and true winners within each panel; bars are 95\% Monte Carlo intervals. Pilot reused, strength 2. Larger relative gains can occur when absolute regret is already very small.}
++\centerline{\begin{minipage}{0.86\textwidth}
++\setlength{\unitlength}{\linewidth}
++\begin{picture}(1,0.54)
++\put(0.035,0){\includegraphics[width=0.965\linewidth,trim=18pt 0 0 0,clip]{fig1.pdf}}
++\put(0.010,0.11){\rotatebox{90}{\footnotesize Mean regret (pp)}}
++\end{picture}
++\end{minipage}}
++\caption{Increasing cohort size reduces regret for every method. Points average the two budgets, confounding patterns and true winners within each panel; bars are 95\% MC intervals. Design pilot reused, $\lambda=2$. Larger relative gains can occur when absolute regret is already very small.}
+ \label{fig:cohort}
+ \end{center}
+ \vskip -0.25in
+ \end{figure*}
+ 
+-Pilot accuracy rose from 24--32\% at $N=1500$ to 70--83\% at $N=24000$. These are scenario-specific diagnostics. Reuse reduced uniform regret by @@REUSE_PP@@pp (95\% MC interval @@REUSE_CI@@), exceeding the primary acquisition-method gain. Sample use can matter more than allocation choice.
++Larger cohorts reduced regret for every method (\cref{fig:cohort}). Design-pilot accuracy rose from 24--32\% at $N=1500$ to 70--83\% at $N=24000$. Reusing design-pilot records reduced uniform-review regret by @@REUSE_PP@@~pp (95\% MC interval @@REUSE_CI@@). This exceeds the primary between-strategy gain and shows why use of the design pilot matters.
+ 
+ \subsection{Controlled bridge to the earlier continuous-outcome study}
+ \label{sec:bridge}
+ 
+-We retained the V3 continuous-outcome generator, pilot, fitted models and allocations, and changed evaluation on the same draws. ``Cap10'' clips inverse-treatment residual weights to $[-10,10]$; conditional posterior probabilities and fitted regressions remain unchanged. A regression-only contrast is a separate diagnostic. Larger cohorts multiply each of the pilot and two analysis folds by 4, with budgets also multiplied by 4. Thus the sample-size bridge preserves the scenario family and budget intensity.
++We ask whether unstable weights explain the earlier rankings and whether those rankings change with cohort size. In V3, ATE-full allocates reviews to minimize an estimated variance objective for the overall ATE. Disagreement balances reviews across age groups where the best design-pilot rule differs from competitors within 1.64 estimated standard errors; the closest competitor is used if none qualifies. Gap-full minimizes the largest estimated variance of rule-value differences divided by a squared stabilized gap. The gap scale is the maximum of the estimated gap, 1.64 estimated standard errors and 0.01. The suffix ``-full'' means a review obtains both confounders for the same record.
++
++V3 uses a separately generated design pilot and two analysis folds. We retained its generator, fitted models and review selections, then changed evaluation on the same draws. ``Cap10'' clips inverse-treatment residual weights to $[-10,10]$; conditional probabilities and fitted regressions stay fixed. A regression-only contrast is an additional diagnostic. Larger cohorts multiply the design pilot, both analysis folds and the budgets by 4. \Cref{tab:bridge} reports regret in the continuous outcome's units, which differ from percentage points.
+ 
+ \begin{table}[t]
+-\caption{Mean continuous-outcome regret under original and capped weights. The scale differs from the binary-outcome tables. Eight scenarios and both budgets are pooled at each size.}
++\caption{Mean continuous-outcome regret under original and capped weights. Regret is in continuous outcome units. Eight scenarios and both budgets are pooled at each size.}
+ \label{tab:bridge}
+ \vskip 0.1in
+ \begin{center}
+@@ -246,14 +283,20 @@
+ \vskip -0.1in
+ \end{table}
+ 
+-At $N=1500$, capping reduced uniform regret by 0.00450 (95\% MC interval [0.00326, 0.00574]) and its conditional-effect MSE from 0.661 to 0.268. However, uniform still outperformed gap-full: the uniform-minus-gap regret difference was $-0.00515$ ([$-0.00699$, $-0.00331$]). Weight instability mattered, but clipping alone did not explain the allocation ranking.
+-
+-At $N=6000$, the capped gap-full allocation improved regret over capped uniform by 0.000649 ([0.000219, 0.001078]). A small advantage was also present without capping. This is a controlled example of a ranking change with sample size, not a universal threshold at 6000. The extreme estimated conditional effect at $N=1500$ fell from 17.57 to 5.66 with capping; continuous outcomes have no natural $[-1,1]$ effect bound. Capping can introduce bias, and it does not by itself establish valid inference.
++At $N=1500$, capping reduced uniform-review regret by 0.00450 (95\% MC interval [0.00326, 0.00574]) and conditional-effect MSE from 0.661 to 0.268. Uniform review still outperformed Gap-full: their regret difference was $-0.00515$ ([$-0.00699$, $-0.00331$]). Thus weight instability mattered, but clipping alone did not explain the ranking (\cref{fig:bridge}).
++
++At $N=6000$, capped Gap-full reduced regret relative to capped uniform review by 0.000649 ([0.000219, 0.001078]). A small advantage was also present without capping. The ranking therefore changed with sample size within this scenario family. The extreme estimated conditional effect at $N=1500$ fell from 17.57 to 5.66 after capping.
+ 
+ \begin{figure*}[t]
+ \begin{center}
+-\centerline{\includegraphics[width=0.78\textwidth]{fig2.pdf}}
+-\caption{Gap-full versus uniform in the retained V3 family. Same allocations are evaluated under each scoring variant. Intervals are paired 95\% Monte Carlo intervals, averaging both budgets and eight scenarios. This figure, rather than a direct comparison between V3 and the new binary experiment, isolates the controlled bridge.}
++\centerline{\begin{minipage}{0.78\textwidth}
++\setlength{\unitlength}{\linewidth}
++\begin{picture}(1,0.405)
++\put(0.060,0){\includegraphics[width=0.940\linewidth,trim=29pt 0 0 0,clip]{fig2.pdf}}
++\put(0.010,0.035){\rotatebox{90}{\shortstack{\scriptsize Uniform regret $-$ Gap-full regret\\\scriptsize (continuous outcome units)}}}
++\end{picture}
++\end{minipage}}
++\caption{Gap-full versus uniform review in the V3 experiment. Same allocations are evaluated under each scoring variant. Intervals are paired 95\% MC intervals, averaging both budgets and eight scenarios. This figure, rather than a direct comparison between V3 and the new binary experiment, isolates the controlled bridge.}
+ \label{fig:bridge}
+ \end{center}
+ \vskip -0.25in
+@@ -262,31 +305,34 @@
+ \section{NHANES illustration and calibrated plasmode}
+ \label{sec:nhanes}
+ 
++NHANES provides a covariate base for a calibrated plasmode and a fitted reference for an observed-reference experiment.
++
+ \subsection{Cohort and reference target}
+ 
+-The original public-data pipeline combines NHANES 1999--2008 with the 2019 public linked mortality files \citep{nchs2026nhanes}. Its eligible complete-covariate subset has 12,281 adults aged 40--79, including 2,356 statin users and 10,373 survivors beyond 120 months after examination. Initial eligibility and availability requirements also included smoking, hypertension, survey identifiers and the other pipeline variables. This report uses age group, sex, diabetes and cardiovascular history as 40 cheap strata, with obesity (BMI $\geq 30$) and low income-to-poverty ratio ($<1.3$) as expensive binary covariates.
+-
+-The target is the unweighted empirical cohort. We do not estimate nationally representative effects. Statin use is prevalent past-month use; pretreatment timing, natural MAR and adequate confounding adjustment are unverified. Public mortality follow-up times can be replaced with synthetic values for confidentiality, while vital status is preserved \citep{nchs2026nhanes}; the derived 10-year endpoint is consequently an illustration, not adjudicated clinical ground truth.
+-
+-Observed $A$ and $Y$ are retained in the masking experiment. Its reference is the strength 2 full-data standardized functional, with best rule 50+. No causal truth is asserted. An unstratified cluster bootstrap of 149 cohort PSUs selected that same reference rule in 46.3\% of 300 draws (55+: 36.3\%, all: 16.7\%). This bootstrap characterizes the empirical reference's instability; it is not complex-survey population inference or an adaptive-estimator coverage study.
++The public-data pipeline combines NHANES 1999--2008 with the 2019 public linked mortality files \citep{nchs2026nhanes}. The complete-covariate subset has 12,281 records aged 40--79, including 2,356 statin users and 10,373 survivors beyond 120 months. Eligibility also required smoking, hypertension, survey identifiers and other pipeline variables. Age group, sex, diabetes and cardiovascular history define 40 cheap strata. Obesity (BMI $\geq30$) and low income-to-poverty ratio ($<1.3$) are the expensive binary confounders.
++
++The target is the unweighted empirical cohort. Statin use denotes prevalent past-month use. The 10-year outcome uses public mortality follow-up; its interpretation limits are in \cref{sec:limitations}.
++
++The observed-reference experiment retains $A$ and $Y$ and artificially masks confounder values. Its reference is the full-data standardized functional at $\lambda=2$, whose best rule is 50+. An unstratified cluster bootstrap of 149 cohort PSUs selected that rule in 46.3\% of 300 draws (55+: 36.3\%; all: 16.7\%). The age-specific associations in \cref{fig:nhanes} show why the reference rule is unstable.
+ 
+ \begin{figure*}[t]
+ \begin{center}
+-\centerline{\includegraphics[width=0.78\textwidth]{fig3.pdf}}
+-\caption{Full-data standardized survival association by age. Bars are 2.5th/97.5th percentile empirical PSU-bootstrap limits. The positive point contrast at ages 50--54 is uncertain, helping explain instability between the 50+ and 55+ reference rules. The associations are not verified causal statin effects.}
++\centerline{\footnotesize Observed-reference experiment}
++\centerline{\includegraphics[width=0.78\textwidth,trim=0 0 0 18pt,clip]{fig3.pdf}}
++\caption{Full-data standardized survival association by age. Bars are 2.5th/97.5th percentile empirical PSU-bootstrap limits. The uncertain contrast at ages 50--54 helps explain instability between the 50+ and 55+ reference rules.}
+ \label{fig:nhanes}
+ \end{center}
+ \vskip -0.25in
+ \end{figure*}
+ 
+-\subsection{Known-truth calibrated environment}
+-
+-We fit logistic treatment and outcome models to the real observed data and resample a smoothed empirical $(H,L)$ distribution. Treatment and outcome are then simulated afresh. Propensity is clipped to $[.10,.90]$ and baseline survival to $[.10,.86]$; the upper baseline bound is active in 34.4\% of covariate cells. Imposed age effects are $(-.10, -.05, .04, .07, .10)$, yielding true best rule 55+. These effects are design choices, not estimates of statin benefit. The calibration and masking experiments share a source cohort and do not provide independent clinical external validation.
++\subsection{Calibrated plasmode}
++
++We fit logistic treatment and outcome models to the real observed data and resample a smoothed empirical $(H,L)$ distribution. Treatment and outcome are then simulated afresh. Propensity is clipped to $[.10,.90]$ and baseline survival to $[.10,.86]$; the upper baseline bound is active in 34.4\% of covariate cells. Imposed age effects are $(-.10, -.05, .04, .07, .10)$, yielding true best rule 55+. These effects are design choices, not estimates of statin benefit. 
+ 
+ \subsection{Performance and estimator sensitivity}
+ 
+ \begin{table}[t]
+-\caption{NHANES-derived experiments, pilot reused and strength 2. Regret/loss is in percentage points. The observed column measures loss relative to the full-data reference functional, not causal regret.}
++\caption{NHANES-derived experiments, design pilot reused and $\lambda=2$. Regret and reference loss are in percentage points. The observed column measures reference loss relative to the full-data reference functional, not causal regret.}
+ \label{tab:nhanes}
+ \vskip 0.1in
+ \begin{center}
+@@ -294,7 +340,7 @@
+ \setlength{\tabcolsep}{3.2pt}
+ \begin{tabular}{@{}lrrrr@{}}
+ \toprule
+- & \multicolumn{2}{c}{Known-truth plasmode} & \multicolumn{2}{c}{Observed reference} \\
++ & \multicolumn{2}{c}{Calibrated plasmode} & \multicolumn{2}{c}{\shortstack{Observed-reference\\experiment}} \\
+ \cmidrule(lr){2-3}\cmidrule(l){4-5}
+ Method & \shortstack[r]{Regret\\(pp)} & \shortstack[r]{Wrong\\(\%)} & \shortstack[r]{Ref.\ loss\\(pp)} & \shortstack[r]{Disagree\\(\%)} \\
+ \midrule
+@@ -306,61 +352,76 @@
+ \vskip -0.1in
+ \end{table}
+ 
+-In the plasmode, IF--Neyman reduced regret by @@PLASMODE_GAIN_PP@@pp (95\% MC interval @@PLASMODE_CI@@), a small secondary comparison. OE, CB and gap--Neyman gains had Monte Carlo intervals spanning zero. In the separate observed-data masking experiment, OE reduced loss to the fitted reference from @@OBS_UNIFORM_PP@@pp to @@OBS_OE_PP@@pp, with reference-rule disagreement falling from 26.4\% to 8.6\%. These are improvements in reference agreement; they do not establish a reduction in true causal regret or a clinical benefit.
++Do review strategies transfer to these NHANES-based experiments? In the calibrated plasmode, IF--Neyman reduced regret by @@PLASMODE_GAIN_PP@@~pp (95\% MC interval @@PLASMODE_CI@@; \cref{tab:nhanes}). Wang OE, Wang CB and Gap--Neyman had MC intervals spanning zero. In the observed-reference experiment, Wang OE reduced reference loss from @@OBS_UNIFORM_PP@@~pp to @@OBS_OE_PP@@~pp. Disagreement with the reference rule fell from 26.4\% to 8.6\%. These experiments assess different targets: known-truth regret and fitted-reference agreement.
+ 
+ \begin{figure*}[t]
+ \begin{center}
+-\centerline{\includegraphics[width=0.92\textwidth]{fig4.pdf}}
+-\caption{The same acquisitions evaluated under three prespecified smoothing strengths. Smoothing affects rankings, especially in the observed reference experiment. No strength was selected after seeing these outcomes. The full-data reference remains fixed at strength 2, so stronger smoothing can improve policy agreement without establishing less biased causal estimation.}
++\centerline{\begin{minipage}{0.86\textwidth}
++\setlength{\unitlength}{\linewidth}
++\begin{picture}(1,0.525)
++\put(0.035,0.040){\includegraphics[width=0.965\linewidth,trim=18pt 20pt 0 0,clip]{fig4.pdf}}
++\put(0.010,0.100){\rotatebox{90}{\footnotesize Regret / reference loss (pp)}}
++\put(0.115,0.345){\color{white}\rule{0.360\linewidth}{0.033\linewidth}}
++\put(0.295,0.350){\makebox(0,0)[b]{\footnotesize Calibrated plasmode}}
++\put(0.635,0.345){\color{white}\rule{0.320\linewidth}{0.033\linewidth}}
++\put(0.790,0.350){\makebox(0,0)[b]{\footnotesize Observed-reference experiment}}
++\put(0.295,0.000){\makebox(0,0)[b]{\footnotesize Smoothing strength $\lambda$}}
++\put(0.790,0.000){\makebox(0,0)[b]{\footnotesize Smoothing strength $\lambda$}}
++\end{picture}
++\end{minipage}}
++\caption{The same reviews evaluated under three prespecified smoothing strengths $\lambda$. The choice of $\lambda$ affects rankings, especially in the observed-reference experiment. No $\lambda$ was selected after seeing these outcomes. The full-data reference remains fixed at $\lambda=2$, so larger $\lambda$ can improve rule agreement without establishing less biased causal estimation.}
+ \label{fig:smoothing}
+ \end{center}
+ \vskip -0.25in
+ \end{figure*}
+ 
+-In the primary synthetic pool, IF--Neyman's gain over uniform remained positive at strengths 0.5, 2 and 8 (@@SYN_IF_HALF_PP@@, @@IF_GAIN_PP@@ and @@SYN_IF_EIGHT_PP@@pp). In the plasmode, its gain changed from @@PL_IF_HALF_PP@@pp at 0.5 to @@PLASMODE_GAIN_PP@@pp at 2 and @@PL_IF_EIGHT_PP@@pp at 8. The apparent advantage is therefore not uniformly robust. In the observed-data experiment, CB had the lowest reference loss at strength 0.5, OE at 2, and several methods had almost zero loss at 8. This large sensitivity limits substantive ranking claims.
+-
+-All @@NEW_ROWS@@ binary-outcome result rows were finite and bounded; costs and matched completion counts passed audit. Boundedness does not remove smoothing bias. Cell summaries retain sparsity, propensity-tail, ATE-bias and effect-MSE diagnostics.
+-
++The strategy rankings depend on smoothing strength $\lambda$ (\cref{fig:smoothing}). In the primary synthetic pool, IF--Neyman's gain over uniform review stayed positive at $\lambda=0.5,2,8$ (@@SYN_IF_HALF_PP@@, @@IF_GAIN_PP@@ and @@SYN_IF_EIGHT_PP@@~pp). In the calibrated plasmode, its gain changed from @@PL_IF_HALF_PP@@~pp at $\lambda=0.5$ to @@PLASMODE_GAIN_PP@@~pp at $\lambda=2$ and @@PL_IF_EIGHT_PP@@~pp at $\lambda=8$. In the observed-reference experiment, Wang CB had the lowest reference loss at $\lambda=0.5$, Wang OE at $\lambda=2$, and several methods had almost zero reference loss at $\lambda=8$. These rankings depend on $\lambda$.
++
++All @@NEW_ROWS@@ binary-outcome result rows were finite and bounded. Review costs and matched reviewed-record counts passed audit. Stored cell summaries include sparsity, propensity-tail, ATE-bias and effect-MSE diagnostics.
++
++\FloatBarrier
+ \input{followup.tex}
+ 
+ \section{Discussion}
++\label{sec:discussion}
++
++We interpret the original comparison as the primary result and the sequential follow-up as exploratory evidence.
+ 
+ \subsection{What this study establishes}
+ 
+-The main finding of the original comparison is a small comparative gain for IF--Neyman in the primary synthetic pool: @@IF_GAIN_PP@@pp, or @@IF_REL@@\% relative to uniform. The exploratory gap rule's gain over IF--Neyman has a Monte Carlo interval spanning zero. Pilot reuse has a larger effect than the primary allocation-method difference in this experiment. These findings support evaluating the acquisition strategy together with the analysis and use of pilot records.
+-
+-The earlier uniform advantage survives weight capping at the smaller sample size, so extreme weights alone do not explain the ranking. Increasing sample size with proportional budgets changes that ranking within the retained family. No universal sample-size threshold follows from this controlled comparison.
+-
+-The defensible contribution is a comparison of acquisition objectives under a common analysis, showing when sample use and stabilization change conclusions. The one-batch gap rule has no established advantage over IF--Neyman. This is comparative evidence rather than a validated novel algorithm. The follow-up in \cref{sec:followup} found lower synthetic regret for the tested sequential configurations, with mixed NHANES results. Because planning information, scores, exploration and update schedules also changed, refitting frequency alone is not isolated. No additional benefit was established for the ensemble criterion over sequential gap.
+-
+-The design of the comparison has three advantages. Every method is analyzed by the same bounded, auditable estimator with identical completion quotas and costs, so differences reflect acquisition rather than analysis. Paired Monte Carlo contrasts with a Holm-adjusted primary family make small regret differences measurable. The calibrated plasmode keeps the NHANES covariate structure while allowing regret to be computed against known truth.
++The primary finding is a small IF--Neyman gain in the original synthetic comparison: @@IF_GAIN_PP@@~pp, or @@IF_REL@@\% relative to uniform review. Gap--Neyman's gain over IF--Neyman has an MC interval spanning zero. Reusing design-pilot records has a larger effect than the primary between-strategy difference. The contribution is comparative evidence about how review strategy, use of the design pilot and estimator stabilization affect rule selection.
++
++In V3, uniform review remains better at the smaller sample size after weight capping. Increasing cohort size with proportional budgets changes that ranking within the same scenario family. The sequential follow-up also finds lower synthetic regret for the tested sequential configurations, with mixed NHANES results. No additional benefit was established for Sequential contrast over Sequential gap.
++
++Wang OE has the lowest reference loss at $\lambda=2$ in both observed-reference experiments. One hypothesis is that its outcome-error score directs reviews toward records that matter for reproducing the fitted reference; another is that the reference and finite-cell estimator favor this score in this cohort. These are possible explanations, not mechanisms established by the experiments.
++
++Matched review quotas and a common final estimator make the original strategies comparable at equal cost. Paired MC contrasts quantify small regret differences within the prespecified primary family. The calibrated plasmode retains the NHANES covariate structure while supplying known treatment effects.
+ 
+ \subsection{Implications for practice}
+ 
+-Uniform recovery remains a credible default with a small, sparse pilot. Evaluate targeting at the expected cohort size and review intensity, including pilot cost. Retaining pilot data with an appropriate acquisition-aware analysis can matter more than allocation choice. No particular cohort size or pilot accuracy guarantees success.
+-
+-We would report absolute regret reductions in outcome units, not only relative improvements or wrong-rule frequencies. A method can select the wrong rule more often while making less costly mistakes. A full-data observational reference should be accompanied by its uncertainty and should not be treated as known optimal treatment.
++Uniform review remains a credible default when the design pilot is small or sparse. Evaluate targeted review at the intended cohort size and budget, including the paid-pilot cost. Retaining design-pilot records with an appropriate review-aware analysis can matter more than choosing a more elaborate strategy.
++
++Report absolute regret reductions alongside relative improvements and wrong-rule frequencies. A strategy can choose a suboptimal rule more often while making less costly mistakes. Report uncertainty in any fitted observational reference alongside reference loss.
+ 
+ \subsection{Limitations and future work}
+-
+-The common finite-cell estimator is intentionally auditable but does not replace a broad learner benchmark. Its smoothing sensitivity is material. OE/CB score formulas and the native acquisition problem are reproduced, but their original model architectures and full experiments are not. The IF comparator is an explicit Neyman adaptation, not Chen--Lumley's complete Bayesian/raking procedure. Cost-pattern quotas are shared extensions. The synthetic grid still has binary expensive variables and two true winners; the 40-stratum application adds heterogeneity without resolving high-dimensional or continuous-confounder acquisition.
++\label{sec:limitations}
++
++The finite-cell estimator is auditable, but it is neither an efficient-estimation result nor a broad learner benchmark. Bounded estimates can still have smoothing bias, and sparse cells remain important. Wang OE/Wang CB formulas and the native review problem are reproduced, but their original learner architectures and full experiments are not. IF--Neyman is an adaptation of Chen--Lumley's principle, not their complete Bayesian/raking procedure. Shared recording-pattern quotas are another extension. Binary expensive confounders and a small rule set limit generalization to high-dimensional or continuous-confounder problems.
+ 
+ \paragraph{NHANES interpretation.}
+-The observed-data experiment measures agreement with a fitted full-data reference under artificial masking. That reference is unstable under resampling and is not verified causal truth. The calibrated experiment supplies known truth by imposing treatment effects, and its IF--Neyman gain changes sign under stronger smoothing. The shared source cohort does not provide independent external validation.
+-
+-The actual-data example masks values already known to us. It does not show that clinical chart review can recover them without measurement error. The cohort excludes naturally missing covariates; its natural missingness mechanism is not validated. Prevalent treatment, coarsened covariates, omitted confounding and mortality-time perturbation prevent clinical recommendations.
+-
+-Future work should add an independently checked implementation of at least one complete published two-phase pipeline, an additional prespecified analysis learner, and a larger replication budget for the small gains that remain uncertain. An applied collaborator should review the acquisition setting and target.
++The observed-reference experiment measures agreement with an unstable fitted functional, not verified causal truth. Its unstratified PSU bootstrap characterizes the empirical reference; it is not complex-survey population inference or estimator-coverage validation. The calibrated plasmode imposes treatment effects, and its IF--Neyman gain changes sign under stronger smoothing strength $\lambda$. Both experiments share a source cohort, so they do not provide independent external validation.
++
++Artificial masking uses confounder values already observed in the source cohort. It does not validate naturally missing values or error-free clinical review. Prevalent treatment, uncertain pretreatment timing, coarsened confounders and possible omitted confounding limit causal interpretation. Public mortality follow-up times may be perturbed for confidentiality while vital status is preserved \citep{nchs2026nhanes}; the derived endpoint is not adjudicated clinical truth. The analysis is unweighted and does not estimate nationally representative effects.
++
++The sequential follow-up was designed after the original results were known. Its protocol was frozen before its own validation, but it remains exploratory. Planning information, IF scores, exploration and update schedules changed together, so refitting alone is not isolated as the cause of improvement. Nonsignificance against Sequential gap does not establish equivalence. The empirical planning ensemble is neither an exact hierarchical posterior nor a calibrated confidence procedure, and no regret guarantee or superiority over every comparator was established. MC intervals describe simulation error, not clinical sampling uncertainty or causal-estimator coverage. V3 uses continuous outcome units; weight capping can introduce bias, and no universal sample-size threshold follows from that comparison.
++
++Future work should independently check a complete published two-phase pipeline, add a prespecified analysis learner and increase replication for small uncertain gains. An applied collaborator should assess the review setting and target.
+ 
+ \section{Reproducibility and declarations}
+ 
+-The companion archive \path{STAT295_ICML_Report.zip} contains both studies and this integrated report source. The root \path{README.md} gives verification, report-regeneration and optional simulation commands. The original analysis is in \path{code/}, \path{results/}, \path{data/} and \path{provenance/}; its ten archived computational checks are in \path{tests/test_study.py}. It includes the frozen protocol, seeds, replicate results, calibration arrays and derived public microdata.
+-
+-The complete \path{followup_sequential/} directory supplies the separate follow-up protocol, code, data, tests, results and run instructions. Its 18 archived checks comprise ten inherited comparator checks and eight additional algorithm checks. Appendix~\ref{app:followup} lists all ten practical contrasts and documents the algorithm. The original and follow-up datasets and testing families remain distinct.
+-
+-The report build reads stored summaries and paired replicates; it does not refit experiments. Both studies' frozen numerical source and stored simulation results were retained for this revision. Existing test logs were reused and checksums verified; no new validation simulations were run. The included derived data suffice for offline analysis. Optional raw NHANES rebuilding requires internet access; raw downloads are not bundled. Source links and checksums support audit of the inherited pipeline.
+-
+-This report uses public deidentified data. AI assistants were used for code development and drafting. The author is responsible for checking the analyses and text before submission.
++The companion archive contains the source, protocols, seeds, derived public data and replicate results for both studies. The root \path{README.md} gives verification and reproduction commands. The original study is at the archive root; the follow-up is in \path{followup_sequential/}. The original test suite has ten checks. The follow-up has eighteen: ten inherited comparator checks and eight additional algorithm checks. The two studies have separate replicate datasets and primary testing families.
++
++\citet{bolouri2026coarsening} is the author's earlier work on ordered missing confounders; it addresses a different estimation question. This report uses public deidentified data. AI assistants supported code development and drafting. The author is responsible for the analyses and text.
+ \label{sec:main_end}
+ 
+ \bibliography{references}
+@@ -371,6 +432,8 @@
+ \onecolumn
+ 
+ \section{Exact simulation and implementation details}
++
++This appendix specifies the original synthetic model, review rules and MC calculations.
+ 
+ \subsection{Synthetic mechanism}
+ 
+@@ -390,13 +453,13 @@
+ \phantom{-}\min\{.14,\ .04 + .025(h-c)\}, & h \geq c.
+ \end{cases}
+ \]
+-Generate $A \sim \mathrm{Bernoulli}(e)$ and $Y \sim \mathrm{Bernoulli}(\mu_0 + A\tau_h)$. All resulting means lie inside $[0,1]$. Individual potential outcomes are not required to compute the mean policy target.
++Generate $A \sim \mathrm{Bernoulli}(e)$ and $Y \sim \mathrm{Bernoulli}(\mu_0 + A\tau_h)$. All resulting means lie inside $[0,1]$. Individual potential outcomes are not required to compute rule values.
+ 
+ \subsection{Selection, costs and sparse support}
+ 
+-Budget is first split into approximately one-third pilot and two-thirds main acquisition. Quotas are approximately proportional to eligible pattern sizes, subject to costs and capacity; leftover units are spent by increasing the least-sampled feasible pattern. Exact paid cost is computed as new $L_1$ plus twice new $L_2$. IF allocation initializes one record in each nonempty phase-one cell if feasible, then uses integer Neyman marginal priorities. Uniform random selection is used within those cells. Published-score ranking uses a fresh random key only to break ties.
+-
+-Both IF and gap priorities condition on the observed $Y$; Wang's missing-covariate probabilities deliberately exclude $Y$. The final reconstruction conditions on $Y$ for every method. Known $L_1$ restricts latent summation to its compatible states. Kernel CB uses normalized age plus both binary expensive covariates, adding sex, diabetes and cardiovascular history in the NHANES-based experiments. Its kernel is calculated exactly, with no random-feature approximation.
++Budget is first split into approximately one-third paid pilot and two-thirds main review. Quotas are approximately proportional to eligible pattern sizes, subject to costs and capacity; leftover units are spent by increasing the least-sampled feasible pattern. Exact paid cost is computed as new $L_1$ plus twice new $L_2$. IF--Neyman initializes one record in each nonempty phase-one cell if feasible, then uses integer Neyman marginal priorities. Uniform review is used within those cells. Published-score ranking uses a fresh random key only to break ties.
++
++Both IF--Neyman and Gap--Neyman priorities condition on the observed $Y$; Wang's missing-covariate probabilities deliberately exclude $Y$. The final reconstruction conditions on $Y$ for every method. Known $L_1$ restricts latent summation to its compatible states. Kernel CB uses normalized age plus both binary expensive covariates, adding sex, diabetes and cardiovascular history in the NHANES-based experiments. Its kernel is calculated exactly, with no random-feature approximation.
+ 
+ \subsection{Monte Carlo uncertainty and data audit}
+ 
+--- previous/report/followup.tex.in
++++ revised/report/followup.tex.in
+@@ -1,22 +1,29 @@
+-\section{Follow-up: sequential acquisition}
++\section{Follow-up: sequential review}
+ \label{sec:followup}
+ 
+-After the frozen comparison above, a separate development study examined sequential review configurations. It used a fresh seed, its own locally frozen protocol, the unchanged baseline code and the same costs, completion quotas and final estimator. The 48 synthetic cells were evaluated with 200 replicates; a 20-cell stress panel (near ties and confounder-dependent effects), the plasmode and the observed-reference experiment used 100 each.
++We ask whether repeated review updates improve rule selection beyond one-batch review. This exploratory follow-up was developed after the original results were known. It uses its own frozen protocol, fresh draws and the same costs, review quotas and final estimator. The 48 synthetic cells have 200 replicates each. The 20-cell stress panel, calibrated plasmode and observed-reference experiment use 100 replicates per cell.
+ 
+-Sequential methods plan with all currently observed records, review at most 64 charts per batch with a 10\% uniform component, and refit after every batch. Sequential IF and sequential gap use a conditional-effect score. The prespecified candidate, sequential contrast, uses an empirical-Bayes ensemble of 128 parameter draws to rank reviews by expected reductions in the ensemble variance of pairwise rule-value differences. Appendix~\ref{app:followup} gives all method definitions, the criterion and pseudocode.
++Sequential methods use all currently observed records, review at most 64 records per batch, reserve 10\% for uniform review and refit after every batch. Sequential IF and Sequential gap use the conditional-effect score. The candidate, Sequential contrast, uses 128 empirical-Bayes parameter draws to rank reviews by expected reductions in the variance of rule-value differences. \Cref{app:followup} gives the definitions, criterion and pseudocode.
+ 
+ \begin{table}[t]
+-\caption{Selected follow-up methods, pilot reused and strength 2: mean regret (pp); the observed column is loss to the fitted reference. Appendix~\ref{app:followup} reports all twelve rows and the separate ten-comparison Holm family. The oracle-gap row is diagnostic, not a practical method.}
++\caption{Selected follow-up methods, design pilot reused and $\lambda=2$: mean regret (pp); the reference column is reference loss. Appendix~\ref{app:followup} reports all twelve rows and the separate ten-comparison Holm family. The oracle-gap row is diagnostic.}
+ \label{tab:followup}
+ \vskip 0.1in
+ \begin{center}
+ \begin{footnotesize}
+-\setlength{\tabcolsep}{2.8pt}
++\setlength{\tabcolsep}{3.2pt}
+ \begin{tabular}{@{}lrrrr@{}}
+ \toprule
+-Method & Synthetic & Stress & Plasmode & Observed \\
++Method & Synthetic & Stress & Plasmode & \shortstack{Reference\\loss} \\
+ \midrule
+-@@FU_SELECTED_ROWS@@
++Uniform & 0.26515 & 0.25500 & 0.07712 & 0.03345 \\
++Wang OE & 0.29047 & 0.25585 & 0.07866 & 0.01219 \\
++IF--Neyman & 0.25969 & 0.25520 & 0.07371 & 0.02470 \\
++Gap--Neyman & 0.24973 & 0.24790 & 0.07837 & 0.02240 \\
++\shortstack[l]{Oracle-gap\\diagnostic} & 0.24851 & 0.24615 & 0.08287 & 0.02770 \\
++Sequential IF & 0.24643 & 0.23685 & 0.07168 & 0.02642 \\
++Sequential gap & 0.23021 & 0.23440 & 0.08354 & 0.02068 \\
++Sequential contrast & 0.23067 & 0.23695 & 0.07641 & 0.02655 \\
+ \bottomrule
+ \end{tabular}
+ \end{footnotesize}
+@@ -24,8 +31,6 @@
+ \vskip -0.1in
+ \end{table}
+ 
+-On the synthetic grid (\cref{tab:followup}), sequential contrast reduced regret relative to one-batch gap--Neyman by @@FU_GAP_GAIN@@pp (95\% MC interval @@FU_GAP_CI@@), a @@FU_GAP_REL@@\% relative reduction, and relative to uniform by @@FU_UNIFORM_GAIN@@pp (@@FU_UNIFORM_REL@@\%). It was favored against nine of ten practical comparators after Holm adjustment in a separate follow-up family. The exception was sequential gap: no statistically significant difference was detected (sequential-gap minus sequential-contrast regret @@FU_SEQ_DIFF@@pp; interval @@FU_SEQ_CI@@). The prespecified requirement to outperform every comparator was not met, and no additional benefit was established for the ensemble criterion.
++On the synthetic grid (\cref{tab:followup}), Sequential contrast reduced regret relative to Gap--Neyman by @@FU_GAP_GAIN@@~pp (95\% MC interval @@FU_GAP_CI@@), a @@FU_GAP_REL@@\% relative reduction. Its gain over uniform review was @@FU_UNIFORM_GAIN@@~pp (@@FU_UNIFORM_REL@@\%). Nine of ten practical comparisons favored Sequential contrast after Holm adjustment. Against Sequential gap, no statistically significant difference was detected (Sequential-gap minus Sequential-contrast regret @@FU_SEQ_DIFF@@~pp; MC interval @@FU_SEQ_CI@@). Thus no additional benefit was established for the ensemble criterion, and the prespecified requirement to beat every comparator was not met.
+ 
+-The configurations also differ in available planning information, IF score, exploration and allocation updates. Their comparison therefore does not isolate refitting frequency alone as the cause of improvement. The oracle-gap diagnostic changes the initial gaps only; it is neither a globally optimal planner nor a complete decomposition of planning error.
+-
+-The secondary experiments do not show a consistent advantage. The three displayed sequential methods had close observed means in the stress panel. In the plasmode, candidate contrasts against uniform and original IF--Neyman had intervals spanning zero; sequential gap had higher mean regret than uniform. OE had the lowest observed-reference loss. This follow-up was developed after the original results were known, retains the finite-cell setting and has no regret guarantee. It provides exploratory evidence about the combined sequential configurations.
++The secondary experiments show no consistent advantage. Sequential IF, Sequential gap and Sequential contrast had close mean regrets in the stress panel. In the calibrated plasmode, the candidate's contrasts against Uniform and IF--Neyman had MC intervals spanning zero; Sequential gap had higher mean regret than Uniform. Wang OE had the lowest reference loss in the observed-reference experiment. \Cref{sec:limitations} gives the interpretation limits.
+--- previous/report/followup_appendix.tex.in
++++ revised/report/followup_appendix.tex.in
+@@ -2,12 +2,12 @@
+ \section{Sequential follow-up: full comparisons and algorithm}
+ \label{app:followup}
+ 
+-This appendix documents the separate study in \cref{sec:followup}. Multiwave allocation and sequential experimental design are established approaches \citep{chen2020multiwave,fiez2019transductive}; no priority claim or transfer of their guarantees is made for this implementation. The follow-up numerical source and its protocol were locally frozen before validation seed 2026111507 was used. This was not external preregistration. Technical runs used seed 2026111506 and are excluded.
++This appendix documents the separate study in \cref{sec:followup}. Multiwave allocation and sequential experimental design are established approaches \citep{chen2020multiwave,fiez2019transductive}; no priority claim or transfer of their guarantees is made for this implementation. The follow-up source and protocol were locally frozen before validation seed 2026111507 was used. Technical runs used seed 2026111506 and are excluded.
+ 
+ \subsection{Complete method set and scope}
+ \label{app:fu_methods}
+ 
+-There are twelve evaluated rows: the sequential-contrast candidate, ten practical comparators and one oracle-gap diagnostic. The ten practical comparators form the follow-up primary testing family. This family is separate from the three original-study contrasts in \cref{sec:experiments}. All methods use the same cohort, initial recording mask, paid pilot, total cost and final completed-record count within a paired replicate. All retain pilot data and use the same final strength-2 reconstruction. The secondary final-estimator strengths 0.5 and 8 reuse those acquisitions; planning strength is always 2.
++\Cref{tab:fu_definitions} lists twelve evaluated rows: the Sequential contrast candidate, ten practical comparators and one oracle-gap diagnostic. The ten practical comparators form the follow-up primary comparison family. This family is separate from the three original-study contrasts in \cref{sec:experiments}. All methods use the same cohort, initial recording mask, paid pilot, total cost and final reviewed-record count within a paired replicate. All retain design-pilot records and use the same final reconstruction at $\lambda=2$. Secondary final-estimator smoothing strengths $\lambda=0.5$ and $8$ reuse those review selections; planning always uses $\lambda=2$.
+ 
+ \begin{table}[h!]
+ \centering
+@@ -18,19 +18,19 @@
+ \toprule
+ Method & Definition and role \\
+ \midrule
+-Uniform & Uniform sampling within the fixed recording-pattern quotas. \\
+-Original IF--Neyman & Original one-batch, pilot-only planner with the marginal-effect score in \cref{eq:if}. \\
+-Balanced ODS & Original one-batch balanced case/control review. \\
+-Wang OE & Original one-batch adaptation of the published outcome-error score. \\
+-Wang CB & Original one-batch adaptation of the published RBF-MMD score. \\
+-Original gap--Neyman & Original one-batch, pilot-only gap-weighted planner with gap floor 0.005. \\
+-IF, all available information & One-batch IF--Neyman using all currently observed records for planning, with the original marginal-effect score. \\
+-Sequential IF, full score & Batched updating with the full conditional-effect score, cumulative allocation counts and the shared exploration component. \\
+-Sequential IF, original score & The same sequential schedule with the original marginal-effect score; an additional control for score choice. \\
+-Sequential gap, full score & Batched gap targeting with the full conditional-effect score and the shared planning information and exploration. \\
++Uniform & Uniform review within the fixed recording-pattern quotas. \\
++IF--Neyman & One-batch, design-pilot-only planner with the marginal-effect score in \cref{eq:if}. \\
++Balanced ODS & One-batch balanced case/control review. \\
++Wang OE & One-batch adaptation of the published outcome-error score. \\
++Wang CB & One-batch adaptation of the published RBF-MMD score. \\
++Gap--Neyman & One-batch, design-pilot-only gap-weighted planner with gap floor 0.005. \\
++IF--Neyman (all records) & One-batch IF--Neyman using all currently observed records for planning, with the original marginal-effect score. \\
++Sequential IF & Batched updating with the full conditional-effect score, cumulative allocation counts and the shared exploration component. \\
++Sequential IF (original score) & The same sequential schedule with the original marginal-effect score; an additional control for score choice. \\
++Sequential gap & Batched gap targeting with the full conditional-effect score and the shared planning information and exploration. \\
+ \midrule
+ Sequential contrast & The prespecified ensemble-based candidate described below. \\
+-Oracle-gap diagnostic & Gives the original gap planner true policy gaps only; nuisance estimates and the final estimator remain fitted. It is not a globally optimal oracle. \\
++Oracle-gap diagnostic & Gives Gap--Neyman true rule gaps only; nuisance estimates and the final estimator remain fitted. It is not a globally optimal oracle. \\
+ \bottomrule
+ \end{tabular}
+ \end{table}
+@@ -43,21 +43,24 @@
+ \{Y-\widehat\mu_A(H,L)\}.
+ \label{eq:full_if_followup}
+ \end{equation}
+-Propensity clipping remains $[.05,.95]$ for planning only. All sequential methods use the same maximum batch size, available planning records, exploration fraction, completion quotas and final estimator. The sequential IF allocation carries cumulative review counts forward rather than restarting a one-per-cell allocation every batch. These are disclosed controls and adaptations, not complete reproductions of the original published pipelines.
++Propensity clipping remains $[.05,.95]$ for planning only. All sequential methods use the same maximum batch size, available planning records, exploration fraction, review quotas and final estimator. Sequential IF carries cumulative review counts forward rather than restarting a one-review-per-cell allocation every batch. These are disclosed controls and adaptations, not complete reproductions of the original published pipelines.
+ 
+ \newpage
+ \subsection{Complete numerical results}
+ \label{app:fu_results}
+ 
++\Cref{tab:fu_all,tab:fu_contrasts} give all follow-up means and primary contrasts.
++
+ \begin{table}[h!]
+ \centering
+-\caption{All follow-up methods at final strength 2. Values are mean regret or reference loss in percentage points. Synthetic: 48 cells $\times$ 200 replicates; stress: 20 cells $\times$ 100; calibrated plasmode: 6 cells $\times$ 100; observed masking: 2 cells $\times$ 100. The observed column is agreement with one fitted reference, not known causal regret.}
++\caption{All follow-up methods at final smoothing strength $\lambda=2$. Values are mean regret or reference loss in percentage points. Synthetic: 48 cells $\times$ 200 replicates; stress: 20 cells $\times$ 100; calibrated plasmode: 6 cells $\times$ 100; observed-reference experiment: 2 cells $\times$ 100. The observed column is agreement with one fitted reference, not known causal regret.}
+ \label{tab:fu_all}
++\PrepareMethodRows{@@FU_ALL_ROWS@@}
+ \begin{tabular}{@{}lrrrr@{}}
+ \toprule
+-Method & Synthetic & Stress & Plasmode & Observed reference \\
++Method & Synthetic & Stress & Plasmode & Reference loss \\
+ \midrule
+-@@FU_ALL_ROWS@@
++\MethodRows
+ \bottomrule
+ \end{tabular}
+ \end{table}
+@@ -67,35 +70,38 @@
+ D_{r,m}=\frac{1}{48}\sum_{s=1}^{48}
+ \{\operatorname{Regret}_{s,r,m}-\operatorname{Regret}_{s,r,\mathrm{contrast}}\}.
+ \]
+-Positive gains favor the candidate. Average the 200 replicate-level gains, with MCSE equal to their sample SD divided by $\sqrt{200}$. The ordinary 95\% MC interval is mean $\pm1.96\,\mathrm{MCSE}$. The ten two-sided normal Monte Carlo tests are adjusted together by Holm's procedure. The oracle-gap diagnostic is excluded. These statements quantify simulation error for the fixed grid, not clinical uncertainty or coverage of the causal estimator.
++Positive gains favor the candidate. Average the 200 replicate-level gains, with MCSE equal to their sample SD divided by $\sqrt{200}$. The ordinary 95\% MC interval is mean $\pm1.96\,\mathrm{MCSE}$. The ten two-sided normal Monte Carlo tests are adjusted together by Holm's procedure. The oracle-gap diagnostic is excluded.
+ 
+ \begin{table}[h!]
+ \centering
+-\caption{All ten primary follow-up contrasts. Gain is comparator-minus-candidate regret in percentage points. Ordinary 95\% Monte Carlo intervals are reported alongside Holm-adjusted $p$-values. The last column gives simultaneous 95\% Bonferroni Monte Carlo intervals for the ten contrasts. No equivalence or noninferiority test was specified.}
++\caption{All ten primary follow-up contrasts. Gain is comparator-minus-candidate regret in percentage points. Ordinary 95\% MC intervals are reported alongside Holm-adjusted $p$-values. The last column gives simultaneous 95\% Bonferroni MC intervals for the ten contrasts.}
+ \label{tab:fu_contrasts}
++\PrepareMethodRows{@@FU_CONTRAST_ROWS@@}
+ \small
+ \begin{tabular}{@{}lrrrr@{}}
+ \toprule
+ Comparator & Gain (pp) & Ordinary 95\% MC interval & Holm $p$ & Simultaneous 95\% MC interval \\
+ \midrule
+-@@FU_CONTRAST_ROWS@@
++\MethodRows
+ \bottomrule
+ \end{tabular}
+ \end{table}
+ 
+-The candidate was significantly favored over nine comparators within this family. Against sequential gap, no statistically significant difference was detected; this does not demonstrate equality or equivalence. No additional benefit was established for the more elaborate ensemble criterion. The NHANES-based results do not establish consistent improvement. The oracle-gap row examines only initial gap information and does not isolate batch updating from other design changes.
++Nine comparisons favored Sequential contrast. For Sequential gap, the MC interval includes zero, so no additional benefit was established for Sequential contrast. The oracle-gap row changes only initial gap information. Interpretation limits are in \cref{sec:limitations}.
+ 
+ \newpage
+-\subsection{Planning ensemble and acquisition criterion}
++\subsection{Planning ensemble and review criterion}
+ \label{app:fu_algorithm}
++
++These equations define the score used in \cref{alg:fu}.
+ 
+ Use the currently visible counts for $L_1\mid H,A,Y$ and $L_2\mid H,A,Y,L_1$. If a conditional Bernoulli cell has success count $s$, observation count $n$ and fitted pooled prior $\bar p$, draw
+ \[
+ \theta\sim\operatorname{Beta}\{s+2\bar p,\ n-s+2(1-\bar p)\}.
+ \]
+-The pooled priors are those of the common reconstruction in \cref{eq:conditionals}. An ensemble consists of 128 parameter draws for these conditional probabilities. Each draw defines the joint law, standardized effects and all six policy values $W_\theta(d)$ using the supplied target masses $p_h$. The currently observed cheap $(H,A,Y)$ law is held fixed during planning. The ensemble uses a data-dependent prior and omits some sampling uncertainty; its frequencies are planning quantities, not calibrated confidence bounds or an exact hierarchical posterior.
++The pooled priors are those of the common reconstruction in \cref{eq:conditionals}. An ensemble consists of 128 parameter draws for these conditional probabilities. Each draw defines the joint law, standardized effects and all six rule values $W_\theta(d)$ using the supplied target masses $p_h$. The currently observed cheap $(H,A,Y)$ law is held fixed during planning. The ensemble uses a data-dependent prior and omits some sampling uncertainty. Its interpretation is discussed in \cref{sec:limitations}.
+ 
+-For a feasible review type $a$ and possible revealed outcome $z$, let $L_z(\theta)$ be its likelihood. A full completion uses $P_\theta(L_1,L_2\mid H,A,Y)$; an upgrade with $L_1$ already known uses only $P_\theta(L_2\mid H,A,Y,L_1)$. The known first field is not counted twice. For policy difference $D_{jk}=W_\theta(d_j)-W_\theta(d_k)$, define
++For a feasible review type $a$ and possible revealed outcome $z$, let $L_z(\theta)$ be its likelihood. A full-record review uses $P_\theta(L_1,L_2\mid H,A,Y)$; a review with $L_1$ already known uses only $P_\theta(L_2\mid H,A,Y,L_1)$. The known first field is not counted twice. For rule-value difference $D_{jk}=W_\theta(d_j)-W_\theta(d_k)$, define
+ \begin{equation}
+ R_{jk}(a)=
+ \sum_{z:\,\mathbb E L_z>0}
+@@ -104,9 +110,9 @@
+ \sum_z P(z)\operatorname{Var}(D_{jk}\mid z).
+ \label{eq:fu_information}
+ \end{equation}
+-Expectations and variances are over the finite empirical ensemble. The equality follows from Bayes reweighting and the law of total variance. It establishes nonnegativity within that empirical model, up to numerical tolerance; it does not prove a reduction in actual estimator variance or policy regret.
++Expectations and variances are over the finite empirical ensemble. The equality follows from Bayes reweighting and the law of total variance. The identity establishes nonnegativity within that empirical model, up to numerical tolerance. It does not prove a reduction in estimator variance or regret.
+ 
+-Let $m_{jk}$ and $s_{jk}$ be the ensemble mean and SD of $D_{jk}$, and let $p_j$ be the fraction of draws in which policy $j$ has the largest value. Define
++Let $m_{jk}$ and $s_{jk}$ be the ensemble mean and SD of $D_{jk}$, and let $p_j$ be the fraction of draws in which rule $j$ has the largest value. Define
+ \begin{equation}
+ \widetilde w_{jk}=(p_j+p_k)\frac{\varphi(m_{jk}/s_{jk})}{2s_{jk}},
+ \qquad
+@@ -115,32 +121,32 @@
+ S(a)=\sum_{j<k}w_{jk}R_{jk}(a).
+ \label{eq:fu_priority}
+ \end{equation}
+-Here $\varphi$ is the standard normal density; zero-SD pairs receive zero weight. The density factor is motivated by the derivative, with respect to variance, of Gaussian two-option opportunity loss. The multi-policy weighting is a surrogate, not an exact terminal-regret objective. Policy covariance enters through differences computed from the same joint value draws. No policy is permanently eliminated.
++Here $\varphi$ is the standard normal density; zero-SD pairs receive zero weight. The density factor is motivated by the derivative, with respect to variance, of Gaussian two-option opportunity loss. The multi-rule weighting is a surrogate, not an exact terminal-regret objective. Rule-value covariance enters through differences computed from the same joint value draws. No rule is permanently eliminated.
+ 
+ \begin{algorithm}[h!]
+-\caption{Sequential contrast acquisition under fixed completion quotas}
++\caption{Sequential contrast review under fixed review quotas}
+ \label{alg:fu}
+ \begin{algorithmic}[1]
+ \STATE Receive visible cheap fields, recording indicators, candidate rules and target masses.
+-\STATE Acquire the shared paid uniform pilot using one-third of the review budget.
+-\STATE Fix the remaining completion quotas within each initial recording pattern.
+-\WHILE{a completion quota remains}
+-\STATE Fit the reconstruction using all currently observed cheap, partial and complete records.
++\STATE Conduct the shared paid pilot of uniform reviews using one-third of the review budget.
++\STATE Fix the remaining review quotas within each initial recording pattern.
++\WHILE{a review quota remains}
++\STATE Fit the reconstruction using all currently observed cheap, partial and fully observed records.
+ \STATE Form the 128-draw ensemble; compute the pairwise priorities in \cref{eq:fu_priority}.
+-\STATE Set a batch of at most 64 completions, distributed over remaining pattern quotas.
++\STATE Set a batch of at most 64 record reviews, distributed over remaining pattern quotas.
+ \STATE Sample at least $\lceil0.10\times\text{pattern batch size}\rceil$ uniformly within each eligible pattern.
+ \STATE Fill the rest by descending $S(a)/c_a$, with random selection within observable review types.
+-\STATE If priorities are numerically zero or invalid, use the full-score sequential IF rule.
++\STATE If priorities are numerically zero or invalid, use Sequential IF.
+ \STATE Pay for and reveal the selected fields; update counts and remaining quotas.
+ \ENDWHILE
+-\STATE Select the final rule with the common strength-2 plug-in estimator.
++\STATE Select the final rule with the common $\lambda=2$ plug-in estimator.
+ \end{algorithmic}
+ \end{algorithm}
+ 
+-Review priorities are frozen within each batch and refitted after actual reveals. A full completion costs 3 when neither confounder is known; an $L_2$ upgrade costs 2 when $L_1$ is known. Fixed pattern quotas ensure equal costs and completed counts across methods; they do not optimize the cross-pattern budget split. First-only recoveries are outside the tested action set. The uniform component provides exploration, not a guarantee of superiority. Final-estimator strengths 0.5 and 8 are secondary sensitivities on the same acquisitions, with planning always at strength 2.
++Review priorities are frozen within each batch and refitted after actual reveals. A full-record review costs 3 when neither confounder is known; reviewing missing $L_2$ costs 2 when $L_1$ is known. Fixed pattern quotas ensure equal costs and reviewed-record counts across methods; they do not optimize the cross-pattern budget split. First-only reviews are outside the tested action set. The uniform component provides exploration, not a guarantee of superiority. Final-estimator smoothing strengths $\lambda=0.5$ and $8$ are secondary sensitivities on the same reviews; planning always uses $\lambda=2$.
+ 
+ \subsection{Reproduction and limits}
+ 
+ The submitted \path{followup_sequential/} directory contains \path{README.md}, \path{METHOD.md}, \path{protocol.md}, the numerical \path{code/}, \path{tests/}, \path{data/}, all \path{results/} and the frozen-source and verification records under \path{provenance/}. Run its commands from that directory. The archived 18 follow-up checks comprise ten inherited comparator checks and eight additional algorithm checks; they are not 18 wholly new independent checks. The original study has ten checks.
+ 
+-The original and follow-up experiments have separate validation seeds, replicate files and testing families. They must not be merged as though they were paired draws. The original numerical source and both studies' stored replicates were retained for this reporting revision; no new validation simulations were run. The empirical prior, greedy batching, fixed quotas, nonlinear point estimator and limited ensemble size do not supply a general regret bound or calibrated confidence guarantee.
++The original and follow-up experiments have separate validation seeds, replicate files and testing families. They must not be merged as though they were paired draws. The limitations of the empirical prior, batching, fixed quotas and finite ensemble are summarized in \cref{sec:limitations}.
+--- previous/report/references.bib
++++ revised/report/references.bib
+@@ -137,3 +137,12 @@
+   year={2019},
+   url={https://proceedings.neurips.cc/paper_files/paper/2019/hash/8ba6c657b03fc7c8dd4dff8e45defcd2-Abstract.html}
+ }
++
++
++@misc{bolouri2026coarsening,
++  author       = {Bolouri, Keivan},
++  title        = {Efficient Estimation and the Cost of Complete-Case Coarsening under Monotone Sequential {MAR}},
++  year         = {2026},
++  howpublished = {arXiv preprint arXiv:2609.17778},
++  url          = {https://arxiv.org/abs/2609.17778}
++}
+--- previous/README.md
++++ revised/README.md
+@@ -4,6 +4,15 @@
+ The report has one eight-page main text. References and appendices are excluded
+ from that course limit. The sequential follow-up is integrated as Section 5 and
+ documented in Appendix B; the full study is included in followup_sequential/.
++
++The current presentation revision is documented in STAT295_Revision_Notes.md.
++It fixes language settings, references, float placement, table precision,
++method definitions, the abstract, citation of earlier work and terminology.
++The main text ends on page 8; the complete PDF has 14 pages.
++
++The course instructions supplied by the author say: “The main text must NOT
++exceed 8 pages; references and appendices are excluded from this limit.”
++The report uses the ICML 2026 template for that course requirement.
+ 
+ This is an unsubmitted methodological-comparison course report. The original
+ comparison and the sequential follow-up use separate frozen protocols, seeds,
+@@ -56,9 +65,12 @@
+ - report/followup.tex: sequential follow-up section.
+ - report/followup_appendix.tex: full method and comparison appendix.
+ 
+-Edit the corresponding .tex.in files for prose changes. The generator inserts
+-numerical values and complete tables directly from the archived results. Review
+-interpretive prose if the scientific design is changed.
++Edit the corresponding .tex.in files for prose changes. Most numerical fields
++and tables are inserted directly from the archived results. Table 6 contains
++the frozen saved means at five-decimal precision in followup.tex.in; the final
++revision audit checks every one against the saved summary. Appendix B retains
++generated rows and standardizes only their presentation labels in LaTeX.
++Review both the numeric audit and interpretive prose if the design is changed.
+ 
+ Compilation requires TeX Live with pdfLaTeX, BibTeX, microtype, xurl, cleveref,
+ mathtools and standard PSNFSS/URW fonts. Official ICML 2026 style and bibliography
+@@ -108,9 +120,24 @@
+ Both studies' frozen source records and saved result files are retained.
+ The current provenance/integration_revision.json records this reporting revision.
+ The current provenance/package_files_sha256.json covers the delivered files.
+-Earlier submission and validation records describe their historical versions.
++The current presentation record is provenance/readability_revision.json.
++The earlier integration record and SUBMISSION_NOTES.md describe the preceding
++four-change revision. Earlier submission and validation records describe their historical versions.
+ They are kept for audit and are not the PDF quality record for this revision.
+ 
+ The included derived public NHANES data suffice for offline analysis. Optional
+ raw-source rebuilding requires internet access; raw downloads are not bundled.
+ The author remains responsible for reviewing the complete work before submission.
++
++## Reporting workflow for the current presentation revision
++
++Only the three .tex.in files and references.bib were edited as paper sources.
++All Python sources, frozen protocols, seeds, replicate files, trace files,
++saved result summaries and original figure PDFs were preserved. Existing
++computational test logs were retained; no tests, simulations or scientific
++model fits were rerun. The readonly verification script checks their hashes.
++The report was regenerated with the two existing reporting commands above.
++
++The installed TeX Live already supplied the English patterns. Explicit Babel
++English settings restore the standard left/right fragment minima of 2 and 3;
++the final compilation log records these values. All fonts are embedded.

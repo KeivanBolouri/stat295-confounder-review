@@ -1,0 +1,10 @@
+{
+  "kind": "plasmode",
+  "reps": 2,
+  "settings": 2,
+  "rows": 144,
+  "runtime_seconds": 0.12109994888305664,
+  "technical": true,
+  "seed": 99173,
+  "code_sha256": "9e209bbd1faecdd212d08a78b541816201d41cd069507e6440fcce1db1905369"
+}

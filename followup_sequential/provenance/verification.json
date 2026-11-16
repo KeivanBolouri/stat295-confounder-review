@@ -1,0 +1,58 @@
+{
+  "verified_utc": "2026-11-15T17:10:59.042764+00:00",
+  "frozen_scientific_sources_unchanged": true,
+  "tests_passed": 18,
+  "datasets_or_masks": 12400,
+  "method_estimator_rows": 446400,
+  "experiments": {
+    "primary": {
+      "datasets": 9600,
+      "rows": 345600,
+      "replicates_sha256": "b1b5e3cbf005ae25ea915371f44cff2765165a3d1ee522704f2654f5d4ba80ac",
+      "trace_sha256": "a8b6db33181e213671c3e2d007e9a1fffb67cafd8e66a381da06605a089af088",
+      "cost_and_completion_equality": true,
+      "trace_costs_match_paid_reveals": true,
+      "pooled_results_match_raw_replicates": true
+    },
+    "stress": {
+      "datasets": 2000,
+      "rows": 72000,
+      "replicates_sha256": "e17b2abb095a3bfe8887468b51c83f26fc18a5b707fd5a96c9c2f05a8ee9b54e",
+      "trace_sha256": "6bbeed143ec7beb1d1225741add0842ed7b2629afb783108163e58fd439d08e7",
+      "cost_and_completion_equality": true,
+      "trace_costs_match_paid_reveals": true,
+      "pooled_results_match_raw_replicates": true
+    },
+    "plasmode": {
+      "datasets": 600,
+      "rows": 21600,
+      "replicates_sha256": "0d5e0d01893b6f7becc5093153584472e0a95a564698857a672d7d49f04c2a34",
+      "trace_sha256": "e93333aa144f70378afd5b80af71550f20a81c3dbf4ef510abba02f90f17f097",
+      "cost_and_completion_equality": true,
+      "trace_costs_match_paid_reveals": true,
+      "pooled_results_match_raw_replicates": true
+    },
+    "observed": {
+      "datasets": 200,
+      "rows": 7200,
+      "replicates_sha256": "7cb84b4423114fd2668086e5aab07dbe6c11bf79b724e7f02cdb451f084b97a5",
+      "trace_sha256": "44ee52066ed3de7dda4e464b7420debaadda4322809960e7bd492c08bbbc825d",
+      "cost_and_completion_equality": true,
+      "trace_costs_match_paid_reveals": true,
+      "pooled_results_match_raw_replicates": true
+    }
+  },
+  "primary_Holm_family_recalculated": true,
+  "candidate_significant_favorable_comparators": 9,
+  "candidate_beats_all_primary_comparators": false,
+  "pdf_pages": 4,
+  "all_pdf_pages_visually_reviewed": true,
+  "all_fonts_embedded": true,
+  "pdf_sha256": "6f3cf4360a54c1ffc4ddb49e9ada61aa995514f23fabe92f045251293e4c1710",
+  "reporting_utilities_added_after_freeze": [
+    "code/analyze.py",
+    "code/demo.py",
+    "code/make_report.py"
+  ],
+  "limitations": "Model-based planning uncertainty; no calibrated confidence or regret guarantee; no established novelty."
+}

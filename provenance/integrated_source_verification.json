@@ -1,0 +1,31 @@
+{
+  "original": {
+    "frozen_sources_match": true,
+    "frozen_files": 5
+  },
+  "followup": {
+    "frozen_sources_match": true,
+    "frozen_files": 6
+  },
+  "original_saved_replicate_hashes_match": true,
+  "followup_saved_replicate_and_trace_hashes_match": true,
+  "archived_test_counts": {
+    "original": 10,
+    "followup": 18,
+    "followup_composition": "10 inherited comparator checks plus 8 additional algorithm checks"
+  },
+  "followup_methods": 12,
+  "followup_primary_family": [
+    "uniform",
+    "if_neyman",
+    "ods",
+    "wang_oe",
+    "wang_cb",
+    "gap_neyman",
+    "if_all_available",
+    "sequential_if",
+    "sequential_if_original",
+    "sequential_gap"
+  ],
+  "no_simulations_or_model_fits_run": true
+}

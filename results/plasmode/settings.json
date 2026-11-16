@@ -1,0 +1,56 @@
+[
+  {
+    "kind": "plasmode",
+    "n": 6000,
+    "frac": 0.15,
+    "native": false,
+    "conf": "calibrated",
+    "winner": 3,
+    "sid": 100
+  },
+  {
+    "kind": "plasmode",
+    "n": 6000,
+    "frac": 0.6,
+    "native": false,
+    "conf": "calibrated",
+    "winner": 3,
+    "sid": 101
+  },
+  {
+    "kind": "plasmode",
+    "n": 12281,
+    "frac": 0.15,
+    "native": false,
+    "conf": "calibrated",
+    "winner": 3,
+    "sid": 102
+  },
+  {
+    "kind": "plasmode",
+    "n": 12281,
+    "frac": 0.6,
+    "native": false,
+    "conf": "calibrated",
+    "winner": 3,
+    "sid": 103
+  },
+  {
+    "kind": "plasmode",
+    "n": 24000,
+    "frac": 0.15,
+    "native": false,
+    "conf": "calibrated",
+    "winner": 3,
+    "sid": 104
+  },
+  {
+    "kind": "plasmode",
+    "n": 24000,
+    "frac": 0.6,
+    "native": false,
+    "conf": "calibrated",
+    "winner": 3,
+    "sid": 105
+  }
+]

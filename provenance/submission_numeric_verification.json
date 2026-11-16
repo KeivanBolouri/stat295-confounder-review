@@ -1,0 +1,134 @@
+{
+  "frozen_source_checks": {
+    "protocol.md": true,
+    "code/legacy_stability.py": true,
+    "code/prepare_nhanes.py": true,
+    "code/study.py": true,
+    "tests/test_study.py": true
+  },
+  "experiments": {
+    "synthetic": {
+      "rows": 691200,
+      "settings": 48,
+      "reps": 400,
+      "replicate_hash_matches_original": true,
+      "pooled_regret_pp": {
+        "gap_neyman": 0.2494375,
+        "if_neyman": 0.2539739583333333,
+        "ods": 0.26627083333333335,
+        "uniform": 0.2677916666666667,
+        "wang_cb": 0.27761979166666667,
+        "wang_oe": 0.29111458333333334
+      },
+      "paired_contrasts": {
+        "if_neyman": {
+          "gain_pp": 0.013817708333333336,
+          "mcse_pp": 0.002773180674934412
+        },
+        "ods": {
+          "gain_pp": 0.0015208333333333335,
+          "mcse_pp": 0.0028403154378974465
+        },
+        "wang_oe": {
+          "gain_pp": -0.023322916666666665,
+          "mcse_pp": 0.0028341424847568106
+        },
+        "wang_cb": {
+          "gain_pp": -0.009828125,
+          "mcse_pp": 0.0028820611880424306
+        },
+        "gap_neyman": {
+          "gain_pp": 0.018354166666666668,
+          "mcse_pp": 0.0026574261385359102
+        }
+      }
+    },
+    "plasmode": {
+      "rows": 64800,
+      "settings": 6,
+      "reps": 300,
+      "replicate_hash_matches_original": true,
+      "pooled_regret_pp": {
+        "gap_neyman": 0.08037913126871578,
+        "if_neyman": 0.07385301595056407,
+        "ods": 0.07920206461652494,
+        "uniform": 0.08083037031005331,
+        "wang_cb": 0.08011381628350828,
+        "wang_oe": 0.07823534999864187
+      },
+      "paired_contrasts": {
+        "if_neyman": {
+          "gain_pp": 0.006977354359489245,
+          "mcse_pp": 0.0032101897782679696
+        },
+        "ods": {
+          "gain_pp": 0.0016283056935283667,
+          "mcse_pp": 0.0028212377513642745
+        },
+        "wang_oe": {
+          "gain_pp": 0.002595020311411434,
+          "mcse_pp": 0.0024331776040563795
+        },
+        "wang_cb": {
+          "gain_pp": 0.0007165540265450167,
+          "mcse_pp": 0.0034041341810612537
+        },
+        "gap_neyman": {
+          "gain_pp": 0.00045123904133752193,
+          "mcse_pp": 0.003123048087714687
+        }
+      }
+    },
+    "observed": {
+      "rows": 18000,
+      "settings": 2,
+      "reps": 250,
+      "replicate_hash_matches_original": true,
+      "pooled_regret_pp": {
+        "gap_neyman": 0.023664511383734484,
+        "if_neyman": 0.024177158807253882,
+        "ods": 0.02205624361979136,
+        "uniform": 0.030327334977213124,
+        "wang_cb": 0.02228599615749752,
+        "wang_oe": 0.01108126415800276
+      },
+      "paired_contrasts": {
+        "if_neyman": {
+          "gain_pp": 0.0061501761699592405,
+          "mcse_pp": 0.0028429286450918044
+        },
+        "ods": {
+          "gain_pp": 0.008271091357421758,
+          "mcse_pp": 0.00233432327206068
+        },
+        "wang_oe": {
+          "gain_pp": 0.019246070819210367,
+          "mcse_pp": 0.0025666241564020875
+        },
+        "wang_cb": {
+          "gain_pp": 0.008041338819715598,
+          "mcse_pp": 0.0028762862116278763
+        },
+        "gap_neyman": {
+          "gain_pp": 0.0066628235934786395,
+          "mcse_pp": 0.0026008615871143796
+        }
+      }
+    }
+  },
+  "gap_versus_if_exploratory": {
+    "gain_pp": 0.004536458333333334,
+    "mc_interval_pp": [
+      -0.0008734045872699751,
+      0.009946321253936644
+    ]
+  },
+  "legacy_rows": 76800,
+  "plasmode_if_gain_pp_by_smoothing": {
+    "0.5": 0.01926711541767,
+    "2.0": 0.006977354359490007,
+    "8.0": -0.003561734929289999
+  },
+  "reference_bootstrap_draws": 300,
+  "status": "passed; checks validate this archived experiment, not general performance"
+}

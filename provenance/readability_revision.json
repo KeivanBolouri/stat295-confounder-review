@@ -1,0 +1,134 @@
+{
+  "revision_utc": "2026-11-15T23:43:02.289427+00:00",
+  "revision_scope": "Requested presentation, citation, layout and terminology changes only",
+  "report_pdf_sha256": "63bce1c7952715c0711814652e79d698d7d7af9b94d9053dbbdb3b7079de9ac1",
+  "pdf_pages": 14,
+  "main_text_final_page": 8,
+  "abstract_words": 145,
+  "abstract_rounded_percentages": [
+    5,
+    8
+  ],
+  "main_followup_candidate_comparison_unchanged": true,
+  "english_hyphenation": {
+    "language": 0,
+    "left_fragment_minimum": 2,
+    "right_fragment_minimum": 3
+  },
+  "reported_bad_word_breaks": {
+    "smal-l": false,
+    "aim-s": false,
+    "record-s": false,
+    "s-moothing": false,
+    "S-tatistics": false,
+    "synthet-ic": false,
+    "ze-ro": false,
+    "prima-ry": false,
+    "explorato-ry": false,
+    "calibrat-ed": false,
+    "simulat-ed": false,
+    "uncertain-ty": false,
+    "Option-al": false
+  },
+  "undefined_references": false,
+  "undefined_citations": false,
+  "overfull_boxes": false,
+  "all_fonts_embedded": true,
+  "embedded_font_count": 23,
+  "figure_table_algorithm_reference_counts": {
+    "tab:methods": 1,
+    "tab:experiments": 1,
+    "tab:synthetic": 1,
+    "fig:cohort": 1,
+    "tab:bridge": 1,
+    "fig:bridge": 1,
+    "fig:nhanes": 1,
+    "tab:nhanes": 1,
+    "fig:smoothing": 1,
+    "tab:followup": 1,
+    "tab:fu_definitions": 1,
+    "tab:fu_all": 1,
+    "tab:fu_contrasts": 1,
+    "alg:fu": 1
+  },
+  "display_mathematics_unchanged": {
+    "manuscript.tex.in": true,
+    "followup.tex.in": true,
+    "followup_appendix.tex.in": true
+  },
+  "all_python_sources_unchanged": true,
+  "frozen_code_protocol_seeds_replicates_and_traces_unchanged": true,
+  "core_files_compared_with_previous_submission": 131,
+  "saved_result_summary_files_unchanged": true,
+  "original_figure_pdfs_unchanged": true,
+  "table6_five_decimal_values_match_saved_summary": true,
+  "generated_original_and_followup_numerical_tokens_unchanged": true,
+  "no_new_simulations_models_or_statistical_comparisons": true,
+  "computational_test_suites_rerun": false,
+  "source_verification": {
+    "original": {
+      "frozen_sources_match": true,
+      "frozen_files": 5
+    },
+    "followup": {
+      "frozen_sources_match": true,
+      "frozen_files": 6
+    },
+    "original_saved_replicate_hashes_match": true,
+    "followup_saved_replicate_and_trace_hashes_match": true,
+    "archived_test_counts": {
+      "original": 10,
+      "followup": 18,
+      "followup_composition": "10 inherited comparator checks plus 8 additional algorithm checks"
+    },
+    "followup_methods": 12,
+    "followup_primary_family": [
+      "uniform",
+      "if_neyman",
+      "ods",
+      "wang_oe",
+      "wang_cb",
+      "gap_neyman",
+      "if_all_available",
+      "sequential_if",
+      "sequential_if_original",
+      "sequential_gap"
+    ],
+    "no_simulations_or_model_fits_run": true
+  },
+  "source_documents_edited": [
+    "report/manuscript.tex.in",
+    "report/followup.tex.in",
+    "report/followup_appendix.tex.in",
+    "report/references.bib"
+  ],
+  "documentation_updated": [
+    "README.md",
+    "STAT295_Revision_Notes.md"
+  ],
+  "course_limit_source": "Course instructions supplied by the author: main text <=8 pages, excluding references and appendices",
+  "units_exception": "Earlier-version V3 regret remains in continuous outcome units; other regret/reference loss is in pp",
+  "visual_qa_pages_rendered": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "all_pages_visually_checked": true,
+  "archive_verification": {
+    "crc_test_passed": true,
+    "extracted_archive_manifest_verification_passed": true,
+    "standalone_pdf_matches_embedded_pdf": true,
+    "standalone_notes_match_embedded_notes": true
+  }
+}

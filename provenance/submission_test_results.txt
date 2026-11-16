@@ -1,0 +1,15 @@
+test_all_methods_equal_count_cost (test_study.Checks.test_all_methods_equal_count_cost) ... ok
+test_bounds_sparse (test_study.Checks.test_bounds_sparse) ... ok
+test_cb_against_pairwise_kernel (test_study.Checks.test_cb_against_pairwise_kernel) ... ok
+test_integer_neyman_marginal_greedy (test_study.Checks.test_integer_neyman_marginal_greedy) ... ok
+test_neyman_caps_and_small_budget (test_study.Checks.test_neyman_caps_and_small_budget) ... ok
+test_oe_hand_calculation (test_study.Checks.test_oe_hand_calculation) ... ok
+test_ordered_completion (test_study.Checks.test_ordered_completion) ... ok
+test_quotas_budget (test_study.Checks.test_quotas_budget) ... ok
+test_reconstruction_large_complete (test_study.Checks.test_reconstruction_large_complete) ... ok
+test_scores_do_not_see_missing_truth (test_study.Checks.test_scores_do_not_see_missing_truth) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.190s
+
+OK

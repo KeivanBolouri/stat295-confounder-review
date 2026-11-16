@@ -1,0 +1,17 @@
+{
+  "replicates_per_setting": 200,
+  "settings": 16,
+  "rows": 76800,
+  "seed": 20261114,
+  "seconds": 57.88790535926819,
+  "scenario_ids": [
+    4,
+    5,
+    6,
+    7,
+    12,
+    13,
+    14,
+    15
+  ]
+}
