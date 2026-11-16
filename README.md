@@ -2,6 +2,15 @@
 
 GitHub repository: https://github.com/KeivanBolouri/stat295-confounder-review
 
+## Latest algorithm presentation
+
+Algorithm 1 in Appendix B now uses the approved symbolic pseudocode with
+assignments, function calls and a loop. The score equations and numerical
+results are unchanged. The current final PDF is `STAT295_Final_Report.pdf`.
+The standalone algorithm PDF, editable LaTeX and preview are under `report/`.
+The `v1.0` release retains the earlier report presentation and the same frozen
+scientific code and saved data; use the main-branch PDF for the current report.
+
 The repository is private. Its release contains the complete reproducibility
 package, including the saved replicate files and derived data. The main branch
 provides browsable source and documentation. For a full offline working copy,

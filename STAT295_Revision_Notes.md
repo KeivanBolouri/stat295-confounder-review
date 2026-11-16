@@ -1,5 +1,18 @@
 # STAT 295 reporting revision
 
+## Latest update: symbolic algorithm
+
+Replaced Algorithm 1 in Appendix B with the author's approved journal-style
+pseudocode. It uses assignments, a selection-mode branch, a batch-review loop
+and short function calls. Definitions below the algorithm link those calls to
+the existing estimator and score equations and state the shared paid pilot,
+fixed quotas, random exploration and Sequential IF fallback. The same approved
+standalone algorithm PDF, LaTeX source and preview are included under `report/`.
+The final report was regenerated with the existing reporting commands.
+Scientific code, protocols, seeds, saved results and reported findings were
+preserved. No simulations or scientific-model fits were run for this update.
+The audit for this update is `provenance/algorithm_revision.json`.
+
 This revision implements the requested presentation, citation and readability changes in one integrated report. The main text ends on page 8. References and appendices are outside the course's eight-page limit. The complete PDF has 14 pages.
 
 ## Scope and numerical integrity

@@ -1,0 +1,52 @@
+{
+  "updated_utc": "2026-11-16T04:47:25.201606+00:00",
+  "repository_url": "https://github.com/KeivanBolouri/stat295-confounder-review",
+  "parent_commit": "c917715a5de5bbe36828fd95d9a350cc0a8648d6",
+  "changes": [
+    "Replaced Algorithm 1 with approved symbolic pseudocode",
+    "Defined function calls and linked them to existing equations",
+    "Included the approved standalone algorithm PDF, LaTeX and preview",
+    "Regenerated the final PDF and updated revision documentation"
+  ],
+  "report_sha256": "fd44f5626cdc9cc6a6b07836a62a89526d6fab7de716a3254ce1294678fb9212",
+  "approved_pseudocode_tex_sha256": "09c67da6f29ff182ae2750c834556224dd0bf8676a1f92bed954cacb68646562",
+  "pdf_pages": 14,
+  "main_text_final_page": 8,
+  "algorithm_page": 13,
+  "pixel_identical_pages_to_previous_report": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "changed_existing_files": [
+    "README.md",
+    "STAT295_Final_Report.pdf",
+    "STAT295_Revision_Notes.md",
+    "report/followup_appendix.tex",
+    "report/followup_appendix.tex.in",
+    "report/manuscript.pdf"
+  ],
+  "protected_files_checked": 143,
+  "protected_files_unchanged": true,
+  "result_tables_and_scientific_equations_unchanged": true,
+  "no_simulations_or_scientific_fits_run": true,
+  "no_overfull_boxes": true,
+  "no_undefined_references": true,
+  "all_fonts_embedded": true,
+  "regeneration_commands": [
+    "python code/build_report.py",
+    "python code/compile_report.py"
+  ],
+  "verification_command": "python code/verify_integrated_submission.py",
+  "readonly_verification_passed": true,
+  "verification_record": "provenance/algorithm_verification.json"
+}

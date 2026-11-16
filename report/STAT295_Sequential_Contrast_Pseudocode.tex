@@ -1,0 +1,53 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper,margin=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{times,microtype,amsmath,amssymb}
+\usepackage{algorithm,algorithmic}
+\usepackage[hidelinks]{hyperref}
+\pdfmapfile{+psnfss.map}
+\pdfmapfile{+symbols.map}
+\pdfmapfile{+cm.map}
+\IfFileExists{times-embed.map}{\pdfmapfile{=times-embed.map}}{}
+\hypersetup{pdftitle={Sequential contrast review: concise pseudocode},
+ pdfauthor={Keivan Bolouri},pdfsubject={Journal-style pseudocode with function calls and notation}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+\newcommand{\Fn}[1]{\text{\textsc{#1}}}
+
+\begin{document}
+\begin{algorithm}[H]
+\caption{Sequential contrast review}
+\begin{algorithmic}[1]
+\REQUIRE Data $O$, budget $B$, rules $\mathcal R$, weights $p_H$, review costs $c$.
+\ENSURE Selected treatment rule $\widehat d$.
+\STATE $(O,b_0)\gets\Fn{UniformPilot}(O,\lfloor B/3\rfloor,c)$
+\STATE $q\gets\Fn{FixedQuotas}(O,B-b_0,c)$; \quad $u\gets0$
+\WHILE{$\sum_r q_r>0$}
+  \STATE $\widehat M\gets\Fn{Fit}(O;\lambda=2)$
+  \STATE $S\gets\Fn{ContrastScore}(O,\mathcal R,p_H;\text{draws}=128)$
+  \STATE $m\gets
+    \begin{cases}
+      \text{Contrast}, & \Fn{Valid}(S),\\
+      \text{Sequential IF}, & \text{otherwise}.
+    \end{cases}$
+  \STATE $n\gets\Fn{BatchQuotas}\!\left(q,\min\{64,\sum_r q_r\}\right)$
+  \STATE $I\gets\Fn{SelectBatch}(O,\widehat M,n,m,S/c,u;\epsilon=0.10)$
+  \STATE $O\gets\Fn{Review}(O,I)$
+  \STATE $u\gets u+\Fn{CountTypes}(I)$; \quad $q\gets q-n$
+\ENDWHILE
+\STATE $\widehat M\gets\Fn{Fit}(O;\lambda=2)$
+\STATE \textbf{return} $\Fn{BestRule}(\widehat M,\mathcal R,p_H)$
+\end{algorithmic}
+\end{algorithm}
+
+\small
+$q_r$: reviews left in group $r$; \quad $n_r$: reviews in the next batch; \quad $u$: review counts.
+
+\textsc{SelectBatch}: at least $10\%$ random reviews per group; remaining reviews use $S/c$ or Sequential IF.
+
+$\Fn{Valid}(S)\iff$ all scores are finite and $\max_a S(a)>10^{-20}$.
+\end{document}

@@ -143,25 +143,41 @@ S(a)=\sum_{j<k}w_{jk}R_{jk}(a).
 \end{equation}
 Here $\varphi$ is the standard normal density; zero-SD pairs receive zero weight. The density factor is motivated by the derivative, with respect to variance, of Gaussian two-option opportunity loss. The multi-rule weighting is a surrogate, not an exact terminal-regret objective. Rule-value covariance enters through differences computed from the same joint value draws. No rule is permanently eliminated.
 
-\begin{algorithm}[h!]
-\caption{Sequential contrast review under fixed review quotas}
+\begingroup
+\newcommand{\Fn}[1]{\text{\textsc{#1}}}
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+\begin{algorithm}[H]
+\caption{Sequential contrast review}
 \label{alg:fu}
 \begin{algorithmic}[1]
-\STATE Receive visible cheap fields, recording indicators, candidate rules and target masses.
-\STATE Conduct the shared paid pilot of uniform reviews using one-third of the review budget.
-\STATE Fix the remaining review quotas within each initial recording pattern.
-\WHILE{a review quota remains}
-\STATE Fit the reconstruction using all currently observed cheap, partial and fully observed records.
-\STATE Form the 128-draw ensemble; compute the pairwise priorities in \cref{eq:fu_priority}.
-\STATE Set a batch of at most 64 record reviews, distributed over remaining pattern quotas.
-\STATE Sample at least $\lceil0.10\times\text{pattern batch size}\rceil$ uniformly within each eligible pattern.
-\STATE Fill the rest by descending $S(a)/c_a$, with random selection within observable review types.
-\STATE If priorities are numerically zero or invalid, use Sequential IF.
-\STATE Pay for and reveal the selected fields; update counts and remaining quotas.
+\REQUIRE Data $O$, budget $B$, rules $\mathcal R$, weights $p_H$, review costs $c$.
+\ENSURE Selected treatment rule $\widehat d$.
+\STATE $(O,b_0)\gets\Fn{UniformPilot}(O,\lfloor B/3\rfloor,c)$
+\STATE $q\gets\Fn{FixedQuotas}(O,B-b_0,c)$; \quad $u\gets0$
+\WHILE{$\sum_r q_r>0$}
+  \STATE $\widehat M\gets\Fn{Fit}(O;\lambda=2)$
+  \STATE $S\gets\Fn{ContrastScore}(O,\mathcal R,p_H;\text{draws}=128)$
+  \STATE $m\gets
+    \begin{cases}
+      \text{Contrast}, & \Fn{Valid}(S),\\
+      \text{Sequential IF}, & \text{otherwise}.
+    \end{cases}$
+  \STATE $n\gets\Fn{BatchQuotas}\!\left(q,\min\{64,\sum_r q_r\}\right)$
+  \STATE $I\gets\Fn{SelectBatch}(O,\widehat M,n,m,S/c,u;\epsilon=0.10)$
+  \STATE $O\gets\Fn{Review}(O,I)$
+  \STATE $u\gets u+\Fn{CountTypes}(I)$; \quad $q\gets q-n$
 \ENDWHILE
-\STATE Select the final rule with the common $\lambda=2$ plug-in estimator.
+\STATE $\widehat M\gets\Fn{Fit}(O;\lambda=2)$
+\STATE \textbf{return} $\Fn{BestRule}(\widehat M,\mathcal R,p_H)$
 \end{algorithmic}
 \end{algorithm}
+
+$q_r$: reviews left in initial recording-pattern group $r$; $n_r$: reviews in the next batch; $u$: cumulative review counts.
+$\Fn{Valid}(S)\iff$ all scores are finite and $\max_a S(a)>10^{-20}$.
+
+$\Fn{UniformPilot}$ uses the shared design-pilot subset and returns its actual cost $b_0$. $\Fn{FixedQuotas}$ assigns the remaining reviews outside that subset. $\Fn{Fit}$ uses \cref{eq:conditionals}; $\Fn{ContrastScore}$ uses \cref{eq:fu_priority}. $\Fn{SelectBatch}$ draws at least $\lceil0.10n_r\rceil$ records uniformly in each group, then targets the remaining slots using $S/c$ or Sequential IF with cumulative allocation counts, including the current random selections. Ties and records within a review type are selected randomly. $\Fn{Review}$ pays for the selected fields before adding their values to $O$. $\Fn{BestRule}$ maximizes the fitted rule value in \cref{eq:target}.
+\endgroup
 
 Review priorities are frozen within each batch and refitted after actual reveals. A full-record review costs 3 when neither confounder is known; reviewing missing $L_2$ costs 2 when $L_1$ is known. Fixed pattern quotas ensure equal costs and reviewed-record counts across methods; they do not optimize the cross-pattern budget split. First-only reviews are outside the tested action set. The uniform component provides exploration, not a guarantee of superiority. Final-estimator smoothing strengths $\lambda=0.5$ and $8$ are secondary sensitivities on the same reviews; planning always uses $\lambda=2$.
 
