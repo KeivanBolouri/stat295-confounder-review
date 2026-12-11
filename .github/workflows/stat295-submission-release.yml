@@ -1,0 +1,43 @@
+name: Publish the STAT 295 final submission
+on:
+  push:
+    branches: [release/stat295-2026-12-11]
+    paths: [packaging/release-v2.0.md]
+
+jobs:
+  release:
+    if: github.repository == 'KeivanBolouri/stat295-confounder-review'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPORT_COMMIT: c7620af5f960a6728333c4e512549116b2e862da
+      REPORT_PDF: STAT295_Final_Report_Keivan_Bolouri.pdf
+      CODE_ZIP: STAT295_Code_Keivan_Bolouri.zip
+    steps:
+      - name: Rebuild and verify both submission files
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/zipball/$REPORT_COMMIT" > "$RUNNER_TEMP/project.zip"
+          mkdir -p "$RUNNER_TEMP/source" "$RUNNER_TEMP/submission"
+          unzip -q "$RUNNER_TEMP/project.zip" -d "$RUNNER_TEMP/source"
+          project_root=$(find "$RUNNER_TEMP/source" -mindepth 1 -maxdepth 1 -type d -print -quit)
+          python3 "$project_root/packaging/rebuild_submission_zip.py" --out "$RUNNER_TEMP/submission/$CODE_ZIP"
+          cp "$project_root/$REPORT_PDF" "$RUNNER_TEMP/submission/$REPORT_PDF"
+          cd "$RUNNER_TEMP/submission"
+          printf '%s  %s\n' '7bb8a41454f52cf4f9a1ba82b4ed43c4c3dd06adbfa79bbf8ce141e34546b713' "$REPORT_PDF" 'dc802ab53bd3c56a5e1618c9d0b7a0692a44072ee4b14fe19d9bb06be4618b69' "$CODE_ZIP" > "$RUNNER_TEMP/submission.sha256"
+          sha256sum -c "$RUNNER_TEMP/submission.sha256"
+      - name: Publish the verified report and code
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/packaging/release-v2.0.md?ref=$GITHUB_SHA" > "$RUNNER_TEMP/notes.md"
+          gh release create v2.0 "$RUNNER_TEMP/submission/$REPORT_PDF" "$RUNNER_TEMP/submission/$CODE_ZIP" --repo "$GITHUB_REPOSITORY" --target "$REPORT_COMMIT" --draft --title 'STAT 295 final report and reproducibility package' --notes-file "$RUNNER_TEMP/notes.md"
+          mkdir -p "$RUNNER_TEMP/download-check"
+          gh release download v2.0 --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/download-check" --pattern "$REPORT_PDF" --pattern "$CODE_ZIP"
+          cd "$RUNNER_TEMP/download-check"
+          sha256sum -c "$RUNNER_TEMP/submission.sha256"
+          gh release edit v2.0 --repo "$GITHUB_REPOSITORY" --draft=false --latest
