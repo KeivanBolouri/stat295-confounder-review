@@ -1,0 +1,19 @@
+variable,role,definition,notes
+SEQN,Identifier,CDC respondent ID,Observed public identifier
+X1,Policy feature,(age-60)/15,Ages 40-79; policy cutoffs use training data only
+X2,Baseline feature,"1 if male, 0 if female",RIAGENDR coding
+L1,Partially recorded confounder,(BMI-28)/7,BMXBMI; not verified pretreatment relative to prevalent statin use
+L2,Partially recorded confounder,(income-to-poverty ratio-2.5)/1.5,INDFMPIR; hidden if BMI unavailable
+R1,Recording indicator,1 if L1 observed,Native BMI availability
+R2,Recording indicator,1 if both L1 and L2 observed,Monotone coarsening; R2<=R1
+A,Observed treatment,Past-month statin use,Generic names harmonized across cycles; unknown drugs not classified as untreated
+Y,Observed outcome,"1 if survival beyond 120 months from MEC, else 0",Public 2019 linkage; ineligible/unknown outcomes excluded
+smoker,Baseline feature,Current smoking indicator,SMQ020/SMQ040 with structural skips handled
+diabetes,Baseline feature,Diagnosed diabetes indicator,DIQ010: yes=1; no or borderline=0
+cvd,Baseline feature,Any positive CVD history among available MCQ160B-F,Any yes=1; all no=0; otherwise unknown and excluded
+hypertension,Baseline feature,History of told high blood pressure,BPQ020
+race_2..race_5,Baseline features,RIDRETH1 indicators,Category 1 reference
+cycle_2001..cycle_2007,Baseline features,Survey-cycle indicators,1999 reference
+weight,Analysis weight,Combined 1999-2008 MEC weight,2/5 WTMEC4YR for first two cycles; 1/5 WTMEC2YR for remaining cycles
+psu,Grouping variable,Cycle + stratum + SDMVPSU,Disjoint training/selection and grouped cross-fitting
+"mu0, mu1, e",Simulation truth only,Known outcome means and treatment probability,Not passed to incomplete-data estimators

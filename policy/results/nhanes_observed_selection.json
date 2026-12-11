@@ -1,0 +1,32 @@
+{
+  "difference": 0.0,
+  "se": 0.0,
+  "lower95": 0.0,
+  "upper95": 0.0,
+  "tie": true,
+  "select_partial": false,
+  "selected_policy": "treat_all",
+  "training_n": 6858,
+  "selection_n": 6841,
+  "training_psus": 74,
+  "selection_psus": 75,
+  "psu_overlap": 0,
+  "xcols": [
+    "X1",
+    "X2",
+    "smoker",
+    "diabetes",
+    "cvd",
+    "hypertension",
+    "race_2",
+    "race_3",
+    "race_4",
+    "race_5",
+    "cycle_2001",
+    "cycle_2003",
+    "cycle_2005",
+    "cycle_2007"
+  ],
+  "conditional_uncertainty": "Approximate PSU-clustered, weights treated fixed; omits full stratified survey-design variance and uncertainty from learned policies.",
+  "policy_curve": "Descriptive holdout curve is not used to optimize the 22 policies."
+}

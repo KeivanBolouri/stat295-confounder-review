@@ -1,0 +1,9 @@
+source,response_weight_ess_quartile,replicates,ess_min,ess_max,mean_ess,mean_true_partial_advantage,partial_better_rate,selected_worse_rate,tie_rate,scope
+synthetic,Q1 lowest,250,216.28357225430025,274.374107325783,260.8242482599385,0.0031723821209152722,0.232,0.16,0.648,Descriptive pooled association; not a validated decision rule
+synthetic,Q2,250,274.47783674559054,295.6094566726064,284.68215489130597,0.0012724260210618097,0.176,0.136,0.704,Descriptive pooled association; not a validated decision rule
+synthetic,Q3,250,295.6288266735335,641.277152828769,499.89145589610655,0.001493640485466686,0.232,0.2,0.636,Descriptive pooled association; not a validated decision rule
+synthetic,Q4 highest,250,641.4410152697477,692.2130970477047,657.6515162134875,0.0005854860593890736,0.192,0.184,0.696,Descriptive pooled association; not a validated decision rule
+nhanes_semisynthetic,Q1 lowest,125,206.76435149635657,250.47764541217504,239.12625185808625,0.0012781004543741918,0.168,0.16,0.704,Descriptive pooled association; not a validated decision rule
+nhanes_semisynthetic,Q2,125,250.53258972616527,270.1169864915872,259.0229761255092,-0.0031803095741985156,0.128,0.104,0.664,Descriptive pooled association; not a validated decision rule
+nhanes_semisynthetic,Q3,125,270.27559686027143,620.9031579265917,477.4940534770734,0.001241666293849065,0.192,0.176,0.672,Descriptive pooled association; not a validated decision rule
+nhanes_semisynthetic,Q4 highest,125,621.1014456440784,663.5181775303554,633.5870287336566,0.002089880017962359,0.16,0.136,0.768,Descriptive pooled association; not a validated decision rule

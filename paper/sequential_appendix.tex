@@ -1,0 +1,56 @@
+\clearpage
+\section{Sequential review and comparisons}
+\label{app:followup}
+\subsection{Planning and information available}
+The follow-up protocol and numerical source were frozen locally before validation with seed 2026111507. An earlier technical run used a different seed. Each dataset pairs twelve methods under the same cost, review count, pilot, mask and final $\lambda=2$ reconstruction. The ten practical comparators appear above the candidate in the table below. The last row is a diagnostic with access to true rule gaps. It still estimates nuisances and final rule values. It places no upper bound on the achievable performance of other review algorithms.
+
+The six original batch rules are supplemented by a one-batch IF planner using all visible records, two sequential IF controls and a sequential gap control. Sequential variants carry forward cumulative allocations, use all currently visible records and reserve at least 10\% of each pattern batch for uniform exploration, rounding up. The full IF score replaces $\widehat\tau_H$ in \cref{eq:if} with $\widehat\mu_1(H,L)-\widehat\mu_0(H,L)$. The original-score sequential control retains $\widehat\tau_H$. Sequential gap emphasizes disagreement near the leading estimated rule. Sequential contrast uses joint uncertainty in pairs of rule values. Multiwave sampling and experimental designs for identifying the best decision motivated these comparisons \citep{chen2020multiwave,fiez2019transductive}.
+
+\begin{table}[h!]
+\centering
+\caption{All sequential-study methods at $\lambda=2$. Mean regret and observed-reference loss are expressed in percentage points. Replicates per setting are 200 in the synthetic grid and 100 in each other panel. The four panels contain 48, 20, six and two settings, respectively. Stress settings vary implementation conditions beyond the primary grid as specified in the protocol.}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Method & Synthetic regret & Stress regret & Calibrated regret & Observed-reference loss\\
+\midrule
+\tablerows{generated/sequential_means.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\caption{Paired synthetic-grid gain in pp for Sequential contrast, defined as comparator regret minus candidate regret. Each replicate first averages the 48 setting-specific paired gains. Ordinary intervals use $1.96$ MCSEs. Holm-adjusted $p$-values and simultaneous 95\% Bonferroni MC intervals cover the ten practical comparisons.}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Comparator & Gain (pp) & Ordinary 95\% MC interval & Holm $p$ & Simultaneous 95\% MC interval\\
+\midrule
+\tablerows{generated/review_contrasts.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\subsection{Sequential contrast score and algorithm}
+For each conditional Bernoulli cell in \cref{eq:conditionals}, let $s$ be the success count, $n$ the observed count and $\bar p$ the fitted pooled prior. Each of 128 ensemble members draws $\theta\sim\operatorname{Beta}\{s+2\bar p,n-s+2(1-\bar p)\}$ for that cell. A member defines a joint distribution and six rule values through \cref{eq:target}. The cheap-field distribution remains fixed. The ensemble measures planning uncertainty conditional on this empirical model.
+
+Let $D_{jk}=W_\theta(d_j)-W_\theta(d_k)$. For a feasible review type $a$ and possible revealed value $z$, let $L_z(\theta)$ be its likelihood. A full review uses the joint probability of $L_1,L_2$ and a review with $L_1$ already known uses the conditional probability of $L_2$. Within the ensemble the expected reduction in the variance of the value difference is
+\begin{equation}
+ R_{jk}(a)=\sum_{z:\,\E L_z>0}
+ \frac{\operatorname{Cov}(D_{jk},L_z)^2}{\E L_z}
+ =\operatorname{Var}(D_{jk})-\sum_z \Prb(z)\operatorname{Var}(D_{jk}\mid z).
+ \label{eq:fu_information}
+\end{equation}
+Write $m_{jk},s_{jk}$ for the ensemble mean and standard deviation of $D_{jk}$, and $p_j$ for the fraction of members in which $j$ wins. With $\varphi$ the standard normal density, define
+\begin{equation}
+ \widetilde w_{jk}=(p_j+p_k)\frac{\varphi(m_{jk}/s_{jk})}{2s_{jk}},\qquad
+ w_{jk}=\frac{\widetilde w_{jk}}{\sum_{u<v}\widetilde w_{uv}},\qquad
+ S(a)=\sum_{j<k}w_{jk}R_{jk}(a).
+ \label{eq:fu_priority}
+\end{equation}
+Pairs with zero SD receive zero weight. When the score is unusable the algorithm falls back to the sequential IF priority. The identity in \cref{eq:fu_information} follows by conditioning on the revealed value and holds for the empirical ensemble. Prioritizing this variance reduction is a surrogate for improving the final decision. The experiments supply the evidence about regret.
+
+\input{sequential_algorithm.tex}

@@ -1,9 +1,0 @@
-__pycache__/
-*.py[cod]
-.venv/
-/report/*.aux
-/report/*.out
-/report/*.blg
-/report/*.log
-/report/*.fls
-/report/*.fdb_latexmk

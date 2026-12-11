@@ -1,0 +1,6 @@
+method,policy_name,cutoff_age,estimated_value,approx_cluster_se,approx_lower95,approx_upper95,holdout_treatment_fraction,true_value,true_regret,interpretation
+partial_record,treat_all,-inf,0.8920677299608972,0.016473485738276103,0.8592435931101393,0.9248918668116551,1.0,,,Exploratory score under unverified causal/MAR assumptions; not a clinical recommendation
+weighted_complete_case,treat_all,-inf,0.8920677299608972,0.016473485738276103,0.8592435931101393,0.9248918668116551,1.0,,,Exploratory score under unverified causal/MAR assumptions; not a clinical recommendation
+selected,treat_all,-inf,0.8920677299608972,0.016473485738276103,0.8592435931101393,0.9248918668116551,1.0,,,Exploratory score under unverified causal/MAR assumptions; not a clinical recommendation
+treat_none,treat_none,inf,0.8657633442581864,0.006724795634929622,0.8523638964593863,0.8791627920569864,0.0,,,Exploratory score under unverified causal/MAR assumptions; not a clinical recommendation
+treat_all,treat_all,-inf,0.8920677299608972,0.016473485738276103,0.8592435931101393,0.9248918668116551,1.0,,,Exploratory score under unverified causal/MAR assumptions; not a clinical recommendation

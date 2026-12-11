@@ -1,0 +1,4 @@
+treatment_clip,difference,se,lower95,select_partial,partial_value,partial_value_se,complete_value,complete_value_se,policies
+0.01,0.0,0.0,0.0,False,0.8887904444264948,0.01928638224627617,0.8887904444264948,0.01928638224627617,fixed at primary training choices
+0.025,0.0,0.0,0.0,False,0.8920677299608972,0.016473485738276103,0.8920677299608972,0.016473485738276103,fixed at primary training choices
+0.05,0.0,0.0,0.0,False,0.8975051970284029,0.013072533223739807,0.8975051970284029,0.013072533223739807,fixed at primary training choices
