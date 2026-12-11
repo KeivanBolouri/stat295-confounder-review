@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-14",
+  "report_pages": 8,
+  "executed_notebook_cells": 10,
+  "notebook_error_outputs": 0,
+  "synthetic_replicates": 1000,
+  "nhanes_covariate_replicates": 500,
+  "public_cohort_records": 13699,
+  "validation": {
+    "tests_run": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "success": true
+  },
+  "body_margin_check_passed": true
+}

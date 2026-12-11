@@ -1,0 +1,1945 @@
+{
+  "frozen_sources_unchanged": true,
+  "kinds": {
+    "primary": {
+      "manifest": {
+        "kind": "primary",
+        "reps": 200,
+        "settings": 48,
+        "datasets": 9600,
+        "method_rows": 345600,
+        "methods": [
+          "uniform",
+          "if_neyman",
+          "ods",
+          "wang_oe",
+          "wang_cb",
+          "gap_neyman",
+          "if_all_available",
+          "sequential_if",
+          "sequential_if_original",
+          "sequential_gap",
+          "sequential_contrast",
+          "oracle_gap_diagnostic"
+        ],
+        "seed": 2026111507,
+        "technical": false,
+        "config": {
+          "draws": 128,
+          "batch": 64,
+          "exploration": 0.1,
+          "strength": 2.0
+        },
+        "elapsed_seconds": 224.7727644443512,
+        "code_sha256": {
+          "algorithm.py": "d3dd551f0235ca4a5a7fffba07cf5a57d07bc2f241ad1106c6447447a9fded80",
+          "analyze.py": "c7a1a7d7b2bb4d6c4a170e1b02e1ab78afa146e43cef381b9952366b8d08073b",
+          "experiment.py": "b76198e8c66b48e18a3d0f1f18314f2716ee11aea68c50b6ad0b05b4e51a46e1",
+          "baseline.py": "9e209bbd1faecdd212d08a78b541816201d41cd069507e6440fcce1db1905369"
+        }
+      },
+      "pooled": [
+        {
+          "method": "gap_neyman",
+          "regret": 0.0024972916666666668,
+          "wrong": 0.24916666666666668,
+          "tau_mse": 0.0017517836996599372,
+          "seconds": 0.0013555639158316498,
+          "waves": 1.0,
+          "regret_pp": 0.24972916666666667
+        },
+        {
+          "method": "if_all_available",
+          "regret": 0.0024855208333333335,
+          "wrong": 0.2471875,
+          "tau_mse": 0.0017061080601558432,
+          "seconds": 0.0013419482732317531,
+          "waves": 1.0,
+          "regret_pp": 0.24855208333333334
+        },
+        {
+          "method": "if_neyman",
+          "regret": 0.002596875,
+          "wrong": 0.2575,
+          "tau_mse": 0.0017421930640708053,
+          "seconds": 0.0013689084373973014,
+          "waves": 1.0,
+          "regret_pp": 0.25968749999999996
+        },
+        {
+          "method": "ods",
+          "regret": 0.0026304166666666668,
+          "wrong": 0.2654166666666667,
+          "tau_mse": 0.0017916867527282988,
+          "seconds": 0.0002438502324959324,
+          "waves": 1.0,
+          "regret_pp": 0.2630416666666667
+        },
+        {
+          "method": "oracle_gap_diagnostic",
+          "regret": 0.0024851041666666667,
+          "wrong": 0.2465625,
+          "tau_mse": 0.0017004333924020409,
+          "seconds": 0.0013636532674946003,
+          "waves": 1.0,
+          "regret_pp": 0.24851041666666668
+        },
+        {
+          "method": "sequential_contrast",
+          "regret": 0.002306666666666667,
+          "wrong": 0.22895833333333335,
+          "tau_mse": 0.0017670561099569037,
+          "seconds": 0.040623122789583355,
+          "waves": 18.16,
+          "regret_pp": 0.2306666666666667
+        },
+        {
+          "method": "sequential_gap",
+          "regret": 0.0023020833333333335,
+          "wrong": 0.2303125,
+          "tau_mse": 0.0017237516995867383,
+          "seconds": 0.017934862453966076,
+          "waves": 18.16,
+          "regret_pp": 0.23020833333333335
+        },
+        {
+          "method": "sequential_if",
+          "regret": 0.0024642708333333335,
+          "wrong": 0.24770833333333334,
+          "tau_mse": 0.0016667332051639634,
+          "seconds": 0.017359312763124184,
+          "waves": 18.16,
+          "regret_pp": 0.24642708333333335
+        },
+        {
+          "method": "sequential_if_original",
+          "regret": 0.0024560416666666667,
+          "wrong": 0.24645833333333333,
+          "tau_mse": 0.0016950179113596046,
+          "seconds": 0.01703528429271401,
+          "waves": 18.16,
+          "regret_pp": 0.24560416666666668
+        },
+        {
+          "method": "uniform",
+          "regret": 0.0026514583333333334,
+          "wrong": 0.26729166666666665,
+          "tau_mse": 0.001776235248474346,
+          "seconds": 9.455786051810188e-05,
+          "waves": 1.0,
+          "regret_pp": 0.26514583333333336
+        },
+        {
+          "method": "wang_cb",
+          "regret": 0.0027955208333333335,
+          "wrong": 0.2841666666666667,
+          "tau_mse": 0.001855236585034095,
+          "seconds": 0.0009301679399990302,
+          "waves": 1.0,
+          "regret_pp": 0.27955208333333337
+        },
+        {
+          "method": "wang_oe",
+          "regret": 0.0029046875,
+          "wrong": 0.29333333333333333,
+          "tau_mse": 0.001928137402926493,
+          "seconds": 0.0009733815356188291,
+          "waves": 1.0,
+          "regret_pp": 0.29046875
+        }
+      ],
+      "contrasts": {
+        "uniform": {
+          "gain_pp": 0.03447916666666667,
+          "mcse_pp": 0.0042531013395318,
+          "lo_pp": 0.026143088041184342,
+          "hi_pp": 0.042815245292148994,
+          "sim_lo_pp": 0.02254056758641261,
+          "sim_hi_pp": 0.04641776574692073,
+          "p_mc": 5.195776329305161e-16,
+          "replicates": 200,
+          "positive_cells": 37,
+          "tied_cells": 3,
+          "cells": 48,
+          "p_mc_holm": 4.156621063444129e-15
+        },
+        "if_neyman": {
+          "gain_pp": 0.029020833333333336,
+          "mcse_pp": 0.003879541508894455,
+          "lo_pp": 0.021416931975900205,
+          "hi_pp": 0.036624734690766464,
+          "sim_lo_pp": 0.018130829312175096,
+          "sim_hi_pp": 0.03991083735449157,
+          "p_mc": 7.405154088121027e-14,
+          "replicates": 200,
+          "positive_cells": 32,
+          "tied_cells": 7,
+          "cells": 48,
+          "p_mc_holm": 4.4430924528726167e-13
+        },
+        "ods": {
+          "gain_pp": 0.032375,
+          "mcse_pp": 0.004244787957551997,
+          "lo_pp": 0.02405521560319809,
+          "hi_pp": 0.040694784396801915,
+          "sim_lo_pp": 0.020459736863692395,
+          "sim_hi_pp": 0.044290263136307614,
+          "p_mc": 2.4027860525755213e-14,
+          "replicates": 200,
+          "positive_cells": 39,
+          "tied_cells": 2,
+          "cells": 48,
+          "p_mc_holm": 1.6819502368028648e-13
+        },
+        "wang_oe": {
+          "gain_pp": 0.05980208333333333,
+          "mcse_pp": 0.0043282074694525755,
+          "lo_pp": 0.051318796693206284,
+          "hi_pp": 0.06828536997346038,
+          "sim_lo_pp": 0.04765265881018204,
+          "sim_hi_pp": 0.07195150785648463,
+          "p_mc": 2.017761270882289e-43,
+          "replicates": 200,
+          "positive_cells": 41,
+          "tied_cells": 3,
+          "cells": 48,
+          "p_mc_holm": 2.017761270882289e-42
+        },
+        "wang_cb": {
+          "gain_pp": 0.04888541666666666,
+          "mcse_pp": 0.003991553645091113,
+          "lo_pp": 0.04106197152228808,
+          "hi_pp": 0.056708861811045244,
+          "sim_lo_pp": 0.03768099079674008,
+          "sim_hi_pp": 0.060089842536593246,
+          "p_mc": 1.7386401133624163e-34,
+          "replicates": 200,
+          "positive_cells": 38,
+          "tied_cells": 3,
+          "cells": 48,
+          "p_mc_holm": 1.5647761020261748e-33
+        },
+        "gap_neyman": {
+          "gain_pp": 0.019062500000000003,
+          "mcse_pp": 0.00375502031112889,
+          "lo_pp": 0.011702660190187378,
+          "hi_pp": 0.02642233980981263,
+          "sim_lo_pp": 0.008522031185844325,
+          "sim_hi_pp": 0.02960296881415568,
+          "p_mc": 3.8437573114781146e-07,
+          "replicates": 200,
+          "positive_cells": 32,
+          "tied_cells": 5,
+          "cells": 48,
+          "p_mc_holm": 1.9218786557390574e-06
+        },
+        "if_all_available": {
+          "gain_pp": 0.017885416666666668,
+          "mcse_pp": 0.0036180753397902564,
+          "lo_pp": 0.010793989000677765,
+          "hi_pp": 0.024976844332655575,
+          "sim_lo_pp": 0.00772935701146341,
+          "sim_hi_pp": 0.02804147632186993,
+          "p_mc": 7.679101046388691e-07,
+          "replicates": 200,
+          "positive_cells": 29,
+          "tied_cells": 8,
+          "cells": 48,
+          "p_mc_holm": 3.0716404185554764e-06
+        },
+        "sequential_if": {
+          "gain_pp": 0.015760416666666666,
+          "mcse_pp": 0.0036057961812154074,
+          "lo_pp": 0.008693056151484467,
+          "hi_pp": 0.022827777181848863,
+          "sim_lo_pp": 0.005638825024229857,
+          "sim_hi_pp": 0.025882008309103473,
+          "p_mc": 1.2376027045214497e-05,
+          "replicates": 200,
+          "positive_cells": 31,
+          "tied_cells": 6,
+          "cells": 48,
+          "p_mc_holm": 3.712808113564349e-05
+        },
+        "sequential_if_original": {
+          "gain_pp": 0.014937500000000001,
+          "mcse_pp": 0.004096538988306977,
+          "lo_pp": 0.006908283582918325,
+          "hi_pp": 0.022966716417081676,
+          "sim_lo_pp": 0.003438376726485323,
+          "sim_hi_pp": 0.02643662327351468,
+          "p_mc": 0.000265970146038618,
+          "replicates": 200,
+          "positive_cells": 31,
+          "tied_cells": 5,
+          "cells": 48,
+          "p_mc_holm": 0.000531940292077236
+        },
+        "sequential_gap": {
+          "gain_pp": -0.00045833333333333305,
+          "mcse_pp": 0.0034497051861023973,
+          "lo_pp": -0.007219755498094032,
+          "hi_pp": 0.006303088831427366,
+          "sim_lo_pp": -0.010141772281553533,
+          "sim_hi_pp": 0.009225105614886868,
+          "p_mc": 0.8943028403108665,
+          "replicates": 200,
+          "positive_cells": 18,
+          "tied_cells": 8,
+          "cells": 48,
+          "p_mc_holm": 0.8943028403108665
+        },
+        "oracle_gap_diagnostic": {
+          "gain_pp": 0.017843750000000002,
+          "mcse_pp": 0.004093009376959179,
+          "lo_pp": 0.00982145162116001,
+          "hi_pp": 0.025866048378839993,
+          "sim_lo_pp": 0.0063545344647277235,
+          "sim_hi_pp": 0.029332965535272284,
+          "p_mc": 1.3031984773415645e-05,
+          "replicates": 200,
+          "positive_cells": 29,
+          "tied_cells": 8,
+          "cells": 48
+        }
+      },
+      "budget_checks_passed": true,
+      "completion_checks_passed": true,
+      "fallback_fraction": 0.0,
+      "mean_plausible_rules": 1.8469105635095449,
+      "sensitivity": [
+        {
+          "strength": 0.5,
+          "method": "gap_neyman",
+          "regret": 0.0024992708333333334
+        },
+        {
+          "strength": 0.5,
+          "method": "if_all_available",
+          "regret": 0.002496979166666667
+        },
+        {
+          "strength": 0.5,
+          "method": "if_neyman",
+          "regret": 0.002619583333333333
+        },
+        {
+          "strength": 0.5,
+          "method": "ods",
+          "regret": 0.00268375
+        },
+        {
+          "strength": 0.5,
+          "method": "oracle_gap_diagnostic",
+          "regret": 0.002610625
+        },
+        {
+          "strength": 0.5,
+          "method": "sequential_contrast",
+          "regret": 0.0023402083333333335
+        },
+        {
+          "strength": 0.5,
+          "method": "sequential_gap",
+          "regret": 0.0023242708333333336
+        },
+        {
+          "strength": 0.5,
+          "method": "sequential_if",
+          "regret": 0.0024551041666666666
+        },
+        {
+          "strength": 0.5,
+          "method": "sequential_if_original",
+          "regret": 0.00248875
+        },
+        {
+          "strength": 0.5,
+          "method": "uniform",
+          "regret": 0.0027001041666666666
+        },
+        {
+          "strength": 0.5,
+          "method": "wang_cb",
+          "regret": 0.0028585416666666668
+        },
+        {
+          "strength": 0.5,
+          "method": "wang_oe",
+          "regret": 0.003047291666666667
+        },
+        {
+          "strength": 2.0,
+          "method": "gap_neyman",
+          "regret": 0.0024972916666666668
+        },
+        {
+          "strength": 2.0,
+          "method": "if_all_available",
+          "regret": 0.0024855208333333335
+        },
+        {
+          "strength": 2.0,
+          "method": "if_neyman",
+          "regret": 0.002596875
+        },
+        {
+          "strength": 2.0,
+          "method": "ods",
+          "regret": 0.0026304166666666668
+        },
+        {
+          "strength": 2.0,
+          "method": "oracle_gap_diagnostic",
+          "regret": 0.0024851041666666667
+        },
+        {
+          "strength": 2.0,
+          "method": "sequential_contrast",
+          "regret": 0.002306666666666667
+        },
+        {
+          "strength": 2.0,
+          "method": "sequential_gap",
+          "regret": 0.0023020833333333335
+        },
+        {
+          "strength": 2.0,
+          "method": "sequential_if",
+          "regret": 0.0024642708333333335
+        },
+        {
+          "strength": 2.0,
+          "method": "sequential_if_original",
+          "regret": 0.0024560416666666667
+        },
+        {
+          "strength": 2.0,
+          "method": "uniform",
+          "regret": 0.0026514583333333334
+        },
+        {
+          "strength": 2.0,
+          "method": "wang_cb",
+          "regret": 0.0027955208333333335
+        },
+        {
+          "strength": 2.0,
+          "method": "wang_oe",
+          "regret": 0.0029046875
+        },
+        {
+          "strength": 8.0,
+          "method": "gap_neyman",
+          "regret": 0.0026570833333333333
+        },
+        {
+          "strength": 8.0,
+          "method": "if_all_available",
+          "regret": 0.0026825000000000004
+        },
+        {
+          "strength": 8.0,
+          "method": "if_neyman",
+          "regret": 0.0027990625000000003
+        },
+        {
+          "strength": 8.0,
+          "method": "ods",
+          "regret": 0.002906875
+        },
+        {
+          "strength": 8.0,
+          "method": "oracle_gap_diagnostic",
+          "regret": 0.0025871875
+        },
+        {
+          "strength": 8.0,
+          "method": "sequential_contrast",
+          "regret": 0.0023271875000000003
+        },
+        {
+          "strength": 8.0,
+          "method": "sequential_gap",
+          "regret": 0.002362604166666667
+        },
+        {
+          "strength": 8.0,
+          "method": "sequential_if",
+          "regret": 0.002615625
+        },
+        {
+          "strength": 8.0,
+          "method": "sequential_if_original",
+          "regret": 0.0026175
+        },
+        {
+          "strength": 8.0,
+          "method": "uniform",
+          "regret": 0.0029281249999999997
+        },
+        {
+          "strength": 8.0,
+          "method": "wang_cb",
+          "regret": 0.003280104166666667
+        },
+        {
+          "strength": 8.0,
+          "method": "wang_oe",
+          "regret": 0.00337875
+        }
+      ]
+    },
+    "stress": {
+      "manifest": {
+        "kind": "stress",
+        "reps": 100,
+        "settings": 20,
+        "datasets": 2000,
+        "method_rows": 72000,
+        "methods": [
+          "uniform",
+          "if_neyman",
+          "ods",
+          "wang_oe",
+          "wang_cb",
+          "gap_neyman",
+          "if_all_available",
+          "sequential_if",
+          "sequential_if_original",
+          "sequential_gap",
+          "sequential_contrast",
+          "oracle_gap_diagnostic"
+        ],
+        "seed": 2026111507,
+        "technical": false,
+        "config": {
+          "draws": 128,
+          "batch": 64,
+          "exploration": 0.1,
+          "strength": 2.0
+        },
+        "elapsed_seconds": 16.62980580329895,
+        "code_sha256": {
+          "algorithm.py": "d3dd551f0235ca4a5a7fffba07cf5a57d07bc2f241ad1106c6447447a9fded80",
+          "analyze.py": "c7a1a7d7b2bb4d6c4a170e1b02e1ab78afa146e43cef381b9952366b8d08073b",
+          "experiment.py": "b76198e8c66b48e18a3d0f1f18314f2716ee11aea68c50b6ad0b05b4e51a46e1",
+          "baseline.py": "9e209bbd1faecdd212d08a78b541816201d41cd069507e6440fcce1db1905369"
+        }
+      },
+      "pooled": [
+        {
+          "method": "gap_neyman",
+          "regret": 0.0024790000000000003,
+          "wrong": 0.5685,
+          "tau_mse": 0.0026970128091535987,
+          "seconds": 0.0005919879600032303,
+          "waves": 1.0,
+          "regret_pp": 0.24790000000000004
+        },
+        {
+          "method": "if_all_available",
+          "regret": 0.0024950000000000003,
+          "wrong": 0.571,
+          "tau_mse": 0.0026525299512362645,
+          "seconds": 0.0005818441810060411,
+          "waves": 1.0,
+          "regret_pp": 0.24950000000000003
+        },
+        {
+          "method": "if_neyman",
+          "regret": 0.002552,
+          "wrong": 0.5735,
+          "tau_mse": 0.0027020945350629062,
+          "seconds": 0.0006054604640011759,
+          "waves": 1.0,
+          "regret_pp": 0.2552
+        },
+        {
+          "method": "ods",
+          "regret": 0.0025,
+          "wrong": 0.576,
+          "tau_mse": 0.0026585076749221985,
+          "seconds": 0.00015470109800476517,
+          "waves": 1.0,
+          "regret_pp": 0.25
+        },
+        {
+          "method": "oracle_gap_diagnostic",
+          "regret": 0.0024615,
+          "wrong": 0.5665,
+          "tau_mse": 0.0026255949661582695,
+          "seconds": 0.000617228598007336,
+          "waves": 1.0,
+          "regret_pp": 0.24615
+        },
+        {
+          "method": "sequential_contrast",
+          "regret": 0.0023695,
+          "wrong": 0.563,
+          "tau_mse": 0.0027231648833981894,
+          "seconds": 0.011862457945990577,
+          "waves": 5.75,
+          "regret_pp": 0.23695
+        },
+        {
+          "method": "sequential_gap",
+          "regret": 0.0023439999999999997,
+          "wrong": 0.5545,
+          "tau_mse": 0.00272019281868936,
+          "seconds": 0.004864209829005582,
+          "waves": 5.75,
+          "regret_pp": 0.23439999999999997
+        },
+        {
+          "method": "sequential_if",
+          "regret": 0.0023685,
+          "wrong": 0.5585,
+          "tau_mse": 0.0026120061812571244,
+          "seconds": 0.004675993853999394,
+          "waves": 5.75,
+          "regret_pp": 0.23685
+        },
+        {
+          "method": "sequential_if_original",
+          "regret": 0.002507,
+          "wrong": 0.5745,
+          "tau_mse": 0.002612447161233077,
+          "seconds": 0.004605538789000044,
+          "waves": 5.75,
+          "regret_pp": 0.25070000000000003
+        },
+        {
+          "method": "uniform",
+          "regret": 0.0025499999999999997,
+          "wrong": 0.58,
+          "tau_mse": 0.0027052923968317565,
+          "seconds": 6.41703049855059e-05,
+          "waves": 1.0,
+          "regret_pp": 0.25499999999999995
+        },
+        {
+          "method": "wang_cb",
+          "regret": 0.002408,
+          "wrong": 0.58,
+          "tau_mse": 0.0028272492724018264,
+          "seconds": 0.0002952499535003392,
+          "waves": 1.0,
+          "regret_pp": 0.2408
+        },
+        {
+          "method": "wang_oe",
+          "regret": 0.0025585,
+          "wrong": 0.5835,
+          "tau_mse": 0.0028884895972536924,
+          "seconds": 0.0003139137195088963,
+          "waves": 1.0,
+          "regret_pp": 0.25585
+        }
+      ],
+      "contrasts": {
+        "uniform": {
+          "gain_pp": 0.01805,
+          "mcse_pp": 0.007305005548293995,
+          "lo_pp": 0.0037321891253437687,
+          "hi_pp": 0.03236781087465623,
+          "sim_lo_pp": -0.00245539725200014,
+          "sim_hi_pp": 0.03855539725200014,
+          "p_mc": 0.013477031244044113,
+          "replicates": 100,
+          "positive_cells": 11,
+          "tied_cells": 4,
+          "cells": 20
+        },
+        "if_neyman": {
+          "gain_pp": 0.01825,
+          "mcse_pp": 0.0073214004152487135,
+          "lo_pp": 0.003900055186112521,
+          "hi_pp": 0.03259994481388748,
+          "sim_lo_pp": -0.002301418197169538,
+          "sim_hi_pp": 0.038801418197169535,
+          "p_mc": 0.012677858310266396,
+          "replicates": 100,
+          "positive_cells": 11,
+          "tied_cells": 4,
+          "cells": 20
+        },
+        "ods": {
+          "gain_pp": 0.013050000000000003,
+          "mcse_pp": 0.007458943178046964,
+          "lo_pp": -0.0015695286289720478,
+          "hi_pp": 0.027669528628972054,
+          "sim_lo_pp": -0.007887505376935527,
+          "sim_hi_pp": 0.03398750537693553,
+          "p_mc": 0.08019122552723912,
+          "replicates": 100,
+          "positive_cells": 10,
+          "tied_cells": 4,
+          "cells": 20
+        },
+        "wang_oe": {
+          "gain_pp": 0.0189,
+          "mcse_pp": 0.0070933814648629035,
+          "lo_pp": 0.004996972328868711,
+          "hi_pp": 0.032803027671131295,
+          "sim_lo_pp": -0.0010113613036142562,
+          "sim_hi_pp": 0.03881136130361426,
+          "p_mc": 0.007711304417001573,
+          "replicates": 100,
+          "positive_cells": 10,
+          "tied_cells": 5,
+          "cells": 20
+        },
+        "wang_cb": {
+          "gain_pp": 0.0038500000000000006,
+          "mcse_pp": 0.007826675120020214,
+          "lo_pp": -0.011490283235239618,
+          "hi_pp": 0.019190283235239622,
+          "sim_lo_pp": -0.01811974135575309,
+          "sim_hi_pp": 0.025819741355753087,
+          "p_mc": 0.6227847533790947,
+          "replicates": 100,
+          "positive_cells": 7,
+          "tied_cells": 5,
+          "cells": 20
+        },
+        "gap_neyman": {
+          "gain_pp": 0.010950000000000001,
+          "mcse_pp": 0.0073315063151091165,
+          "lo_pp": -0.003419752377613866,
+          "hi_pp": 0.02531975237761387,
+          "sim_lo_pp": -0.009629785799337189,
+          "sim_hi_pp": 0.03152978579933719,
+          "p_mc": 0.13529225097264488,
+          "replicates": 100,
+          "positive_cells": 14,
+          "tied_cells": 4,
+          "cells": 20
+        },
+        "if_all_available": {
+          "gain_pp": 0.012549999999999999,
+          "mcse_pp": 0.0064052909789682885,
+          "lo_pp": -4.370318777845877e-06,
+          "hi_pp": 0.025104370318777845,
+          "sim_lo_pp": -0.005429868074031973,
+          "sim_hi_pp": 0.03052986807403197,
+          "p_mc": 0.050075591945133495,
+          "replicates": 100,
+          "positive_cells": 10,
+          "tied_cells": 4,
+          "cells": 20
+        },
+        "sequential_if": {
+          "gain_pp": -9.999999999999874e-05,
+          "mcse_pp": 0.007402558935116883,
+          "lo_pp": -0.01460901551282909,
+          "hi_pp": 0.014409015512829089,
+          "sim_lo_pp": -0.020879232903028292,
+          "sim_hi_pp": 0.02067923290302829,
+          "p_mc": 0.9892218312483708,
+          "replicates": 100,
+          "positive_cells": 9,
+          "tied_cells": 4,
+          "cells": 20
+        },
+        "sequential_if_original": {
+          "gain_pp": 0.013749999999999998,
+          "mcse_pp": 0.0066009545529492186,
+          "lo_pp": 0.0008121290762195312,
+          "hi_pp": 0.026687870923780468,
+          "sim_lo_pp": -0.004779102333431283,
+          "sim_hi_pp": 0.03227910233343128,
+          "p_mc": 0.037248300803441575,
+          "replicates": 100,
+          "positive_cells": 11,
+          "tied_cells": 4,
+          "cells": 20
+        },
+        "sequential_gap": {
+          "gain_pp": -0.002549999999999998,
+          "mcse_pp": 0.007303830114633988,
+          "lo_pp": -0.016865507024682612,
+          "hi_pp": 0.011765507024682617,
+          "sim_lo_pp": -0.02305209777002405,
+          "sim_hi_pp": 0.017952097770024055,
+          "p_mc": 0.7269902975973732,
+          "replicates": 100,
+          "positive_cells": 9,
+          "tied_cells": 4,
+          "cells": 20
+        },
+        "oracle_gap_diagnostic": {
+          "gain_pp": 0.0092,
+          "mcse_pp": 0.006755364497564102,
+          "lo_pp": -0.004040514415225639,
+          "hi_pp": 0.022440514415225637,
+          "sim_lo_pp": -0.009762536262133355,
+          "sim_hi_pp": 0.028162536262133355,
+          "p_mc": 0.1732355627847617,
+          "replicates": 100,
+          "positive_cells": 11,
+          "tied_cells": 4,
+          "cells": 20
+        }
+      },
+      "budget_checks_passed": true,
+      "completion_checks_passed": true,
+      "fallback_fraction": 0.0,
+      "mean_plausible_rules": 4.193478260869565,
+      "sensitivity": [
+        {
+          "strength": 0.5,
+          "method": "gap_neyman",
+          "regret": 0.002538
+        },
+        {
+          "strength": 0.5,
+          "method": "if_all_available",
+          "regret": 0.002528
+        },
+        {
+          "strength": 0.5,
+          "method": "if_neyman",
+          "regret": 0.002567
+        },
+        {
+          "strength": 0.5,
+          "method": "ods",
+          "regret": 0.0025989999999999997
+        },
+        {
+          "strength": 0.5,
+          "method": "oracle_gap_diagnostic",
+          "regret": 0.0025745
+        },
+        {
+          "strength": 0.5,
+          "method": "sequential_contrast",
+          "regret": 0.002399
+        },
+        {
+          "strength": 0.5,
+          "method": "sequential_gap",
+          "regret": 0.0024089999999999997
+        },
+        {
+          "strength": 0.5,
+          "method": "sequential_if",
+          "regret": 0.0023755
+        },
+        {
+          "strength": 0.5,
+          "method": "sequential_if_original",
+          "regret": 0.002497
+        },
+        {
+          "strength": 0.5,
+          "method": "uniform",
+          "regret": 0.0025989999999999997
+        },
+        {
+          "strength": 0.5,
+          "method": "wang_cb",
+          "regret": 0.002485
+        },
+        {
+          "strength": 0.5,
+          "method": "wang_oe",
+          "regret": 0.00256
+        },
+        {
+          "strength": 2.0,
+          "method": "gap_neyman",
+          "regret": 0.0024790000000000003
+        },
+        {
+          "strength": 2.0,
+          "method": "if_all_available",
+          "regret": 0.0024950000000000003
+        },
+        {
+          "strength": 2.0,
+          "method": "if_neyman",
+          "regret": 0.002552
+        },
+        {
+          "strength": 2.0,
+          "method": "ods",
+          "regret": 0.0025
+        },
+        {
+          "strength": 2.0,
+          "method": "oracle_gap_diagnostic",
+          "regret": 0.0024615
+        },
+        {
+          "strength": 2.0,
+          "method": "sequential_contrast",
+          "regret": 0.0023695
+        },
+        {
+          "strength": 2.0,
+          "method": "sequential_gap",
+          "regret": 0.0023439999999999997
+        },
+        {
+          "strength": 2.0,
+          "method": "sequential_if",
+          "regret": 0.0023685
+        },
+        {
+          "strength": 2.0,
+          "method": "sequential_if_original",
+          "regret": 0.002507
+        },
+        {
+          "strength": 2.0,
+          "method": "uniform",
+          "regret": 0.0025499999999999997
+        },
+        {
+          "strength": 2.0,
+          "method": "wang_cb",
+          "regret": 0.002408
+        },
+        {
+          "strength": 2.0,
+          "method": "wang_oe",
+          "regret": 0.0025585
+        },
+        {
+          "strength": 8.0,
+          "method": "gap_neyman",
+          "regret": 0.0024085
+        },
+        {
+          "strength": 8.0,
+          "method": "if_all_available",
+          "regret": 0.0025324999999999996
+        },
+        {
+          "strength": 8.0,
+          "method": "if_neyman",
+          "regret": 0.002552
+        },
+        {
+          "strength": 8.0,
+          "method": "ods",
+          "regret": 0.002472
+        },
+        {
+          "strength": 8.0,
+          "method": "oracle_gap_diagnostic",
+          "regret": 0.002456
+        },
+        {
+          "strength": 8.0,
+          "method": "sequential_contrast",
+          "regret": 0.0023104999999999996
+        },
+        {
+          "strength": 8.0,
+          "method": "sequential_gap",
+          "regret": 0.0024015
+        },
+        {
+          "strength": 8.0,
+          "method": "sequential_if",
+          "regret": 0.0024695
+        },
+        {
+          "strength": 8.0,
+          "method": "sequential_if_original",
+          "regret": 0.0024950000000000003
+        },
+        {
+          "strength": 8.0,
+          "method": "uniform",
+          "regret": 0.002545
+        },
+        {
+          "strength": 8.0,
+          "method": "wang_cb",
+          "regret": 0.0024995
+        },
+        {
+          "strength": 8.0,
+          "method": "wang_oe",
+          "regret": 0.0026444999999999997
+        }
+      ]
+    },
+    "plasmode": {
+      "manifest": {
+        "kind": "plasmode",
+        "reps": 100,
+        "settings": 6,
+        "datasets": 600,
+        "method_rows": 21600,
+        "methods": [
+          "uniform",
+          "if_neyman",
+          "ods",
+          "wang_oe",
+          "wang_cb",
+          "gap_neyman",
+          "if_all_available",
+          "sequential_if",
+          "sequential_if_original",
+          "sequential_gap",
+          "sequential_contrast",
+          "oracle_gap_diagnostic"
+        ],
+        "seed": 2026111507,
+        "technical": false,
+        "config": {
+          "draws": 128,
+          "batch": 64,
+          "exploration": 0.1,
+          "strength": 2.0
+        },
+        "elapsed_seconds": 43.6658935546875,
+        "code_sha256": {
+          "algorithm.py": "d3dd551f0235ca4a5a7fffba07cf5a57d07bc2f241ad1106c6447447a9fded80",
+          "analyze.py": "c7a1a7d7b2bb4d6c4a170e1b02e1ab78afa146e43cef381b9952366b8d08073b",
+          "experiment.py": "b76198e8c66b48e18a3d0f1f18314f2716ee11aea68c50b6ad0b05b4e51a46e1",
+          "baseline.py": "9e209bbd1faecdd212d08a78b541816201d41cd069507e6440fcce1db1905369"
+        }
+      },
+      "pooled": [
+        {
+          "method": "gap_neyman",
+          "regret": 0.0007837173954346716,
+          "wrong": 0.16,
+          "tau_mse": 0.00430360185978024,
+          "seconds": 0.0022324749250067543,
+          "waves": 1.0,
+          "regret_pp": 0.07837173954346716
+        },
+        {
+          "method": "if_all_available",
+          "regret": 0.0007603886762749943,
+          "wrong": 0.15666666666666668,
+          "tau_mse": 0.004268119956920686,
+          "seconds": 0.002194624083308503,
+          "waves": 1.0,
+          "regret_pp": 0.07603886762749944
+        },
+        {
+          "method": "if_neyman",
+          "regret": 0.000737059957115317,
+          "wrong": 0.15333333333333332,
+          "tau_mse": 0.0042794147106462515,
+          "seconds": 0.002252086735006693,
+          "waves": 1.0,
+          "regret_pp": 0.0737059957115317
+        },
+        {
+          "method": "ods",
+          "regret": 0.0007398963168037243,
+          "wrong": 0.15666666666666668,
+          "tau_mse": 0.004372770547209013,
+          "seconds": 0.0002648339816702099,
+          "waves": 1.0,
+          "regret_pp": 0.07398963168037243
+        },
+        {
+          "method": "oracle_gap_diagnostic",
+          "regret": 0.0008287327307765272,
+          "wrong": 0.16833333333333333,
+          "tau_mse": 0.004300752949371539,
+          "seconds": 0.002250309950009019,
+          "waves": 1.0,
+          "regret_pp": 0.08287327307765271
+        },
+        {
+          "method": "sequential_contrast",
+          "regret": 0.0007640935862986082,
+          "wrong": 0.155,
+          "tau_mse": 0.004341570059609032,
+          "seconds": 0.27182580400833556,
+          "waves": 20.821666666666665,
+          "regret_pp": 0.07640935862986081
+        },
+        {
+          "method": "sequential_gap",
+          "regret": 0.0008353689981814621,
+          "wrong": 0.16166666666666665,
+          "tau_mse": 0.004260511717324372,
+          "seconds": 0.03372886067998929,
+          "waves": 20.821666666666665,
+          "regret_pp": 0.08353689981814622
+        },
+        {
+          "method": "sequential_if",
+          "regret": 0.0007167915207773425,
+          "wrong": 0.15,
+          "tau_mse": 0.004233909161886359,
+          "seconds": 0.033267026348335046,
+          "waves": 20.821666666666665,
+          "regret_pp": 0.07167915207773425
+        },
+        {
+          "method": "sequential_if_original",
+          "regret": 0.00080769074179626,
+          "wrong": 0.16166666666666665,
+          "tau_mse": 0.004218016971446703,
+          "seconds": 0.03269059385664903,
+          "waves": 20.821666666666665,
+          "regret_pp": 0.08076907417962599
+        },
+        {
+          "method": "uniform",
+          "regret": 0.0007711844855196265,
+          "wrong": 0.16333333333333333,
+          "tau_mse": 0.004327027275490865,
+          "seconds": 0.00012426057168034538,
+          "waves": 1.0,
+          "regret_pp": 0.07711844855196265
+        },
+        {
+          "method": "wang_cb",
+          "regret": 0.0008418152702005695,
+          "wrong": 0.17166666666666666,
+          "tau_mse": 0.004259915812875059,
+          "seconds": 0.001281651353363739,
+          "waves": 1.0,
+          "regret_pp": 0.08418152702005695
+        },
+        {
+          "method": "wang_oe",
+          "regret": 0.000786553755123079,
+          "wrong": 0.16333333333333333,
+          "tau_mse": 0.004405946718284944,
+          "seconds": 0.0013005725900059393,
+          "waves": 1.0,
+          "regret_pp": 0.0786553755123079
+        }
+      ],
+      "contrasts": {
+        "uniform": {
+          "gain_pp": 0.000709089922101833,
+          "mcse_pp": 0.0060708513250514835,
+          "lo_pp": -0.011189778674999075,
+          "hi_pp": 0.01260795851920274,
+          "sim_lo_pp": -0.016331994749912454,
+          "sim_hi_pp": 0.017750174594116118,
+          "p_mc": 0.9070166526435108,
+          "replicates": 100,
+          "positive_cells": 4,
+          "tied_cells": 0,
+          "cells": 6
+        },
+        "if_neyman": {
+          "gain_pp": -0.0027033629183291167,
+          "mcse_pp": 0.005134967647694704,
+          "lo_pp": -0.012767899507810737,
+          "hi_pp": 0.007361173671152504,
+          "sim_lo_pp": -0.017117390504761135,
+          "sim_hi_pp": 0.011710664668102902,
+          "p_mc": 0.5985675750638326,
+          "replicates": 100,
+          "positive_cells": 2,
+          "tied_cells": 1,
+          "cells": 6
+        },
+        "ods": {
+          "gain_pp": -0.002419726949488384,
+          "mcse_pp": 0.005903208899540889,
+          "lo_pp": -0.013990016392588525,
+          "hi_pp": 0.009150562493611758,
+          "sim_lo_pp": -0.018990233672087367,
+          "sim_hi_pp": 0.014150779773110597,
+          "p_mc": 0.6818791038683218,
+          "replicates": 100,
+          "positive_cells": 3,
+          "tied_cells": 0,
+          "cells": 6
+        },
+        "wang_oe": {
+          "gain_pp": 0.0022460168824470824,
+          "mcse_pp": 0.00598892706111827,
+          "lo_pp": -0.009492280157344725,
+          "hi_pp": 0.01398431392223889,
+          "sim_lo_pp": -0.01456510361425996,
+          "sim_hi_pp": 0.019057137379154123,
+          "p_mc": 0.707639451074594,
+          "replicates": 100,
+          "positive_cells": 4,
+          "tied_cells": 0,
+          "cells": 6
+        },
+        "wang_cb": {
+          "gain_pp": 0.007772168390196132,
+          "mcse_pp": 0.005082310584478325,
+          "lo_pp": -0.0021891603553813844,
+          "hi_pp": 0.017733497135773647,
+          "sim_lo_pp": -0.0064940490416456964,
+          "sim_hi_pp": 0.02203838582203796,
+          "p_mc": 0.1262002889646186,
+          "replicates": 100,
+          "positive_cells": 4,
+          "tied_cells": 1,
+          "cells": 6
+        },
+        "gap_neyman": {
+          "gain_pp": 0.0019623809136063495,
+          "mcse_pp": 0.005087358963112798,
+          "lo_pp": -0.008008842654094734,
+          "hi_pp": 0.011933604481307434,
+          "sim_lo_pp": -0.01231800748753783,
+          "sim_hi_pp": 0.01624276931475053,
+          "p_mc": 0.6996917007617187,
+          "replicates": 100,
+          "positive_cells": 2,
+          "tied_cells": 3,
+          "cells": 6
+        },
+        "if_all_available": {
+          "gain_pp": -0.0003704910023613838,
+          "mcse_pp": 0.005031728145665476,
+          "lo_pp": -0.010232678167865716,
+          "hi_pp": 0.009491696163142948,
+          "sim_lo_pp": -0.014494721820370359,
+          "sim_hi_pp": 0.013753739815647594,
+          "p_mc": 0.9413040309655684,
+          "replicates": 100,
+          "positive_cells": 4,
+          "tied_cells": 1,
+          "cells": 6
+        },
+        "sequential_if": {
+          "gain_pp": -0.004730206552126567,
+          "mcse_pp": 0.003676185391049642,
+          "lo_pp": -0.011935529918583865,
+          "hi_pp": 0.0024751168143307307,
+          "sim_lo_pp": -0.01504938308349511,
+          "sim_hi_pp": 0.005588969979241975,
+          "p_mc": 0.19819329510766925,
+          "replicates": 100,
+          "positive_cells": 1,
+          "tied_cells": 2,
+          "cells": 6
+        },
+        "sequential_if_original": {
+          "gain_pp": 0.004359715549765183,
+          "mcse_pp": 0.004102610784251421,
+          "lo_pp": -0.003681401587367602,
+          "hi_pp": 0.01240083268689797,
+          "sim_lo_pp": -0.007156451460000041,
+          "sim_hi_pp": 0.01587588255953041,
+          "p_mc": 0.28793227734556814,
+          "replicates": 100,
+          "positive_cells": 3,
+          "tied_cells": 2,
+          "cells": 6
+        },
+        "sequential_gap": {
+          "gain_pp": 0.0071275411882854006,
+          "mcse_pp": 0.0038729901826332212,
+          "lo_pp": -0.00046351956967571244,
+          "hi_pp": 0.014718601946246513,
+          "sim_lo_pp": -0.003744073038830116,
+          "sim_hi_pp": 0.017999155415400918,
+          "p_mc": 0.06572127475081228,
+          "replicates": 100,
+          "positive_cells": 4,
+          "tied_cells": 0,
+          "cells": 6
+        },
+        "oracle_gap_diagnostic": {
+          "gain_pp": 0.006463914447791899,
+          "mcse_pp": 0.004928406405980557,
+          "lo_pp": -0.003195762107929992,
+          "hi_pp": 0.016123591003513793,
+          "sim_lo_pp": -0.007370288757917481,
+          "sim_hi_pp": 0.020298117653501282,
+          "p_mc": 0.18966769544428919,
+          "replicates": 100,
+          "positive_cells": 4,
+          "tied_cells": 1,
+          "cells": 6
+        }
+      },
+      "budget_checks_passed": true,
+      "completion_checks_passed": true,
+      "fallback_fraction": 0.0,
+      "mean_plausible_rules": 1.745217321700152,
+      "sensitivity": [
+        {
+          "strength": 0.5,
+          "method": "gap_neyman",
+          "regret": 0.0009908123659853848
+        },
+        {
+          "strength": 0.5,
+          "method": "if_all_available",
+          "regret": 0.0009332641207284842
+        },
+        {
+          "strength": 0.5,
+          "method": "if_neyman",
+          "regret": 0.001066891946909847
+        },
+        {
+          "strength": 0.5,
+          "method": "ods",
+          "regret": 0.0013226460928805835
+        },
+        {
+          "strength": 0.5,
+          "method": "oracle_gap_diagnostic",
+          "regret": 0.0010255815215916052
+        },
+        {
+          "strength": 0.5,
+          "method": "sequential_contrast",
+          "regret": 0.000922468311483852
+        },
+        {
+          "strength": 0.5,
+          "method": "sequential_gap",
+          "regret": 0.0009247550416632621
+        },
+        {
+          "strength": 0.5,
+          "method": "sequential_if",
+          "regret": 0.0009304277610400768
+        },
+        {
+          "strength": 0.5,
+          "method": "sequential_if_original",
+          "regret": 0.0009347772982656016
+        },
+        {
+          "strength": 0.5,
+          "method": "uniform",
+          "regret": 0.0014387739869174436
+        },
+        {
+          "strength": 0.5,
+          "method": "wang_cb",
+          "regret": 0.001026355074233898
+        },
+        {
+          "strength": 0.5,
+          "method": "wang_oe",
+          "regret": 0.0011683969817875691
+        },
+        {
+          "strength": 2.0,
+          "method": "gap_neyman",
+          "regret": 0.0007837173954346716
+        },
+        {
+          "strength": 2.0,
+          "method": "if_all_available",
+          "regret": 0.0007603886762749943
+        },
+        {
+          "strength": 2.0,
+          "method": "if_neyman",
+          "regret": 0.000737059957115317
+        },
+        {
+          "strength": 2.0,
+          "method": "ods",
+          "regret": 0.0007398963168037243
+        },
+        {
+          "strength": 2.0,
+          "method": "oracle_gap_diagnostic",
+          "regret": 0.0008287327307765272
+        },
+        {
+          "strength": 2.0,
+          "method": "sequential_contrast",
+          "regret": 0.0007640935862986082
+        },
+        {
+          "strength": 2.0,
+          "method": "sequential_gap",
+          "regret": 0.0008353689981814621
+        },
+        {
+          "strength": 2.0,
+          "method": "sequential_if",
+          "regret": 0.0007167915207773425
+        },
+        {
+          "strength": 2.0,
+          "method": "sequential_if_original",
+          "regret": 0.00080769074179626
+        },
+        {
+          "strength": 2.0,
+          "method": "uniform",
+          "regret": 0.0007711844855196265
+        },
+        {
+          "strength": 2.0,
+          "method": "wang_cb",
+          "regret": 0.0008418152702005695
+        },
+        {
+          "strength": 2.0,
+          "method": "wang_oe",
+          "regret": 0.000786553755123079
+        },
+        {
+          "strength": 8.0,
+          "method": "gap_neyman",
+          "regret": 0.0007045775316885067
+        },
+        {
+          "strength": 8.0,
+          "method": "if_all_available",
+          "regret": 0.0006849537225524432
+        },
+        {
+          "strength": 8.0,
+          "method": "if_neyman",
+          "regret": 0.0006769942729962183
+        },
+        {
+          "strength": 8.0,
+          "method": "ods",
+          "regret": 0.0006769942729962183
+        },
+        {
+          "strength": 8.0,
+          "method": "oracle_gap_diagnostic",
+          "regret": 0.0006798306326846257
+        },
+        {
+          "strength": 8.0,
+          "method": "sequential_contrast",
+          "regret": 0.0006747075428168082
+        },
+        {
+          "strength": 8.0,
+          "method": "sequential_gap",
+          "regret": 0.0006667480932605833
+        },
+        {
+          "strength": 8.0,
+          "method": "sequential_if",
+          "regret": 0.0006732893629726045
+        },
+        {
+          "strength": 8.0,
+          "method": "sequential_if_original",
+          "regret": 0.000678412452840422
+        },
+        {
+          "strength": 8.0,
+          "method": "uniform",
+          "regret": 0.0007148237114241417
+        },
+        {
+          "strength": 8.0,
+          "method": "wang_cb",
+          "regret": 0.0006877900822408505
+        },
+        {
+          "strength": 8.0,
+          "method": "wang_oe",
+          "regret": 0.0007054460820237131
+        }
+      ]
+    },
+    "observed": {
+      "manifest": {
+        "kind": "observed",
+        "reps": 100,
+        "settings": 2,
+        "datasets": 200,
+        "method_rows": 7200,
+        "methods": [
+          "uniform",
+          "if_neyman",
+          "ods",
+          "wang_oe",
+          "wang_cb",
+          "gap_neyman",
+          "if_all_available",
+          "sequential_if",
+          "sequential_if_original",
+          "sequential_gap",
+          "sequential_contrast",
+          "oracle_gap_diagnostic"
+        ],
+        "seed": 2026111507,
+        "technical": false,
+        "config": {
+          "draws": 128,
+          "batch": 64,
+          "exploration": 0.1,
+          "strength": 2.0
+        },
+        "elapsed_seconds": 10.056123733520508,
+        "code_sha256": {
+          "algorithm.py": "d3dd551f0235ca4a5a7fffba07cf5a57d07bc2f241ad1106c6447447a9fded80",
+          "analyze.py": "c7a1a7d7b2bb4d6c4a170e1b02e1ab78afa146e43cef381b9952366b8d08073b",
+          "experiment.py": "b76198e8c66b48e18a3d0f1f18314f2716ee11aea68c50b6ad0b05b4e51a46e1",
+          "baseline.py": "9e209bbd1faecdd212d08a78b541816201d41cd069507e6440fcce1db1905369"
+        }
+      },
+      "pooled": [
+        {
+          "method": "gap_neyman",
+          "regret": 0.00022400872426350604,
+          "wrong": 0.195,
+          "tau_mse": 0.00031476882623282054,
+          "seconds": 0.00210317068007493,
+          "waves": 1.0,
+          "regret_pp": 0.022400872426350603
+        },
+        {
+          "method": "if_all_available",
+          "regret": 0.000292934485575354,
+          "wrong": 0.255,
+          "tau_mse": 0.0002972290353623988,
+          "seconds": 0.0020721873749698213,
+          "waves": 1.0,
+          "regret_pp": 0.029293448557535403
+        },
+        {
+          "method": "if_neyman",
+          "regret": 0.000246983978034122,
+          "wrong": 0.215,
+          "tau_mse": 0.0003072682241072246,
+          "seconds": 0.0021404168099661016,
+          "waves": 1.0,
+          "regret_pp": 0.0246983978034122
+        },
+        {
+          "method": "ods",
+          "regret": 0.000305750671163339,
+          "wrong": 0.24,
+          "tau_mse": 0.0003474845126825775,
+          "seconds": 0.000248055109991534,
+          "waves": 1.0,
+          "regret_pp": 0.030575067116333902
+        },
+        {
+          "method": "oracle_gap_diagnostic",
+          "regret": 0.00027703160395006906,
+          "wrong": 0.215,
+          "tau_mse": 0.00030339143695233626,
+          "seconds": 0.0022194982000200464,
+          "waves": 1.0,
+          "regret_pp": 0.027703160395006907
+        },
+        {
+          "method": "sequential_contrast",
+          "regret": 0.000265543977064761,
+          "wrong": 0.205,
+          "tau_mse": 0.0003454042013949073,
+          "seconds": 0.17569378563496682,
+          "waves": 12.0,
+          "regret_pp": 0.0265543977064761
+        },
+        {
+          "method": "sequential_gap",
+          "regret": 0.000206777283935544,
+          "wrong": 0.18,
+          "tau_mse": 0.00030145755154910173,
+          "seconds": 0.02168297968998099,
+          "waves": 12.0,
+          "regret_pp": 0.0206777283935544
+        },
+        {
+          "method": "sequential_if",
+          "regret": 0.000264215418362084,
+          "wrong": 0.23,
+          "tau_mse": 0.0002851093740414189,
+          "seconds": 0.021456664039992527,
+          "waves": 12.0,
+          "regret_pp": 0.0264215418362084
+        },
+        {
+          "method": "sequential_if_original",
+          "regret": 0.000292934485575354,
+          "wrong": 0.255,
+          "tau_mse": 0.000277836944994686,
+          "seconds": 0.020920275449989232,
+          "waves": 12.0,
+          "regret_pp": 0.029293448557535403
+        },
+        {
+          "method": "uniform",
+          "regret": 0.00033446973837660904,
+          "wrong": 0.265,
+          "tau_mse": 0.0003569865377557917,
+          "seconds": 0.00012168413999912528,
+          "waves": 1.0,
+          "regret_pp": 0.033446973837660904
+        },
+        {
+          "method": "wang_cb",
+          "regret": 0.00023549635114881402,
+          "wrong": 0.205,
+          "tau_mse": 0.00033854046609530745,
+          "seconds": 0.001098445430015951,
+          "waves": 1.0,
+          "regret_pp": 0.023549635114881402
+        },
+        {
+          "method": "wang_oe",
+          "regret": 0.000121948640998411,
+          "wrong": 0.08,
+          "tau_mse": 0.000369283692870641,
+          "seconds": 0.001118140300018192,
+          "waves": 1.0,
+          "regret_pp": 0.0121948640998411
+        }
+      ],
+      "contrasts": {
+        "uniform": {
+          "gain_pp": 0.0068925761311848,
+          "mcse_pp": 0.006587470408308242,
+          "lo_pp": -0.006018865869099352,
+          "hi_pp": 0.019804018131468953,
+          "sim_lo_pp": -0.011598675752902026,
+          "sim_hi_pp": 0.02538382801527163,
+          "p_mc": 0.2954151296042429,
+          "replicates": 100,
+          "positive_cells": 1,
+          "tied_cells": 0,
+          "cells": 2
+        },
+        "if_neyman": {
+          "gain_pp": -0.0018559999030639007,
+          "mcse_pp": 0.00558868716919824,
+          "lo_pp": -0.012809826754692449,
+          "hi_pp": 0.00909782694856465,
+          "sim_lo_pp": -0.017543633507713142,
+          "sim_hi_pp": 0.013831633701585341,
+          "p_mc": 0.7398141697512974,
+          "replicates": 100,
+          "positive_cells": 1,
+          "tied_cells": 0,
+          "cells": 2
+        },
+        "ods": {
+          "gain_pp": 0.0040206694098578015,
+          "mcse_pp": 0.006636610343077257,
+          "lo_pp": -0.008987086862573622,
+          "hi_pp": 0.017028425682289225,
+          "sim_lo_pp": -0.014608519930499862,
+          "sim_hi_pp": 0.022649858750215468,
+          "p_mc": 0.5446264688608664,
+          "replicates": 100,
+          "positive_cells": 1,
+          "tied_cells": 0,
+          "cells": 2
+        },
+        "wang_oe": {
+          "gain_pp": -0.014359533606635002,
+          "mcse_pp": 0.0067041203932147984,
+          "lo_pp": -0.027499609577336007,
+          "hi_pp": -0.001219457635933996,
+          "sim_lo_pp": -0.033178225937431326,
+          "sim_hi_pp": 0.004459158724161324,
+          "p_mc": 0.03220179235999858,
+          "replicates": 100,
+          "positive_cells": 0,
+          "tied_cells": 0,
+          "cells": 2
+        },
+        "wang_cb": {
+          "gain_pp": -0.0030047625915947,
+          "mcse_pp": 0.004602133184268609,
+          "lo_pp": -0.012024943632761171,
+          "hi_pp": 0.006015418449571772,
+          "sim_lo_pp": -0.015923105846252315,
+          "sim_hi_pp": 0.009913580663062914,
+          "p_mc": 0.5138165692264197,
+          "replicates": 100,
+          "positive_cells": 1,
+          "tied_cells": 0,
+          "cells": 2
+        },
+        "gap_neyman": {
+          "gain_pp": -0.004153525280125499,
+          "mcse_pp": 0.004926953412203797,
+          "lo_pp": -0.01381035396804494,
+          "hi_pp": 0.005503303407793942,
+          "sim_lo_pp": -0.01798364988323832,
+          "sim_hi_pp": 0.009676599322987322,
+          "p_mc": 0.3992166891998177,
+          "replicates": 100,
+          "positive_cells": 1,
+          "tied_cells": 0,
+          "cells": 2
+        },
+        "if_all_available": {
+          "gain_pp": 0.002739050851059301,
+          "mcse_pp": 0.005464380312588965,
+          "lo_pp": -0.007971134561615068,
+          "hi_pp": 0.013449236263733672,
+          "sim_lo_pp": -0.012599649209451032,
+          "sim_hi_pp": 0.018077750911569632,
+          "p_mc": 0.6161912977827464,
+          "replicates": 100,
+          "positive_cells": 1,
+          "tied_cells": 0,
+          "cells": 2
+        },
+        "sequential_if": {
+          "gain_pp": -0.00013285587026769913,
+          "mcse_pp": 0.004773124762591286,
+          "lo_pp": -0.00948818040494662,
+          "hi_pp": 0.009222468664411222,
+          "sim_lo_pp": -0.013531178259379474,
+          "sim_hi_pp": 0.013265466518844077,
+          "p_mc": 0.9777944288032874,
+          "replicates": 100,
+          "positive_cells": 1,
+          "tied_cells": 0,
+          "cells": 2
+        },
+        "sequential_if_original": {
+          "gain_pp": 0.002739050851059301,
+          "mcse_pp": 0.005019362778748799,
+          "lo_pp": -0.007098900195288347,
+          "hi_pp": 0.012577001897406948,
+          "sim_lo_pp": -0.011350469964456605,
+          "sim_hi_pp": 0.016828571666575205,
+          "p_mc": 0.5852742836634186,
+          "replicates": 100,
+          "positive_cells": 1,
+          "tied_cells": 1,
+          "cells": 2
+        },
+        "sequential_gap": {
+          "gain_pp": -0.005876669312921701,
+          "mcse_pp": 0.004736460435656908,
+          "lo_pp": -0.01516013176680924,
+          "hi_pp": 0.003406793140965839,
+          "sim_lo_pp": -0.01917207369823508,
+          "sim_hi_pp": 0.007418735072391679,
+          "p_mc": 0.214705448882621,
+          "replicates": 100,
+          "positive_cells": 0,
+          "tied_cells": 0,
+          "cells": 2
+        },
+        "oracle_gap_diagnostic": {
+          "gain_pp": 0.0011487626885307994,
+          "mcse_pp": 0.00673412640078304,
+          "lo_pp": -0.012050125057003957,
+          "hi_pp": 0.014347650434065558,
+          "sim_lo_pp": -0.017754157518762758,
+          "sim_hi_pp": 0.02005168289582436,
+          "p_mc": 0.8645475550893063,
+          "replicates": 100,
+          "positive_cells": 1,
+          "tied_cells": 0,
+          "cells": 2
+        }
+      },
+      "budget_checks_passed": true,
+      "completion_checks_passed": true,
+      "fallback_fraction": 0.0,
+      "mean_plausible_rules": 3.9208333333333334,
+      "sensitivity": [
+        {
+          "strength": 0.5,
+          "method": "gap_neyman",
+          "regret": 0.000710474729554473
+        },
+        {
+          "strength": 0.5,
+          "method": "if_all_available",
+          "regret": 0.000575709902968077
+        },
+        {
+          "strength": 0.5,
+          "method": "if_neyman",
+          "regret": 0.000697658543966488
+        },
+        {
+          "strength": 0.5,
+          "method": "ods",
+          "regret": 0.000869972947246108
+        },
+        {
+          "strength": 0.5,
+          "method": "oracle_gap_diagnostic",
+          "regret": 0.000676011848898549
+        },
+        {
+          "strength": 0.5,
+          "method": "sequential_contrast",
+          "regret": 0.000409620748446482
+        },
+        {
+          "strength": 0.5,
+          "method": "sequential_gap",
+          "regret": 0.00035037262000189406
+        },
+        {
+          "strength": 0.5,
+          "method": "sequential_if",
+          "regret": 0.00048248032918293604
+        },
+        {
+          "strength": 0.5,
+          "method": "sequential_if_original",
+          "regret": 0.00048248032918293604
+        },
+        {
+          "strength": 0.5,
+          "method": "uniform",
+          "regret": 0.0008629005751007771
+        },
+        {
+          "strength": 0.5,
+          "method": "wang_cb",
+          "regret": 0.000546625147682872
+        },
+        {
+          "strength": 0.5,
+          "method": "wang_oe",
+          "regret": 0.0008960867537374491
+        },
+        {
+          "strength": 2.0,
+          "method": "gap_neyman",
+          "regret": 0.00022400872426350604
+        },
+        {
+          "strength": 2.0,
+          "method": "if_all_available",
+          "regret": 0.000292934485575354
+        },
+        {
+          "strength": 2.0,
+          "method": "if_neyman",
+          "regret": 0.000246983978034122
+        },
+        {
+          "strength": 2.0,
+          "method": "ods",
+          "regret": 0.000305750671163339
+        },
+        {
+          "strength": 2.0,
+          "method": "oracle_gap_diagnostic",
+          "regret": 0.00027703160395006906
+        },
+        {
+          "strength": 2.0,
+          "method": "sequential_contrast",
+          "regret": 0.000265543977064761
+        },
+        {
+          "strength": 2.0,
+          "method": "sequential_gap",
+          "regret": 0.000206777283935544
+        },
+        {
+          "strength": 2.0,
+          "method": "sequential_if",
+          "regret": 0.000264215418362084
+        },
+        {
+          "strength": 2.0,
+          "method": "sequential_if_original",
+          "regret": 0.000292934485575354
+        },
+        {
+          "strength": 2.0,
+          "method": "uniform",
+          "regret": 0.00033446973837660904
+        },
+        {
+          "strength": 2.0,
+          "method": "wang_cb",
+          "regret": 0.00023549635114881402
+        },
+        {
+          "strength": 2.0,
+          "method": "wang_oe",
+          "regret": 0.000121948640998411
+        },
+        {
+          "strength": 8.0,
+          "method": "gap_neyman",
+          "regret": 5.743813442654e-06
+        },
+        {
+          "strength": 8.0,
+          "method": "if_all_available",
+          "regret": 1.1487626885308e-05
+        },
+        {
+          "strength": 8.0,
+          "method": "if_neyman",
+          "regret": 5.743813442654e-06
+        },
+        {
+          "strength": 8.0,
+          "method": "ods",
+          "regret": 0.0
+        },
+        {
+          "strength": 8.0,
+          "method": "oracle_gap_diagnostic",
+          "regret": 5.743813442654e-06
+        },
+        {
+          "strength": 8.0,
+          "method": "sequential_contrast",
+          "regret": 2.2975253770616e-05
+        },
+        {
+          "strength": 8.0,
+          "method": "sequential_gap",
+          "regret": 2.2975253770616e-05
+        },
+        {
+          "strength": 8.0,
+          "method": "sequential_if",
+          "regret": 3.4462880655924e-05
+        },
+        {
+          "strength": 8.0,
+          "method": "sequential_if_original",
+          "regret": 1.7231440327962e-05
+        },
+        {
+          "strength": 8.0,
+          "method": "uniform",
+          "regret": 0.0
+        },
+        {
+          "strength": 8.0,
+          "method": "wang_cb",
+          "regret": 4.0206694098578005e-05
+        },
+        {
+          "strength": 8.0,
+          "method": "wang_oe",
+          "regret": 0.0
+        }
+      ]
+    }
+  },
+  "primary_family_size": 10,
+  "candidate_beats_all_primary_competitors": false,
+  "primary_significant_favorable_comparators": [
+    "uniform",
+    "if_neyman",
+    "ods",
+    "wang_oe",
+    "wang_cb",
+    "gap_neyman",
+    "if_all_available",
+    "sequential_if",
+    "sequential_if_original"
+  ],
+  "primary_significant_unfavorable_comparators": []
+}

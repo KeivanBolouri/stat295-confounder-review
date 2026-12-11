@@ -1,5 +1,7 @@
 # STAT 295 reporting revision
 
+This document describes the earlier confounder-review study. The current STAT 295 final report and its code are linked in the [project README](README.md).
+
 ## Latest update: symbolic algorithm
 
 Replaced Algorithm 1 in Appendix B with the author's approved journal-style

@@ -1,0 +1,26 @@
+{
+  "xcols": [
+    "X1",
+    "X2",
+    "smoker",
+    "diabetes",
+    "cvd",
+    "hypertension",
+    "race_2",
+    "race_3",
+    "race_4",
+    "race_5",
+    "cycle_2001",
+    "cycle_2003",
+    "cycle_2005",
+    "cycle_2007"
+  ],
+  "n": 13699,
+  "n_covariate_complete": 12281,
+  "income_values_hidden_to_enforce_monotonicity": 307,
+  "treatment": "Any recognized statin in prescription use during the past month",
+  "outcome": "Survival beyond 120 months after MEC examination, public-use 2019 linkage",
+  "scope": "Exploratory observed-data illustration; prevalent use and covariate timing do not establish a treatment-initiation effect",
+  "recording": "Native BMI/PIR availability, with PIR hidden when BMI missing; sequential MAR is an unverified assumption",
+  "national_inference": "Weights retained; exclusions, linkage eligibility, and missingness limit population representativeness"
+}

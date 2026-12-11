@@ -1,5 +1,7 @@
 # Integrated report: targeted reporting revision
 
+This document describes the earlier confounder-review study. The current STAT 295 final report and its code are linked in the [project README](README.md).
+
 The supplied ten-page PDF was integrated with the verified existing source and
 the complete sequential study, then revised without rerunning validation.
 

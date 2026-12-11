@@ -1,0 +1,10 @@
+{
+  "frozen_utc": "2026-11-15T04:27:07.555768+00:00",
+  "files": {
+    "protocol.md": "51c1eb167ad4499055777551e9bcd2657c9e8f5010e52b4477e7ddc9e973669a",
+    "code/legacy_stability.py": "854ae68885e14e51a85f1fb5a0b28dc1c813764e33cb55aaef5e53146ffe86c6",
+    "code/prepare_nhanes.py": "b9a67557e85788d54043977fc61b5df818c247a8d69d5eb825026d80ff717191",
+    "code/study.py": "9e209bbd1faecdd212d08a78b541816201d41cd069507e6440fcce1db1905369",
+    "tests/test_study.py": "53f18482741e9e200c10f751b4c2b0adea0c31c6076a14ec4a54615320630688"
+  }
+}

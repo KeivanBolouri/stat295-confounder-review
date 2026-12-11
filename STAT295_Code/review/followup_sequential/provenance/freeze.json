@@ -1,0 +1,27 @@
+{
+  "frozen_utc": "2026-11-15T16:55:33.373529+00:00",
+  "validation_seed": 2026111507,
+  "technical_seed": 2026111506,
+  "config": {
+    "draws": 128,
+    "batch": 64,
+    "exploration": 0.1,
+    "strength": 2.0
+  },
+  "reps": {
+    "primary": 200,
+    "stress": 100,
+    "plasmode": 100,
+    "observed": 100
+  },
+  "files": {
+    "protocol.md": "1783e0f4e83e089775ae124b5e6a14259afeeb7f91195ef95ea94a0dc6620209",
+    "code/algorithm.py": "d3dd551f0235ca4a5a7fffba07cf5a57d07bc2f241ad1106c6447447a9fded80",
+    "code/baseline.py": "9e209bbd1faecdd212d08a78b541816201d41cd069507e6440fcce1db1905369",
+    "code/experiment.py": "b76198e8c66b48e18a3d0f1f18314f2716ee11aea68c50b6ad0b05b4e51a46e1",
+    "tests/test_algorithm.py": "6a991ef5c369f60da8f206a1ae62389ffbe6c5c7b86ad768ebbe731fe08a9d2f",
+    "tests/test_baseline.py": "e0adb38d777c586cb3976c3b19d34949b7bdc46a2716daffc10228e48cb60ede"
+  },
+  "external_preregistration": false,
+  "validation_results_inspected_before_freeze": false
+}

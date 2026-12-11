@@ -1,0 +1,67 @@
+\section{Policy-learning experiment}
+\label{app:policy}
+\subsection{Population laws and true values}
+In the synthetic population, draw independent $X_1\sim U[-1,1]$ and $X_2\sim\mathrm{Bernoulli}(0.5)$, then draw $L_1,L_2$ successively using
+\[
+\Prb(L_1=1\mid X)=\expit(-0.2+0.5X_1+0.25X_2),\qquad
+\Prb(L_2=1\mid X,L_1)=\expit(-0.4+0.3X_1+0.7L_1).
+\]
+Set $k=1$ under ordinary overlap and $k=3.5$ under weak overlap. The treatment log odds are $k(-0.25+0.35X_1+0.25X_2+0.65L_1+0.65L_2)$. The outcome is $Y=\mu_0+A\tau+\varepsilon$, where $\varepsilon\sim N(0,0.7^2)$ independently,
+\[
+ \mu_0=0.4+0.3X_1+0.15X_2+bL_1+0.6L_2,\qquad \tau=0.65X_1-0.05.
+\]
+Low and high information correspond to $b=0.15$ and $1.2$. With $y_*=(Y-1)/1.5$, the two recording logits are $b_1+0.15X_1+0.15A+0.2y_*$ and $b_2-0.10X_1+0.15A+0.2y_*$. The intercept pair $(b_1,b_2)$ is $(1.5,1.2)$ under high recording and $(0.8,-0.5)$ under low recording. Draw $R_1$ first, then permit $R_2=1$ only if $R_1=1$. The weak-overlap scenario uses low recording and high information.
+
+For a cutoff $c$ clipped to $[-1,1]$, the synthetic value gain relative to treating nobody is
+\[
+ V(d_c)-V(0)=\int_c^1(0.65x-0.05)\,\frac{dx}{2}
+              =0.1625(1-c^2)-0.025(1-c).
+\]
+Consequently true rankings require no finite test sample. A 100-point Gaussian quadrature integrates the smooth untreated mean for absolute values. The oracle cutoff on the continuous scale is $0.05/0.65$. Each replicate's regret benchmark still uses its own finite training class.
+
+In the NHANES-covariate benchmark let $X_1=(\mathrm{age}-60)/15$, $X_2$ indicate male sex, $L_1=(\mathrm{BMI}-28)/7$ and $L_2=(\mathrm{PIR}-2.5)/1.5$, where PIR is the income-to-poverty ratio. Both standardized $L$ variables are clipped to $[-3,3]$. The treatment log odds are $k(-0.2+0.3X_1+0.2X_2+0.5L_1+0.5L_2)$, and $\mu_0=0.4+0.3X_1+0.15X_2+bL_1+0.5L_2$, with $\tau=0.5X_1-0.05$. The noise and recording models match the synthetic design. Let $w_i$ be the pooled examination weight. The true value is the finite-population average $\sum_i w_i\{\mu_{0i}+d(X_i)\tau_i\}/\sum_i w_i$ over all 12,281 records. Resampling already incorporates these weights, so the draws from this pool are analyzed with unit weights.
+
+\subsection{Cross-fitting and diagnostics}
+Within each of three folds, fit staged recording logits on their eligible records. Among complete records, fit the treatment logit and outcome model using the inverse product of the estimated recording probabilities. For each action, fit the $Q_1$ projection of the AIPW score using the complete records. On records with $R_1=1$, form the stage-two augmented target $Q_{1a}+R_2(G_a-Q_{1a})/\pi_2$ and regress it on $Z_0$ to estimate $Q_{0a}$. Each evaluation observation receives predictions from fits made on the other folds. Boosting uses 65 iterations, at most seven leaves, a minimum of 15 observations per leaf, learning rate 0.07 and $\ell_2$ regularization of 2 in the simulations. The observed binary-outcome illustration uses a logistic outcome model, 85 projection iterations, examination weights and PSU-grouped folds.
+
+The complete-case response-weight effective sample size is $(\sum_i w_i^*)^2/\sum_i(w_i^*)^2$, with $w_i^*=R_{2i}/(\widehat\pi_{1i}\widehat\pi_{2i})$. Across quartiles from lowest to highest effective sample size, the synthetic rate of selecting the worse policy was 16.0\%, 13.6\%, 20.0\% and 18.4\%. Pooling across scenarios gives a descriptive diagnostic. No monotone relationship or independently validated threshold emerged.
+
+\clearpage\subsection{Scenario results and Monte Carlo precision}
+\begin{table}[htbp]
+\centering
+\caption{Policy selection by scenario. All regret and loss columns are in simulated utility units. Misses/wins uses the cases where the partial-record rule truly won. The loss column is averaged only over those misses. S1 and S2 have high recording, S3 and S4 low recording. S1 and S3 have low prognostic information, S2 and S4 high information. S5 adds weak overlap to S4.}
+\label{tab:policycells}
+\small
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+&&&&&&&\multicolumn{3}{c}{Mean within-class regret}\\
+\cmidrule(l){8-10}
+Population & Case & Runs & Ties & Partial wins & Misses/wins & Loss/miss & Partial & Complete & Selected\\
+\midrule
+\tablerows{generated/policy_detail_rows.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Pooled means weight the five fixed scenarios equally. For a ratio $\widehat r=\bar U/\bar T$ and stratum sizes $n_s$, we estimate its MC variance by
+\[
+ \widehat{\mathrm{Var}}_{\rm MC}(\widehat r)=
+ \frac{\sum_s n_s\,s_s^2(U-\widehat rT)}{(\sum_s n_s)^2\bar T^2}.
+\]
+Here $s_s^2$ is a within-scenario sample variance. For the missed-win rate, $T$ is the true-win indicator and $U$ the missed-win indicator. For conditional loss, $T$ indicates a missed win and $U=T\Delta$. The MCSEs of the missed-win rates are 2.72 and 3.67 percentage points in the synthetic and NHANES-covariate benchmarks. The intervals in \cref{fig:gain} use the within-scenario paired mean value difference and $1.96$ MCSEs. They quantify simulation error conditional on the five settings and the empirical covariate pool.
+
+\subsection{Observed-data audit}
+NHANES component files were joined by participant identifier and linked to the public 2019 mortality data. The working exposure uses recognized statin ingredients from reported prescription use in the preceding month. Survival status is available for deaths within ten years or follow-up past ten years. The observed analysis uses age, sex, smoking, diabetes, cardiovascular history, hypertension, race indicators and cycle indicators as fully observed baseline features. The rule uses only age. The ten-year pooled survey weight uses $2/5$ of the four-year examination weight for 1999--2002 and $1/5$ of each two-year examination weight for 2003--2008 \citep{nchsweights}. The nonoverlapping evaluation PSUs support an approximate cluster standard error and a $t$ critical value with 74 degrees of freedom. Survey-stratification variance and uncertainty over newly trained policies are outside this calculation.
+
+\begin{table}[h!]
+\centering
+\caption{Observed NHANES feasibility cohort by survey cycle. Counts are unweighted. The eligible analysis cohort totals 13,699 records. All treatment and mortality counts shown are among eligible records.}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Survey cycle & Age 40--79 & Eligible for analysis & Reported statin use & Deaths by 120 months\\
+\midrule
+\tablerows{generated/cohort_rows.tex}
+\bottomrule
+\end{tabular}
+\end{table}

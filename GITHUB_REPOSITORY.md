@@ -1,5 +1,7 @@
 # GitHub repository
 
+This document describes the earlier confounder-review study. The current STAT 295 final report and its code are linked in the [project README](README.md).
+
 Repository: https://github.com/KeivanBolouri/stat295-confounder-review
 
 Visibility: private. Access is limited to the owner and authorized collaborators.

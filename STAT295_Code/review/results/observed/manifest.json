@@ -1,0 +1,10 @@
+{
+  "kind": "observed",
+  "reps": 250,
+  "settings": 2,
+  "rows": 18000,
+  "runtime_seconds": 13.543637752532959,
+  "technical": false,
+  "seed": 20261114,
+  "code_sha256": "9e209bbd1faecdd212d08a78b541816201d41cd069507e6440fcce1db1905369"
+}

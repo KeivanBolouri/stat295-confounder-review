@@ -1,0 +1,93 @@
+\begin{thebibliography}{11}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Athey \& Wager(2021)Athey and Wager]{athey2021policy}
+Athey, S. and Wager, S.
+\newblock Policy learning with observational data.
+\newblock \emph{Econometrica}, 89\penalty0 (1):\penalty0 133--161, 2021.
+\newblock \doi{10.3982/ECTA15732}.
+
+\bibitem[Bolouri(2026)]{bolouri2026coarsening}
+Bolouri, K.
+\newblock Efficient estimation and the cost of complete-case coarsening under
+  monotone sequential {MAR}.
+\newblock arXiv preprint arXiv:2609.17778, 2026.
+\newblock URL \url{https://arxiv.org/abs/2609.17778}.
+
+\bibitem[Chen \& Lumley(2020)Chen and Lumley]{chen2020multiwave}
+Chen, T. and Lumley, T.
+\newblock Optimal multiwave sampling for regression modeling in two-phase
+  designs.
+\newblock \emph{Statistics in Medicine}, 39\penalty0 (30):\penalty0 4912--4921,
+  2020.
+\newblock \doi{10.1002/sim.8760}.
+
+\bibitem[Fiez et~al.(2019)Fiez, Jain, Jamieson, and
+  Ratliff]{fiez2019transductive}
+Fiez, T., Jain, L., Jamieson, K.~G., and Ratliff, L.
+\newblock Sequential experimental design for transductive linear bandits.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~32, 2019.
+\newblock URL
+  \url{https://proceedings.neurips.cc/paper_files/paper/2019/hash/8ba6c657b03fc7c8dd4dff8e45defcd2-Abstract.html}.
+
+\bibitem[Huang \& Zhou(2020)Huang and Zhou]{huang2020}
+Huang, Y. and Zhou, X.-H.
+\newblock Identification of the optimal treatment regimen in the presence of
+  missing covariates.
+\newblock \emph{Statistics in Medicine}, 39\penalty0 (4):\penalty0 353--368,
+  2020.
+\newblock \doi{10.1002/sim.8407}.
+
+\bibitem[{National Center for Health Statistics}(2022)]{nchsmort}
+{National Center for Health Statistics}.
+\newblock Public-use linked mortality files through 2019: file description,
+  2022.
+\newblock URL
+  \url{https://www.cdc.gov/nchs/data/datalinkage/public-use-linked-mortality-file-description.pdf}.
+\newblock Centers for Disease Control and Prevention. May 2022.
+
+\bibitem[{National Center for Health Statistics}(2026{\natexlab{a}})]{nchsdata}
+{National Center for Health Statistics}.
+\newblock National health and nutrition examination survey: continuous {NHANES}
+  public data and documentation, 1999--2008, 2026{\natexlab{a}}.
+\newblock URL \url{https://wwwn.cdc.gov/nchs/nhanes/search/datapage.aspx}.
+\newblock Centers for Disease Control and Prevention. Five survey cycles.
+  Accessed November 14, 2026.
+
+\bibitem[{National Center for Health
+  Statistics}(2026{\natexlab{b}})]{nchsweights}
+{National Center for Health Statistics}.
+\newblock {NHANES} tutorials: weighting, 2026{\natexlab{b}}.
+\newblock URL \url{https://wwwn.cdc.gov/nchs/nhanes/tutorials/weighting.aspx}.
+\newblock Centers for Disease Control and Prevention. Guidance for combining
+  survey cycles. Accessed December 11, 2026.
+
+\bibitem[Robins et~al.(1994)Robins, Rotnitzky, and Zhao]{robins1994missing}
+Robins, J.~M., Rotnitzky, A., and Zhao, L.~P.
+\newblock Estimation of regression coefficients when some regressors are not
+  always observed.
+\newblock \emph{Journal of the American Statistical Association}, 89\penalty0
+  (427):\penalty0 846--866, 1994.
+\newblock \doi{10.1080/01621459.1994.10476818}.
+
+\bibitem[Wang et~al.(2020)Wang, Yi, Joshi, and Ghassemi]{wang2020confounding}
+Wang, S., Yi, S.~E., Joshi, S., and Ghassemi, M.
+\newblock Confounding feature acquisition for causal effect estimation.
+\newblock In \emph{Proceedings of the Machine Learning for Health NeurIPS
+  Workshop}, volume 136 of \emph{Proceedings of Machine Learning Research},
+  pp.\  379--396, 2020.
+\newblock URL \url{https://proceedings.mlr.press/v136/wang20a.html}.
+
+\bibitem[Zhou et~al.(2011)Zhou, Song, Wu, and Qin]{zhou2011ods}
+Zhou, H., Song, R., Wu, Y., and Qin, J.
+\newblock Statistical inference for a two-stage outcome-dependent sampling
+  design with a continuous outcome.
+\newblock \emph{Biometrics}, 67\penalty0 (1):\penalty0 194--202, 2011.
+\newblock \doi{10.1111/j.1541-0420.2010.01446.x}.
+
+\end{thebibliography}

@@ -1,0 +1,189 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{microtype,graphicx,booktabs,array,amsmath,amssymb}
+\usepackage{hyperref}
+\usepackage{xurl}
+\usepackage[preprint]{icml2026}
+\ifdefined\pdfmapfile
+  \pdfmapfile{+psnfss.map}
+  \pdfmapfile{+symbols.map}
+  \pdfmapfile{+cm.map}\pdfmapfile{+cmextra.map}
+  \pdfmapfile{=times-embed.map}
+\fi
+\usepackage[capitalize,noabbrev]{cleveref}
+\makeatletter
+\newcommand{\tablerows}[1]{\@@input #1 }
+\renewcommand{\Notice@String}{\textit{STAT 295, Causal Machine Learning. University of California, Irvine, Fall 2026. Final project report.}}
+\makeatother
+\icmltitlerunning{When Partial Records Improve Treatment Decisions}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cc}{\mathrm{C}}
+\newcommand{\prr}{\mathrm{P}}
+\newcommand{\expit}{\operatorname{expit}}
+\newcommand{\Reg}{\operatorname{Reg}}
+\newcommand{\SDhat}{\widehat{\mathrm{SD}}}
+\begin{document}
+\twocolumn[
+\icmltitle{When Partial Records Improve Treatment Decisions\\
+Policy Selection with Incomplete Confounders}
+\begin{icmlauthorlist}
+\icmlauthor{Keivan Bolouri}{uci}
+\end{icmlauthorlist}
+\icmlaffiliation{uci}{Department of Statistics, University of California, Irvine, California, USA}
+\icmlcorrespondingauthor{Keivan Bolouri}{kbolouri@uci.edu}
+\icmlkeywords{policy learning, missing confounders, sequential augmentation, complete cases, regret, NHANES}
+\vskip 0.3in]
+\printAffiliationsAndNotice{}\raggedbottom
+\hypersetup{pdftitle={When Partial Records Improve Treatment Decisions: Policy Selection with Incomplete Confounders},pdfauthor={Keivan Bolouri},pdfsubject={STAT 295 final project, Fall 2026}}
+
+\begin{abstract}
+When does retaining incomplete confounder records improve a treatment decision, and can held-out data detect the improvement? Two learners choose from the same threshold rules. One uses sequential augmentation across recording patterns. The other weights complete cases. An independent selector adopts the partial-record rule only when a one-sided lower bound on its value gain exceeds zero. In 1,000 synthetic runs, the partial-record rule had higher true value in 208. The selector kept the complete-case rule in 168 of those 208 runs (80.8\%), losing 0.0137 outcome units per missed improvement. With NHANES covariates and simulated outcomes, it missed 71 of 81 improvements (87.7\%), losing 0.0162 units per miss. Most runs yielded identical rules. An observed NHANES feasibility check also yielded a tie. A separate review-budget experiment found modest gains from targeting which missing measurements to recover.
+\end{abstract}
+
+\section{Introduction}
+Two patients may both lack a laboratory measurement, yet one record still contains a second variable relevant to treatment choice. How much is lost by giving that partially measured record no contribution to the final policy score? The answer can differ from the loss in estimating an average treatment effect. A better estimate changes a decision only if it changes the ranking of available treatment rules.
+
+We study a single binary treatment decision. The treatment rule can use only a routinely available baseline feature. Two additional pretreatment confounders help adjust for differences between treated and untreated patients during learning. Their values need not be collected from a new patient to apply the rule. The choice is whether to adopt the rule learned from all recording patterns or keep one learned by weighting complete cases.
+
+\paragraph{Why causal inference and machine learning enter together.}
+The value of a treatment rule is the expected outcome if treatment followed that rule. Historical records reveal only the outcome under the treatment actually received. Estimating a policy's value therefore requires assumptions about treatment assignment and missingness. Policy learning uses estimated values to search a class of decision rules \citep{athey2021policy}. Here, regression and gradient boosting estimate the quantities needed to score each candidate. The performance target is the true value of the rule that the learner ultimately chooses.
+
+\paragraph{Contribution and hypothesis.}
+Missing-covariate treatment rules and inverse-probability methods have an established literature \citep{huang2020,robins1994missing}. Earlier work by the author studied the efficiency cost of complete-case coarsening for an average treatment effect under ordered missingness \citep{bolouri2026coarsening}. This project evaluates two finite-sample policy learners and a decision between them. We hypothesized that retaining a partially observed confounder would help more when it carries greater prognostic information, provided there are enough observed records to learn the necessary regressions. We test this by varying information, recording rates and overlap. We also measure how much a conservative selector gives up when it misses a genuine improvement. A separate experiment asks which further measurements to purchase when review is possible.
+
+\section{Methods}
+\subsection{Target and shared policy class}
+Let $X$ be fully observed baseline features, $A\in\{0,1\}$ treatment, and $Y$ an outcome for which larger values are preferable. Write $L=(L_1,L_2)$ for two confounders with nested recording indicators $R_2\le R_1$. The three observable patterns contain neither field, $L_1$ only, or both. For rule $d$, potential outcomes $Y(a)$ define
+\begin{align}
+ V(d)&=\E\{Y(d(X))\},\\
+ \Reg(d)&=\max_{g\in\mathcal D_{\rm tr}}V(g)-V(d).
+\end{align}
+For each training sample, $\mathcal D_{\rm tr}$ contains treat-none, treat-all and up to 20 threshold rules $d_c(X)=\ind\{X_1>c\}$. The cutoffs are training quantiles at $1/21,\ldots,20/21$. Repeated cutoffs are removed. Both learners receive exactly the same class and use the same tie-breaking order. $X_1$ is continuous in the synthetic experiment and is scaled age in the NHANES experiments.
+
+Identification requires consistency, exchangeability of treatment given $(X,L)$, and positive treatment probabilities. Write $Z_0=(X,A,Y)$ and $Z_1=(Z_0,L_1)$. Under sequential missing at random (MAR), the first recording probability $\pi_1$ depends only on $Z_0$. Among records with $R_1=1$, the second probability $\pi_2$ may also depend on $L_1$. Both probabilities must be positive on the target support. Historical outcomes can inform the recording models because they are observed at analysis time. The deployed rule uses $X_1$ alone.
+
+\subsection{Two ways to score a policy}
+Let $p_a(X,L)=\Prb(A=a\mid X,L)$ and $\mu_a(X,L)=\E(Y\mid A=a,X,L)$. For action $a$, define the full-data augmented inverse-probability-weighted (AIPW) score
+\[
+G_a=\mu_a(X,L)+\frac{\ind\{A=a\}}{p_a(X,L)}\{Y-\mu_a(X,L)\}.
+\]
+Set $Q_{ja}=\E(G_a\mid Z_j)$ for $j=0,1$. The partial-record learner uses a sequentially augmented score,
+\begin{equation}
+\begin{split}
+ H_a^{\prr}={}&Q_{0a}+\frac{R_1}{\pi_1}(Q_{1a}-Q_{0a})\\
+ &+\frac{R_2}{\pi_1\pi_2}(G_a-Q_{1a}).
+\end{split}\label{eq:aug}
+\end{equation}
+All records contribute the first term. Records with at least $L_1$ contribute the next update, and complete records supply the final correction. The weighted complete-case learner uses
+\begin{equation}
+ H_a^{\cc}=\frac{R_2}{\pi_1\pi_2}G_a.\label{eq:cc}
+\end{equation}
+Only complete records contribute to this final score. A term involving a missing field is evaluated only when its recording indicator is one. Both learners share the fitted treatment, outcome and staged recording regressions. In particular, the second recording model can use $L_1$ for all records at risk of second-stage recording. For $m\in\{\prr,\cc\}$, the learner maximizes the training mean of $\widehat H^m_{d(X)}$ over the common class. With the population nuisance functions, iterated expectation gives $\E(H^m_{d(X)})=V(d)$ under the assumptions above. The empirical comparison concerns the estimated scores.
+
+Three-fold cross-fitting separates each observation from the nuisance fits that score it. Logistic regressions estimate treatment and recording probabilities. A ridge regression estimates the continuous-outcome mean, with treatment-by-$X$ interactions. Histogram gradient boosting estimates the two projection stages in \cref{eq:aug}. We clip estimated treatment probabilities to $[0.025,0.975]$ and floor recording probabilities at 0.05. These cutoffs limit the impact of large weights and can introduce bias. Appendix~\ref{app:policy} gives the fitting details.
+
+\subsection{Independent selection}
+Each simulation run contains 2,000 records. A random half trains the two rules $\widehat d_{\prr},\widehat d_{\cc}$. On the other 1,000 records, a common cross-fitted sequential evaluator computes the paired differences
+\[
+ D_i=\widehat H^{\prr}_{\widehat d_{\prr}(X_i),i}
+       -\widehat H^{\prr}_{\widehat d_{\cc}(X_i),i}.
+\]
+Let $\widehat\Delta=\bar D$ and $\widehat{\mathrm{SE}}=s_D/\sqrt{1000}$. Select the partial-record rule when
+\begin{equation}
+ B=\widehat\Delta-1.645\,\widehat{\mathrm{SE}}>0,\label{eq:bound}
+\end{equation}
+and otherwise use the complete-case rule. Identical learned rules give $D_i=0$ for every record and are counted as ties. When the rules differ, the default favors complete cases unless the evaluation sample supplies evidence of improvement. The nominal one-sided 95\% bound targets the value difference between the two already-trained rules.
+
+\begin{table*}[t]
+\centering
+\caption{Frequency and cost of missed improvements. The third column uses all runs. The fourth conditions on a true partial-record win. The last column averages the true value loss over missed wins, in simulated outcome units, with MC standard error in parentheses.}
+\label{tab:selection}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Experiment & All runs & Partial higher, $n$ (\%) & Missed / partial higher (\%) & Mean loss per miss (MCSE)\\
+\midrule
+\tablerows{generated/policy_main_rows.tex}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Simulation design and evaluation}
+\label{sec:primarydesign}
+\paragraph{Synthetic population.}
+The four main settings cross high or low recording with low or high direct prognostic information from $L_1$. A fifth setting combines low recording, high information and weak treatment overlap. Each setting has 200 runs. Treatment depends on $X,L_1,L_2$. The untreated mean includes $bL_1$ with $b=0.15$ or $1.2$, and the treatment effect is $0.65X_1-0.05$. Changing $b$ changes outcome predictability while preserving the true treatment-effect curve. Recording depends on observed $X_1,A,Y$. The generated second-stage probability has zero direct $L_1$ coefficient in all five settings. Expected policy differences are integrated analytically over $X_1$. Appendix~\ref{app:policy} gives the full law.
+
+\paragraph{Semisynthetic population.}
+A second benchmark samples baseline features and confounders from a fixed pool of 12,281 NHANES records with complete age, sex, body mass index (BMI), and income-to-poverty ratio. Sampling with replacement uses the examination weights. Treatment, continuous outcome and ordered recording are generated anew. The same five settings have 100 runs each. We compute true policy values over the entire weighted covariate pool using the known outcome law. These are simulated utility units. Section~\ref{sec:feasibility} separately evaluates the feasibility of using observed survival.
+
+\paragraph{Questions and denominators.}
+In each run define the true advantage $\Delta=V(\widehat d_{\prr})-V(\widehat d_{\cc})$. We estimate three quantities, each with its own denominator.
+\begin{align}
+ p_{\rm win}&=\Prb(\Delta>0),\nonumber\\
+ p_{\rm miss}&=\Prb(B\le0\mid\Delta>0),\label{eq:metrics}\\
+ \ell_{\rm miss}&=\E(\Delta\mid\Delta>0,\ B\le0).\nonumber
+\end{align}
+The first uses all runs. The second uses only true partial-record wins. The third averages the value gap only over missed wins. A tolerance of $10^{-10}$ implements equality of true values. We separately report policy ties, erroneous adoption when complete cases win, absolute regret and coverage among distinct rules. The five scenarios receive equal weight within each population. Monte Carlo (MC) standard errors quantify variability across replicates for these fixed designs.
+
+\section{When does the partial-record policy help?}
+
+\paragraph{Synthetic results.}
+The partial-record rule had higher true value in 208 of 1,000 runs (20.8\%). The selector adopted it in 40 of those 208 and kept the complete-case rule in the other 168. The missed-improvement rate was therefore $168/208=80.8\%$, and the mean loss on those 168 misses was 0.0137 units (\cref{tab:selection}). The reverse error was uncommon. In 121 runs the complete-case rule had higher true value, and the selector adopted the partial-record rule in two. The remaining 671 runs yielded identical rules. Thus a high conditional miss rate coexisted with a high tie rate. Counting ties as correct selections would hide how often the selector missed an opportunity.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.94\textwidth]{generated/policy_gain.pdf}
+\caption{True value of the partial-record rule minus that of the weighted complete-case rule, averaged over paired runs. Positive values favor retaining partial records. Bars are pointwise 95\% Monte Carlo intervals. Both panels use the same scale. Only the last row uses weak treatment overlap.}
+\label{fig:gain}
+\end{figure*}
+
+Across all synthetic runs, mean within-class regret was 0.01171 for always using the partial-record learner, 0.01334 for always using the complete-case learner and 0.01232 for the selector. The paired mean gain of partial over complete was 0.00163 (95\% MC interval 0.00083 to 0.00244). Partial-record learning had lower mean regret in all five settings. Increasing the direct $L_1$ coefficient did not consistently widen the advantage (\cref{fig:gain}). Weak overlap produced the largest synthetic mean loss per miss, 0.0246 across 25 missed wins. This occurred even though the treatment-effect curve was unchanged.
+
+\paragraph{NHANES-covariate results.}
+The partial-record rule won in 81 of 500 runs (16.2\%). The selector missed 71 of those wins (87.7\%), at a mean cost of 0.0162 units per miss. The two rules tied in 351 runs. In the 68 runs favoring complete cases, the selector switched incorrectly once. Mean regrets for partial, complete and selected rules were 0.01296, 0.01332 and 0.01278. Partial-record learning had lower mean regret in three of five scenarios. Its pooled gain of 0.00036 had a 95\% MC interval from $-0.00110$ to 0.00181. The realistic covariate distribution and the change in the simulation law limit how directly this benchmark can be compared with the fully synthetic population.
+
+\paragraph{What the bound measures.}
+The lower bound covered the true paired difference in 98.3\% of all synthetic runs, but coverage was 94.8\% among the 329 runs with distinct rules. In the semisynthetic runs these figures were 99.2\% and 97.3\% (149 distinct pairs). Coverage counts a negative lower bound as successful whenever it lies below the true difference. The same negative bound will miss a genuinely positive gain. This explains how coverage near its nominal target can coexist with frequent missed improvements.
+
+\section{Observed NHANES feasibility check}
+\label{sec:feasibility}
+We linked interviews and examinations from five NHANES cycles (1999--2008) to the 2019 public-use mortality files. The eligible cohort contained 13,699 adults aged 40--79 with ascertainable past-month statin use, ten-year survival status, required baseline variables and positive examination weights \citep{nchsdata,nchsmort,nchsweights}. The outcome was survival beyond 120 months after examination. BMI and income-to-poverty ratio served as the two incomplete covariates. To impose ordered recording, 307 observed income values were hidden when BMI was absent. This gave 339 records with neither measure, 1,079 with BMI only and 12,281 with both. The ordering was imposed for this exercise.
+
+Training and evaluation used disjoint primary sampling units (PSUs), with 6,858 records in 74 PSUs for learning and 6,841 in 75 for selection. Cross-fitting was also PSU-grouped. Both learners chose the same treat-all rule. Its common held-out weighted survival score was 0.8921 (approximate PSU-clustered SE 0.0165). The paired difference and its SE were both exactly zero because the rules assigned the same action to every person. This demonstrates feasibility of the learning and evaluation pipeline. True policy regret is unknown in these observed data.
+
+Past-month use includes prevalent statin users. BMI and other measurements may postdate initiation, treatment may change after baseline, and exchangeability and sequential MAR remain unverified. Current LDL was excluded because treatment could have affected it. Public-use follow-up times may be perturbed. Eligibility restrictions and the approximate cluster variance also limit population inference. The fitted rule supplies no clinical basis for initiating statins.
+
+\section{Follow-up: which missing records should be reviewed?}
+\label{sec:followup}
+The primary experiment uses the records already available. A reviewer with a fixed budget must decide which missing fields to recover before learning a rule. We retained the separate batch and sequential experiments for this question. They use a binary outcome, six age-based policies and one common finite-cell estimator. Regret is expressed in \emph{percentage points} (pp) of outcome probability. The utility losses in \cref{tab:selection} belong to the continuous-outcome policy experiment.
+
+\paragraph{One batch of additional reviews.}
+The synthetic grid crosses three cohort sizes, two proportional budgets, two recording patterns, two confounding patterns and two optimal age rules (48 settings, 400 paired runs per setting). We compare uniform review, influence-function-based Neyman allocation (IF--Neyman), balanced outcome-dependent sampling, two published acquisition scores and a rule-gap-weighted allocation \citep{chen2020multiwave,zhou2011ods,wang2020confounding}. All strategies receive the same budget and review counts. IF--Neyman reduced mean regret from 0.26779 to 0.25397 pp, a gain of 0.01382 pp (95\% MC interval 0.00838 to 0.01925), or 5.16\% relative to uniform review. Including the original planning records in the final analysis reduced uniform-review regret by 0.06546 pp, a larger gain in this design.
+
+\paragraph{Sequential review.}
+A separately frozen exploratory study used 200 fresh replicates in each of the 48 settings. It updated review priorities after batches of up to 64 records. The Sequential contrast method prioritizes measurements expected to reduce uncertainty about differences between rule values. Its mean regret was 0.23067 pp, compared with 0.24973 pp for one-batch Gap--Neyman, a 7.6\% relative reduction. The simpler Sequential gap method achieved 0.23021 pp. The paired difference (gap minus contrast) was $-0.00046$ pp (95\% MC interval $-0.00722$ to $0.00630$). Nine of ten adjusted comparisons favored Sequential contrast. Its incremental benefit over Sequential gap remains uncertain. Appendices~\ref{app:review} and~\ref{app:followup} give the algorithms, uncertainty intervals and sensitivity analyses.
+
+\section{Discussion}
+\label{sec:limitations}
+Retaining partial records improved the average learned rule in the synthetic settings, yet both learners often selected exactly the same cutoff. When their choices differed, the one-sided evidence rule rarely switched to a worse partial-record rule. The same selector missed four in five genuine synthetic improvements. A single overall accuracy rate obscures this trade-off. Reporting the frequency of opportunities, the chance of missing one, and the value lost per miss makes the cost explicit.
+
+The findings apply to a finite class of single-decision rules, a specified asymmetric selector and five data-generating settings. Estimated recording weights and projection regressions affect the results. Small probabilities and uncertainty near close rule values can alter rankings. The main grid permits outcome-dependent recording but fixes direct stage-two dependence on $L_1$ at zero. A useful next experiment would vary that dependence and compare alternative adoption thresholds on fresh draws. The exploratory effective-sample-size diagnostic did not identify a dependable cutoff for adoption (Appendix~\ref{app:policy}).
+
+The review-budget results address a distinct design decision. How planning records were used mattered more in the batch comparison than switching from uniform review to IF--Neyman. The sequential comparisons changed the planning information, scores, exploration and update schedule together. Their gains therefore cannot be attributed to refitting alone. Transport to other populations, richer rules, or clinical review costs remains open.
+
+\paragraph{Reproducibility.}
+The separate code archive contains the original learning and simulation code, the public-data inputs, all 1,500 policy runs and the paired review regrets used in the supplement. The supplied scripts regenerate the selector results, review tables and both figures. The report source and ICML 2026 style files are included. The conclusions about learner selection come from the simulations. NHANES supplies a covariate benchmark and a feasibility check.
+\label{sec:main_end}
+
+\bibliographystyle{icml2026}
+\bibliography{references}
+\clearpage
+\appendix
+\onecolumn
+\input{policy_appendix.tex}
+\input{review_appendix.tex}
+\input{sequential_appendix.tex}
+\end{document}

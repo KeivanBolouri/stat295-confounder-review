@@ -1,0 +1,59 @@
+\clearpage
+\section{One-batch confounder review}
+\label{app:review}
+\subsection{Review population, cost and common estimator}
+Let $H$ index inexpensive baseline strata and $L_1,L_2$ be costly binary confounders. Six rules treat nobody, treat ages 65+, 60+, 55+ or 50+, or treat everybody. The simulated binary outcome is favorable when $Y=1$. For stratum weights $p_h$ and an age-based rule $d$, define improvement over treating nobody by
+\begin{equation}
+ W(d)=\sum_h p_h d(h)\tau_h,\qquad
+ \tau_h=\sum_l p(l\mid h)\{\mu_1(h,l)-\mu_0(h,l)\}.
+ \label{eq:target}
+\end{equation}
+Each run assigns one quarter of records to a design pilot. Uniform reviews in this subset spend about one third of the budget. Main reviews draw from outside that subset. In the ordered panel the initial marginal recording rates are 0.35 for $L_1$ and 0.10 for both. In the single-missing-confounder panel $L_1$ is always known. A missing $L_1$ costs one unit and a missing $L_2$ costs two. Complete recovery from the neither-recorded pattern costs three. All methods use the same pattern-specific quotas, total cost and number reviewed within each paired run.
+
+The grids use $N=1{,}500$, $6{,}000$ or $24{,}000$, budgets of $0.15N$ or $0.60N$, the two recording panels, diffuse or boundary-concentrated confounding, and a best rule of 65+ or 55+. Each stratum of this five-age-group synthetic population has mass 0.2. With $u_j=2L_j-1$, $L_1$ has probability 0.5 and the conditional probability of $L_2=1$ is $\expit(0.7u_1)$. At ordinary ages the treatment log odds are $0.7u_1+0.15u_2$ and untreated outcome log odds are $-0.5+0.9u_1+0.15u_2$. The two boundary groups in the concentrated setting instead use $0.3u_1+0.9u_2$ and $-0.5+0.15u_1+1.1u_2$. Age effects change sign at the designated cutoff. The absolute effect starts at 0.04 in the neighboring groups and rises by 0.025 per group, capped at 0.14. A Bernoulli draw with mean $\mu_0+A\tau_h$ generates the outcome.
+
+All review strategies estimate the same conditional distributions,
+\begin{equation}
+ \widehat p_1(l_1\mid h,a,y),\qquad
+ \widehat p_2(l_2\mid h,a,y,l_1).
+ \label{eq:conditionals}
+\end{equation}
+The common estimator multiplies them by the empirical $(H,A,Y)$ mass and standardizes the reconstructed joint distribution. It smooths each conditional with a pooled prior and pseudocount strength $\lambda=2$. Sensitivity analyses use 0.5 and 8. Initial random recording gives support even for cells bypassed by deterministic rankings. The paired pilot-reuse comparison holds generated records and reviews fixed and changes whether design-pilot records enter the final estimate.
+
+\subsection{Strategies}
+Uniform review randomizes within recording patterns. IF--Neyman allocates integer quotas using the within-cell standard deviation of an estimated marginal-effect score \citep{chen2020multiwave}. For $L=(L_1,L_2)$, the original planning score is
+\begin{equation}
+ G=\widehat\tau_H+
+ \left\{\frac{A}{\widehat e(H,L)}-\frac{1-A}{1-\widehat e(H,L)}\right\}
+ \{Y-\widehat\mu_A(H,L)\}.
+ \label{eq:if}
+\end{equation}
+The priority is the conditional standard deviation of $G$ over missing states given the visible record. Propensity is clipped to $[0.05,0.95]$ for planning. Allocation uses decreasing marginal priorities $N_s\widehat{\mathrm{SD}}_s/\sqrt{n_s(n_s+1)}$. Balanced outcome-dependent sampling (ODS) matches case and control quotas subject to availability \citep{zhou2011ods}. Wang OE ranks expected factual outcome error. Wang CB ranks the expected post-addition covariate imbalance, measured by squared kernel maximum mean discrepancy \citep{wang2020confounding}. The one-batch implementations share the final estimator and extend the published scores to ordered recovery. Gap--Neyman emphasizes strata where candidate rules disagree and their estimated value gap is small, using a gap floor of 0.005.
+
+\clearpage\subsection{Batch results and NHANES sensitivity}
+\begin{table}[h!]
+\centering
+\caption{One-batch means at $\lambda=2$ with pilot records reused, in percentage points. The synthetic panel has 48 settings and 400 replicates per setting. The calibrated NHANES simulation has six settings and 300 replicates per setting. The observed-reference panel has two budgets and 250 replicates per budget. Its loss is measured against a fitted reference functional.}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Method & Synthetic regret & Calibrated simulated regret & Observed-reference loss\\
+\midrule
+\tablerows{generated/batch_means.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+The original three-comparison family tests IF--Neyman, Wang OE and Wang CB against uniform review using paired Monte Carlo contrasts and Holm adjustment. The adjusted $p$-value for IF--Neyman was $1.25\times10^{-6}$. Gap--Neyman had the lowest pooled mean regret. Its estimated gain over IF--Neyman was 0.00454 pp (ordinary 95\% MC interval $-0.00087$ to $0.00995$). All comparisons average settings within replicate index before computing the Monte Carlo standard error.
+
+The NHANES review extension targets the unweighted complete-covariate cohort. It groups the cheap variables into 40 age, sex, diabetes and cardiovascular-history strata and codes obesity and low income as the expensive fields. The calibrated simulation generates treatment and outcomes afresh and imposes age effects of $(-0.10,-0.05,0.04,0.07,0.10)$. The observed-reference experiment instead retains actual treatment and outcome, masks the expensive variables, and asks how closely the selected rule agrees with one full-cohort fitted reference. That reference selected the 50+ rule. It selected 50+ in only 46.3\% of 300 unstratified PSU bootstrap draws, illustrating uncertainty even in the reference ranking. The 50+ rule here and the treat-all tie in \cref{sec:feasibility} come from different cohorts, weights, estimators and policy classes.
+
+The IF--Neyman gain over uniform review in the calibrated simulation was 0.01927, 0.00698 and $-0.00356$ pp at $\lambda=0.5$, 2 and 8. Wang OE had the smallest observed-reference loss at $\lambda=2$. These results limit any claim that one review score transfers reliably across populations and estimators.
+
+\paragraph{Earlier continuous-outcome stability experiment.}
+A separate analysis held the review allocations fixed while changing score stabilization across eight scenarios and two budgets, with 200 replicates per cell. At $N=1{,}500$, capping inverse-treatment residual multipliers at 10 reduced uniform-review regret by 0.00450 outcome units. Capped uniform review still beat capped Gap-full by 0.00515 units (95\% MC interval 0.00331 to 0.00699). At $N=6{,}000$, capped Gap-full instead beat uniform by 0.000649 units (0.000219 to 0.001078). Gap-full targets the largest standardized uncertainty in competing rule-value differences. This comparison concerns a separate continuous-outcome acquisition design and uses its own simulation draws.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.65\textwidth]{review_stability.pdf}
+\caption{The continuous-outcome acquisition comparison holds allocations fixed while changing the evaluation score. Positive differences favor Gap-full over uniform review. Paired 95\% MC intervals average over both budgets and all eight scenarios.}
+\label{fig:review-stability}
+\end{figure}
