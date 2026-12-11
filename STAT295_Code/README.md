@@ -31,7 +31,7 @@ The population value difference is partial minus weighted complete case. A true 
 | Synthetic | 1,000 | 208 | 168 | 0.01367318 |
 | NHANES-covariate simulation | 500 | 81 | 71 | 0.01622623 |
 
-The losses use simulated continuous-outcome units. The acquisition experiments reported in percentage points use a binary outcome and separate draws. The observed survival analysis supplies a feasibility illustration with unknown causal truth.
+The losses use simulated continuous-outcome units. On the same missed wins, the mean gain of the best rule in the training class over treat-none was 0.1383 in the synthetic experiment and 0.0720 in the NHANES-covariate simulation. Mean loss divided by this mean benchmark was 9.9% and 22.5%, respectively. The pooled and scenario CSVs give both the benchmark and the number of missed wins with a positive estimated advantage. The acquisition experiments reported in percentage points use a binary outcome and separate draws. The observed survival analysis supplies a feasibility illustration with unknown causal truth.
 
 ## Rebuild the paper
 

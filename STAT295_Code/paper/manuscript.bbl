@@ -1,4 +1,4 @@
-\begin{thebibliography}{11}
+\begin{thebibliography}{12}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -82,6 +82,13 @@ Wang, S., Yi, S.~E., Joshi, S., and Ghassemi, M.
   Workshop}, volume 136 of \emph{Proceedings of Machine Learning Research},
   pp.\  379--396, 2020.
 \newblock URL \url{https://proceedings.mlr.press/v136/wang20a.html}.
+
+\bibitem[Zhang et~al.(2026)Zhang, Luo, Geng, and He]{zhang2026}
+Zhang, Y., Luo, S., Geng, Z., and He, Y.
+\newblock Covariate balancing value estimation for optimal individualized
+  treatment rules, 2026.
+\newblock URL \url{https://arxiv.org/abs/2510.12321v2}.
+\newblock arXiv:2510.12321v2, revised August 21, 2026.
 
 \bibitem[Zhou et~al.(2011)Zhou, Song, Wu, and Qin]{zhou2011ods}
 Zhou, H., Song, R., Wu, Y., and Qin, J.

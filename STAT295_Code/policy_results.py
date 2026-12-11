@@ -51,8 +51,13 @@ def read_results(source):
     if not np.isfinite(frame[required].to_numpy()).all():
         raise ValueError(f'Nonfinite values in {source}.')
     delta = frame.partial_true_value - frame.complete_true_value
-    gained = oracle_gains(frame.cutoff_partial, source) - oracle_gains(frame.cutoff_complete, source)
-    np.testing.assert_allclose(delta, gained, rtol=0, atol=1e-12)
+    partial_gain = oracle_gains(frame.cutoff_partial, source)
+    complete_gain = oracle_gains(frame.cutoff_complete, source)
+    np.testing.assert_allclose(delta, partial_gain - complete_gain, rtol=0, atol=1e-12)
+    treat_none = frame.partial_true_value - partial_gain
+    np.testing.assert_allclose(treat_none, frame.complete_true_value - complete_gain,
+                               rtol=0, atol=1e-12)
+    frame['best_gain_over_none'] = frame.best_in_class_value - treat_none
     lower = frame.estimated_difference - norm.ppf(.95) * frame.difference_se
     policy_tie = frame.cutoff_partial == frame.cutoff_complete
     decision = (lower > 0) & ~policy_tie
@@ -92,13 +97,18 @@ def summarize(frame):
     ones = pd.Series(1., index=frame.index)
     true_gap = float(delta.mean())
     gap_se = ratio_mcse(delta, ones, strata)
+    mean_missed_gain = delta[missed].mean()
+    mean_benchmark = frame.loc[missed, 'best_gain_over_none'].mean()
     return {
         'runs': len(frame), 'partial_wins': int(win.sum()), 'complete_wins': int(lose.sum()),
         'policy_ties': int(frame.tie.sum()), 'value_ties': int((~win & ~lose).sum()),
         'partial_win_rate': win.mean(), 'missed': int(missed.sum()),
         'miss_rate_given_win': missed.sum() / win.sum(),
         'miss_rate_mcse': ratio_mcse(missed, win, strata),
-        'mean_loss_given_miss': delta[missed].mean(),
+        'mean_loss_given_miss': mean_missed_gain,
+        'mean_best_gain_over_none_given_miss': mean_benchmark,
+        'loss_fraction_of_benchmark_given_miss': mean_missed_gain / mean_benchmark,
+        'misses_with_positive_estimate': int((missed & (frame.estimated_difference > 0)).sum()),
         'loss_mcse': ratio_mcse(delta * missed, missed, strata),
         'correct_adoptions': int((win & frame.select_partial).sum()),
         'false_adoptions': int(false_adoption.sum()),
@@ -136,7 +146,7 @@ def make_plot(cells):
         ax.tick_params(axis='x', color='#777777', labelsize=8)
     axs[0].set_yticks(np.arange(5)[::-1], list(SETTINGS.values()), fontsize=8)
     fig.subplots_adjust(left=.30, right=.98, top=.84, bottom=.24, wspace=.13)
-    fig.text(.64,.015,'Mean value gain from partial records (thousandths of a utility unit)',
+    fig.text(.64,.015,'Mean value gain from partial records (thousandths of an outcome unit)',
              ha='center', fontsize=8)
     fig.savefig(PAPER / 'policy_gain.pdf', bbox_inches='tight', pad_inches=.045,
                 metadata={'CreationDate': None, 'ModDate': None})

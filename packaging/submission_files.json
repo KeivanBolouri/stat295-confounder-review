@@ -1,110 +1,46 @@
 {
-  "archive": "STAT295_Code_Keivan_Bolouri.zip",
-  "archive_sha256": "dc802ab53bd3c56a5e1618c9d0b7a0692a44072ee4b14fe19d9bb06be4618b69",
+  "archive": "STAT295_Submission_Code_Keivan_Bolouri.zip",
+  "archive_sha256": "1305a455c844249ff18d9f280a0ca5795f462096e821e11e0125fb7c1c715190",
   "default_time": [
     2026,
     12,
     11,
-    10,
-    10,
-    22
+    11,
+    59,
+    14
   ],
   "files": [
     {
       "path": "STAT295_Code/README.md",
-      "sha256": "ee9db63c16367a7511aab2373a646123d77ca108ec9d5fe6e42815b96e64e65e",
-      "time": [
-        2026,
-        12,
-        11,
-        10,
-        34,
-        50
-      ]
+      "sha256": "53248a5b9858b7513045868e5f1aea4ae19d58c1f2304f36a9362aa469b97f47"
     },
     {
       "path": "STAT295_Code/extract_review_regrets.py",
-      "sha256": "43bfa3074fc5fa27f4efa67daa1202c2556b215f7e40a8d583454f2bbad5845e",
-      "time": [
-        2026,
-        12,
-        11,
-        10,
-        14,
-        28
-      ]
+      "sha256": "43bfa3074fc5fa27f4efa67daa1202c2556b215f7e40a8d583454f2bbad5845e"
     },
     {
       "path": "STAT295_Code/output_tables/batch_means_pp.csv",
-      "sha256": "388f73456857f5d33a2ce28c73d555aa053cd90a658fc31663875e505dd0c176",
-      "time": [
-        2026,
-        12,
-        11,
-        10,
-        23,
-        56
-      ]
+      "sha256": "388f73456857f5d33a2ce28c73d555aa053cd90a658fc31663875e505dd0c176"
     },
     {
       "path": "STAT295_Code/output_tables/selector_by_scenario.csv",
-      "sha256": "2920fff8bd589d83a2f5b441d76b397d60de7d4e61c4c90df108a7eaf6d1907c",
-      "time": [
-        2026,
-        12,
-        11,
-        10,
-        32,
-        38
-      ]
+      "sha256": "a5d009fa7f335762b20568f88864c2531a717dfabb1ea7a9c7d49664da1b76e9"
     },
     {
       "path": "STAT295_Code/output_tables/selector_pooled.csv",
-      "sha256": "7f482d79c1f0b2528b5e3d62fbb099d76934e0b7d2e3355a49d0b1e4691cf57d",
-      "time": [
-        2026,
-        12,
-        11,
-        10,
-        32,
-        38
-      ]
+      "sha256": "a401859fa08ba931518cef38574954e7dd605ea2fbaa2f10cb8a0eb795b80729"
     },
     {
       "path": "STAT295_Code/output_tables/sequential_contrasts_pp.csv",
-      "sha256": "367ff5680163d2b7303396bab8dcf7a592e8270d078818905af347f208fa1847",
-      "time": [
-        2026,
-        12,
-        11,
-        10,
-        23,
-        56
-      ]
+      "sha256": "367ff5680163d2b7303396bab8dcf7a592e8270d078818905af347f208fa1847"
     },
     {
       "path": "STAT295_Code/output_tables/sequential_means_pp.csv",
-      "sha256": "e286af582ce5a3f9138a0a265fd6b35e0abe7495cabbd201911eb1e27cd813be",
-      "time": [
-        2026,
-        12,
-        11,
-        10,
-        23,
-        56
-      ]
+      "sha256": "e286af582ce5a3f9138a0a265fd6b35e0abe7495cabbd201911eb1e27cd813be"
     },
     {
       "path": "STAT295_Code/output_tables/stability_contrasts.csv",
-      "sha256": "c3a7ae987fdac34ef71ab768a37a75a4f321e93bd733bb77cb47438690756418",
-      "time": [
-        2026,
-        12,
-        11,
-        10,
-        37,
-        32
-      ]
+      "sha256": "c3a7ae987fdac34ef71ab768a37a75a4f321e93bd733bb77cb47438690756418"
     },
     {
       "path": "STAT295_Code/paper/algorithm.sty",
@@ -120,87 +56,31 @@
     },
     {
       "path": "STAT295_Code/paper/generated/batch_means.tex",
-      "sha256": "96b04228e24c458bea03bb5bf58ba739c91e6071b478fd920527ddd7caff7421",
-      "time": [
-        2026,
-        12,
-        11,
-        10,
-        23,
-        56
-      ]
+      "sha256": "96b04228e24c458bea03bb5bf58ba739c91e6071b478fd920527ddd7caff7421"
     },
     {
       "path": "STAT295_Code/paper/generated/cohort_rows.tex",
-      "sha256": "c8814dbfe6833a437bde5ffd08bb914fe3b73d479ff135447e89efb374cc0392",
-      "time": [
-        2026,
-        12,
-        11,
-        10,
-        32,
-        38
-      ]
+      "sha256": "c8814dbfe6833a437bde5ffd08bb914fe3b73d479ff135447e89efb374cc0392"
     },
     {
       "path": "STAT295_Code/paper/generated/policy_detail_rows.tex",
-      "sha256": "9ae1541587519831de9fa1f2e6a0f672a72085bbcb1a5bd508f68b4627f400a5",
-      "time": [
-        2026,
-        12,
-        11,
-        10,
-        32,
-        38
-      ]
+      "sha256": "9ae1541587519831de9fa1f2e6a0f672a72085bbcb1a5bd508f68b4627f400a5"
     },
     {
       "path": "STAT295_Code/paper/generated/policy_gain.pdf",
-      "sha256": "716832fcc29b67263a226fb3d7f59e72d6a1da0844f1f5cf21dcadb60b1835e7",
-      "time": [
-        2026,
-        12,
-        11,
-        10,
-        32,
-        38
-      ]
+      "sha256": "4f0196f5102298ec1f3da5767e0aa2b70555853881db150f585a261db8403819"
     },
     {
       "path": "STAT295_Code/paper/generated/policy_main_rows.tex",
-      "sha256": "ca9b064dac1e6deae810f50a99fa4a0b98033758ca7c863c07e42f75fb00ccd8",
-      "time": [
-        2026,
-        12,
-        11,
-        10,
-        32,
-        38
-      ]
+      "sha256": "ca9b064dac1e6deae810f50a99fa4a0b98033758ca7c863c07e42f75fb00ccd8"
     },
     {
       "path": "STAT295_Code/paper/generated/review_contrasts.tex",
-      "sha256": "f0f5db7c7b7e10bfccdb63638afb71a1397669fb7bf8ef7840563eab56a1c560",
-      "time": [
-        2026,
-        12,
-        11,
-        10,
-        23,
-        56
-      ]
+      "sha256": "f0f5db7c7b7e10bfccdb63638afb71a1397669fb7bf8ef7840563eab56a1c560"
     },
     {
       "path": "STAT295_Code/paper/generated/sequential_means.tex",
-      "sha256": "459ae09c1bc218489d64bb234e1bd9cc78d01be7d941a51af668baf7ae063054",
-      "time": [
-        2026,
-        12,
-        11,
-        10,
-        23,
-        56
-      ]
+      "sha256": "459ae09c1bc218489d64bb234e1bd9cc78d01be7d941a51af668baf7ae063054"
     },
     {
       "path": "STAT295_Code/paper/icml2026.bst",
@@ -212,99 +92,59 @@
     },
     {
       "path": "STAT295_Code/paper/manuscript.bbl",
-      "sha256": "2e426aa5aa2a65df1c69b83c76449427c19093f2746c42e6a8ec16ec298adbeb",
+      "sha256": "410c7b5c28d1a142f7ae8eb4adefab958bbe9107a78319003d9ffa0db40fe61c",
       "time": [
         2026,
         12,
         11,
-        10,
-        32,
-        42
+        12,
+        2,
+        56
       ]
     },
     {
       "path": "STAT295_Code/paper/manuscript.tex",
-      "sha256": "30106a2e3f9498278953efa5b75ee5c3733aa45ff787b1ec07ced218133bfb2e",
+      "sha256": "110bdaddf063d4805f66b939717385b819655365bf6d0e5e4f14139fc9184fc0",
       "time": [
         2026,
         12,
         11,
-        10,
-        32,
-        38
-      ]
-    },
-    {
-      "path": "STAT295_Code/paper/policy_appendix.tex",
-      "sha256": "695387fc3a7a667061aebc0b0d961a8141b6eb0fcb66374b59fee5489e596d1d",
-      "time": [
-        2026,
         12,
-        11,
-        10,
-        31,
-        36
-      ]
-    },
-    {
-      "path": "STAT295_Code/paper/references.bib",
-      "sha256": "b4479d0e8c68cd321ba849fd014423d64effb9e3ceb8c3a7db039c8fc7fd6417",
-      "time": [
-        2026,
-        12,
-        11,
-        10,
-        27,
-        50
-      ]
-    },
-    {
-      "path": "STAT295_Code/paper/review_appendix.tex",
-      "sha256": "7056b997ae67e23ab2fb32ee6222f1131a4c66ad98b6b86c4b30a94ebb81e412",
-      "time": [
-        2026,
-        12,
-        11,
-        10,
-        34,
-        50
-      ]
-    },
-    {
-      "path": "STAT295_Code/paper/review_stability.pdf",
-      "sha256": "fbed50b84a5f19bbb5292e8164253e0a8708dc0d7c6813122e1b1ba2e24a1ba7",
-      "time": [
-        2026,
-        12,
-        11,
-        10,
-        37,
+        17,
         32
       ]
     },
     {
-      "path": "STAT295_Code/paper/sequential_algorithm.tex",
-      "sha256": "cbb795e7c76a3bb2d7902cc4af1cf0b00410be1c36f6804522f88a4c85edc13b",
+      "path": "STAT295_Code/paper/policy_appendix.tex",
+      "sha256": "044dd968ddd3b80d4309ca74d64a7eea89824d42bca58a3a1f6041ae006b0dbd"
+    },
+    {
+      "path": "STAT295_Code/paper/references.bib",
+      "sha256": "f13bad8945fa1ea0a933fbae9bfd9e3ab8386169d714104ce118430cd480f3f4",
       "time": [
         2026,
         12,
         11,
-        10,
-        29,
-        24
+        11,
+        59,
+        38
       ]
     },
     {
+      "path": "STAT295_Code/paper/review_appendix.tex",
+      "sha256": "7056b997ae67e23ab2fb32ee6222f1131a4c66ad98b6b86c4b30a94ebb81e412"
+    },
+    {
+      "path": "STAT295_Code/paper/review_stability.pdf",
+      "sha256": "fbed50b84a5f19bbb5292e8164253e0a8708dc0d7c6813122e1b1ba2e24a1ba7"
+    },
+    {
+      "path": "STAT295_Code/paper/sequential_algorithm.tex",
+      "sha256": "cbb795e7c76a3bb2d7902cc4af1cf0b00410be1c36f6804522f88a4c85edc13b"
+    },
+    {
       "path": "STAT295_Code/paper/sequential_appendix.tex",
-      "sha256": "601827527560c7fdffb9eb081724b03a732eca19e13d2f25e74685cc5b59b4a8",
-      "time": [
-        2026,
-        12,
-        11,
-        10,
-        29,
-        24
-      ]
+      "sha256": "601827527560c7fdffb9eb081724b03a732eca19e13d2f25e74685cc5b59b4a8"
     },
     {
       "path": "STAT295_Code/paper/times-embed.map",
@@ -332,15 +172,7 @@
     },
     {
       "path": "STAT295_Code/policy/data/raw_public_files.tar.xz",
-      "sha256": "3501bad3ffa476cb1dc4ec245feeca3fe89dd48dddbe0813825a4c83e835d669",
-      "time": [
-        2026,
-        12,
-        11,
-        10,
-        15,
-        56
-      ]
+      "sha256": "3501bad3ffa476cb1dc4ec245feeca3fe89dd48dddbe0813825a4c83e835d669"
     },
     {
       "path": "STAT295_Code/policy/references/CDC_mortality_readin.R",
@@ -492,15 +324,7 @@
     },
     {
       "path": "STAT295_Code/policy_results.py",
-      "sha256": "86a8c8fe6c42eecd50a94f247b6141cb4347fc645de292914ffbf7f1fbb8b00f",
-      "time": [
-        2026,
-        12,
-        11,
-        10,
-        32,
-        38
-      ]
+      "sha256": "c1730b45bec931162e5a5b0bc075b6fc6fde675b8881a8000d3d889a3c1193c3"
     },
     {
       "path": "STAT295_Code/requirements.txt",
@@ -716,87 +540,31 @@
     },
     {
       "path": "STAT295_Code/review/paired/batch_observed.csv.gz",
-      "sha256": "978fb3bfd584b0e32d9e351e3a51ae20f6befd5d4b12eafb85e64d89c1936994",
-      "time": [
-        2026,
-        12,
-        11,
-        10,
-        14,
-        30
-      ]
+      "sha256": "978fb3bfd584b0e32d9e351e3a51ae20f6befd5d4b12eafb85e64d89c1936994"
     },
     {
       "path": "STAT295_Code/review/paired/batch_plasmode.csv.gz",
-      "sha256": "9b29551948b25d0d90638803ccfc7b0b81b9f2320ded80453aaae6b3535dd66f",
-      "time": [
-        2026,
-        12,
-        11,
-        10,
-        14,
-        30
-      ]
+      "sha256": "9b29551948b25d0d90638803ccfc7b0b81b9f2320ded80453aaae6b3535dd66f"
     },
     {
       "path": "STAT295_Code/review/paired/batch_synthetic.csv.gz",
-      "sha256": "85334b34bbd49ea617b15eb2c5e37293446418c29e748a635f9cb6e83ae95829",
-      "time": [
-        2026,
-        12,
-        11,
-        10,
-        14,
-        30
-      ]
+      "sha256": "85334b34bbd49ea617b15eb2c5e37293446418c29e748a635f9cb6e83ae95829"
     },
     {
       "path": "STAT295_Code/review/paired/sequential_observed.csv.gz",
-      "sha256": "13d2b851f567a52db5889a6e5572cb4fb7df70d8f74e7c6c78341f5973043f65",
-      "time": [
-        2026,
-        12,
-        11,
-        10,
-        14,
-        32
-      ]
+      "sha256": "13d2b851f567a52db5889a6e5572cb4fb7df70d8f74e7c6c78341f5973043f65"
     },
     {
       "path": "STAT295_Code/review/paired/sequential_plasmode.csv.gz",
-      "sha256": "d1aee39c2bf95568fa3b473765aab54ec2591726042c3106b78e560bc6b5d4de",
-      "time": [
-        2026,
-        12,
-        11,
-        10,
-        14,
-        32
-      ]
+      "sha256": "d1aee39c2bf95568fa3b473765aab54ec2591726042c3106b78e560bc6b5d4de"
     },
     {
       "path": "STAT295_Code/review/paired/sequential_primary.csv.gz",
-      "sha256": "053790c75487cfafd8d245a875cc56af608aebcfc9dde3a0d5d432ddc266846c",
-      "time": [
-        2026,
-        12,
-        11,
-        10,
-        14,
-        32
-      ]
+      "sha256": "053790c75487cfafd8d245a875cc56af608aebcfc9dde3a0d5d432ddc266846c"
     },
     {
       "path": "STAT295_Code/review/paired/sequential_stress.csv.gz",
-      "sha256": "561d5f4d84840c840bf62be2828e662f8574196191727347c59cc261c1ecb7df",
-      "time": [
-        2026,
-        12,
-        11,
-        10,
-        14,
-        32
-      ]
+      "sha256": "561d5f4d84840c840bf62be2828e662f8574196191727347c59cc261c1ecb7df"
     },
     {
       "path": "STAT295_Code/review/protocol.md",
@@ -844,15 +612,7 @@
     },
     {
       "path": "STAT295_Code/review/results/legacy_stability/replicates.csv.gz",
-      "sha256": "85dae2780dbe0115324267cb341be841f670d1e844e2455d243fc4472c8c9ab4",
-      "time": [
-        2026,
-        12,
-        11,
-        10,
-        32,
-        22
-      ]
+      "sha256": "85dae2780dbe0115324267cb341be841f670d1e844e2455d243fc4472c8c9ab4"
     },
     {
       "path": "STAT295_Code/review/results/legacy_stability/summary.csv",
@@ -932,39 +692,15 @@
     },
     {
       "path": "STAT295_Code/review_results.py",
-      "sha256": "7058c5ac2533fabca54a019cb753db16dd3098e1aa8be9d868802c378ec8f55b",
-      "time": [
-        2026,
-        12,
-        11,
-        10,
-        23,
-        56
-      ]
+      "sha256": "7058c5ac2533fabca54a019cb753db16dd3098e1aa8be9d868802c378ec8f55b"
     },
     {
       "path": "STAT295_Code/stability_figure.py",
-      "sha256": "ccc3a08eff2d6b3aa597f6ac37996ff0605f8d98229e4e75f679a98294670084",
-      "time": [
-        2026,
-        12,
-        11,
-        10,
-        37,
-        26
-      ]
+      "sha256": "ccc3a08eff2d6b3aa597f6ac37996ff0605f8d98229e4e75f679a98294670084"
     },
     {
       "path": "STAT295_Code/verify_replays.py",
-      "sha256": "31f7212c157468d51a2adc59204f95d88d55793277b3568d6feb84a8357720ee",
-      "time": [
-        2026,
-        12,
-        11,
-        10,
-        32,
-        22
-      ]
+      "sha256": "31f7212c157468d51a2adc59204f95d88d55793277b3568d6feb84a8357720ee"
     }
   ]
 }
